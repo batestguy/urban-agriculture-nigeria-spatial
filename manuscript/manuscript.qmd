@@ -1,6 +1,5 @@
 ---
-title: "Where urban agriculture concentrates in Nigerian cities"
-subtitle: "A spatial analysis with coverage correction"
+title: "Where urban agriculture concentrates in Nigerian cities: A spatial analysis with coverage correction"
 author:
   - name: "Jerry Zachary Bannister"
     affiliation: "Statistician, Abubakar Tafawa Balewa University (ATBU), Bauchi, Nigeria"
@@ -384,7 +383,7 @@ removal.
 
 ![LISA clusters after Benjamini–Hochberg control. Red indicates high-density clusters. The grey majority are not statistically significant.](../results/figures/lisa_fdr_map.png){#fig-lisa}
 
-Local statistics locate the clustering. Under false-discovery-rate control, 19 of 775 areal units are
+Local statistics locate the clustering (Fig. 1). Under false-discovery-rate control, 19 of 775 areal units are
 significant, concentrated in the Kano metropolitan ring (Ungogo, Tarauni, Kumbotso) and in the
 contiguous Lagos mainland LGAs (Shomolu, Mushin).
 
@@ -506,7 +505,8 @@ Ikorodu records 53 features, more than all but one LGA in the country, but sprea
 369 km², yielding a density of 0.143 km⁻² and no significant local cluster. Tarauni holds 25
 features on 23.6 km², reaching 1.058 km⁻²: more than seven times the intensity on one-fifteenth of
 the land. A targeting rule based on counts would prioritise Ikorodu; one based on density
-prioritises Tarauni, Shomolu and the Kano ring.
+prioritises Tarauni, Shomolu and the Kano ring. Fig. 2 sets the four steps side by side: raw
+features, density, the controlled local clusters, and the model comparison.
 
 ![Summary of the analysis: raw features, density normalised by area, local clusters after false-discovery-rate control, and the model-family comparison.](../results/figures/summary_panel.png){#fig-summary}
 
