@@ -28,7 +28,8 @@ abstract: |
   Government Areas using Moran's I, false-discovery-rate-controlled local indicators, a
   join-count test and Ripley's K; scale was modelled by negative binomial regression with area
   as exposure. Density is strongly clustered (Moran's I = 0.300) and falls by about
-  66 per cent per doubling of Local Government Area, strengthening under coverage control.
+  66 per cent per doubling of Local Government Area, and the scale effect strengthens rather than
+  disappears under coverage control.
   Because clustering places the activity in a few identifiable areas, targeted rather than
   blanket land protection becomes feasible; the same data without the control would have
   supported a climate conclusion it cannot carry. These findings describe one 2026 snapshot of
@@ -226,8 +227,8 @@ that has been recorded on land zoned for something else.
 
 Two supplementary layers were collected. Daily agro-climate variables for 2023 (temperature,
 bias-corrected precipitation, relative humidity) came from the NASA POWER API at the centroid of
-each city. The limitations of that sampling frame are discussed under Data collection and are the reason
-H4 is not reported.
+each city. The limitations of that sampling frame are discussed in the Results, and are the reason
+a fourth hypothesis is not reported.
 
 To measure mapping coverage independently of cultivation, the Overpass API was queried for
 aggregate counts of `way["building"]` and `way["highway"]` within each LGA polygon. These counts
