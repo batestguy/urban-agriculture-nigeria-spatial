@@ -599,6 +599,59 @@ citations, at 207 words.
 
 ---
 
+## D-24 · 2026-12-05 · Submitted to Food Security as FOSE-D-26-01687
+
+**Decision.** The manuscript was submitted through Editorial Manager at `editorialmanager.com/fose`
+on 5 December 2026. Provisional number on upload was FOSE-S-26-02370; the number assigned on
+approval is **FOSE-D-26-01687**, status *New Submission*.
+
+**What was sent.** Article type **Research**; classification **20, "The mismatch between food supply
+and food demand"**; four suggested reviewers (Herfort, Zipf, Kuffer, Sliuzas — Germany and the
+Netherlands, none at ATBU); cover letter from `docs/submission-foodsecurity.md` §5; files
+`manuscript.docx`, `abstract.docx`, `biography-and-photo.docx` and `supplementary.docx`, each attached
+under the item type Editorial Manager expects (Manuscript, abstract, Biography and photo, Electronic
+Supplementary Material).
+
+**Two corrections were needed to the extracted metadata.** Editorial Manager parsed the uploaded DOCX
+into a second, phantom author ("Jerry Zachary", no e-mail, no country); it was removed, leaving the
+single author. Its E-mail field also held two addresses separated by a semicolon
+(`jzbannister@atbu.edu.ng;batesthommie@gmail.com`); it was reduced to the institutional address, and
+Country/Nigeria was set. The extracted title had lost the colon between title and subtitle; it was
+restored.
+
+**Data availability was amended before submitting, and this retires open decision 6.** Food Security
+operates a Springer Nature **type 1** research data policy: deposition is encouraged, but a data
+availability statement is required in all original articles, and it must say what the data are,
+**where they can be found**, and the access terms. The statement named sources and licences but no
+location. `## Data availability` and `## Code availability` now both name the public repository and
+its URL (`https://github.com/batestguy/urban-agriculture-nigeria-spatial`, no access restrictions).
+That is the link the portal's "data deposition information item" asks for, so nothing is withheld
+until acceptance any more — the earlier intent in D-19 to release the link only on acceptance is
+superseded.
+
+**Author photograph refused, explicitly.** The "Biography and photo" item carries the 78-word
+biography plus the sentence that no photograph is supplied and the refusal is intentional. The
+journal permits this provided it is stated rather than left blank.
+
+**Verification before upload.** The DOCX was rebuilt through the mandated chain — `quarto render`,
+`fix_docx_trp.py --anonymise`, `normalize_docx_meta.py`, `add_line_numbers.py` — then
+`verify_trp_format.py` passed, `verify_author_block.py` passed on all four artefacts (manuscript.docx,
+manuscript.pdf, manuscript.html, docs/methodology.pdf), and `Rscript build.R --audit` reported the
+report gate at **62 checks, 0 discrepancies** and the claims gate at **54 checks, 0 discrepancies**.
+The built proof was text-extracted and checked for the title, single author, keywords, the §2.7
+generative-AI declaration naming DeepSeek Flash 4.1 (build 1017) and Opus 5.5, and line numbering.
+
+**Framing for the record and for correspondence.** This is a **new submission**, not a
+resubmission, a transfer or a revision of anything. *Food Security* was chosen because it is
+the better fit for this work — a food-security journal whose remit covers where production sits
+relative to need, and a set of requirements (author biography, data availability, AI
+documentation in the Methods) that the manuscript meets on its own terms. Nothing about the
+paper's substance changed in order to place it here.
+
+**Status:** Submitted. Awaiting editorial handling at Food Security.
+
+---
+
 ## Open decisions
 
 Not yet made. Recorded so they are not silently forgotten.
