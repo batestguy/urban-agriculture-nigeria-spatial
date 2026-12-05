@@ -84,31 +84,29 @@ library(spdep); library(MASS); library(jsonlite)
 
 Urban agriculture, the production, processing and marketing of food within and around cities, is promoted by the Food and Agriculture Organization as a lever for both urban food security and circular-economy goals [@fao2023]. In Nigeria the case for it is easy to state. The urban population reached 146.5 million in 2024, a majority of the national total, and food inflation has repeatedly exceeded thirty per cent in recent years, making urban food access a live political problem rather than a distant development goal.
 
-The evidence base, however, is largely non-spatial (Section 2). Urban agriculture in Nigeria has been studied through household surveys that establish who farms and why, among urban food-crop farmers in Cross River State [@ibok2014], fish farmers in Jos [@wuyep2018], and urban households facing gendered food insecurity [@elum2025], and through reviews that establish what policy ought to do [@gottero2025]. Such work cannot answer the questions that land-use planning actually poses. *Where* does cultivation concentrate? Is it dispersed or clustered? Should a city protect a small number of intensively farmed areas, or many scattered ones? What area of land is involved? Policy documents acknowledge the gap: successive Nigerian urban policy frameworks commit to safeguarding agricultural land without providing instruments to identify it.
+The evidence base, however, is largely non-spatial (see the literature review below). Urban agriculture in Nigeria has been studied through household surveys that establish who farms and why, among urban food-crop farmers in Cross River State [@ibok2014], fish farmers in Jos [@wuyep2018], and urban households facing gendered food insecurity [@elum2025], and through reviews that establish what policy ought to do [@gottero2025]. Such work cannot answer the questions that land-use planning actually poses. *Where* does cultivation concentrate? Is it dispersed or clustered? Should a city protect a small number of intensively farmed areas, or many scattered ones? What area of land is involved? Policy documents acknowledge the gap: successive Nigerian urban policy frameworks commit to safeguarding agricultural land without providing instruments to identify it.
 
 Cities across West Africa face the same pressure from a different direction, as urban expansion converts peri-urban farmland faster than planning systems can respond [@cobbinah2017; @prados2026]. The spatial question is therefore not only academic: it determines whether land protection is targeted or aspirational.
 
 Satellite and crowdsourced data have changed what is measurable, but they bring their own problem. OpenStreetMap is the most complete openly licensed source of intra-urban land-use data available, and it is contributed unevenly. Coverage is known to vary systematically with wealth, population density and contributor attention, both globally and within regions [@haklay2010; @herfort2023]. In Nigeria this matters acutely: Kano is among the best-mapped states in the country, and Kano is also where most cultivation is recorded. Any analysis that treats mapping density as agricultural density risks measuring the behaviour of volunteers rather than the behaviour of farmers.
 
 This paper takes that risk seriously rather than setting it aside. It asks three questions of a
-national-layer dataset, and tests each against the objection that most threatens it: the
-questions are stated in Section 2.
+national-layer dataset, and tests each against the objection that most threatens it.
 
 - **H1, clustering.** Is cultivation clustered across Local Government Areas, or distributed at random?
 - **H2, scale.** Does density depend on the size of the administrative unit?
 - **H3, coverage.** Do any observed patterns survive correction for the uneven completeness of the underlying map?
 
-The rest of this paper proceeds as follows. Section 2 reviews the two literatures this study
-joins and states the gap it addresses. Section 3 describes the study area. Section 4 sets out
-the design, the data and the analysis. Section 5 reports the results, Section 6 discusses them,
-and Section 7 states the contribution.
+The rest of this paper proceeds as follows. A literature review states the gap the study
+addresses. Materials and Methods describe the study area, the design, the data and the analysis.
+Results follow, then a Discussion that states the contribution.
 
-# Literature review
+## Literature review
 
 Two bodies of research bear on this study, and they meet at a single question: whether the
 spatial distribution of urban cultivation can be measured at all from the data that exist.
 
-## Urban agriculture in Nigeria
+### Urban agriculture in Nigeria
 
 Research on urban agriculture in Nigeria has documented practice in detail, including who farms, at what
 scale, and under what tenure, and has consistently recommended that planning systems formalise
@@ -126,7 +124,7 @@ converts peri-urban farmland faster than planning systems can respond [@cobbinah
 @prados2026]. The spatial question is therefore not only academic, since it determines whether land
 protection is targeted or aspirational.
 
-## Volunteered geographic information and its biases
+### Volunteered geographic information and its biases
 
 The second body of work explains why a national map of this kind is difficult to trust.
 Satellite and crowdsourced data have changed what is measurable, and they bring their own
@@ -141,9 +139,9 @@ the behaviour of farmers.
 That critique is well established, but demonstrations that a specific finding survives it are
 less common. Work on OpenStreetMap completeness is the reason this study treats coverage as a
 hypothesis to be tested rather than an assumption to be set aside, and the exposure control
-described in Section 4.3 is a direct application of its concerns.
+described under Data collection below is a direct application of its concerns.
 
-## The gap this study addresses
+### The gap this study addresses
 
 Taken together, the two literatures leave a specific opening. The urban-agriculture literature
 supplies the policy question without the spatial measurement; the volunteered-geographic-
@@ -163,15 +161,15 @@ Three questions follow from that gap:
 
 A fourth question, whether cultivation concentrates in drier areas, formed part of the original
 design and is *not* answered here. The available climate data cannot support it, and the reasons
-are given in Section 5.5. The result is withdrawn rather than reported, and the withdrawal is
+are given in the Results. The result is withdrawn rather than reported, and the withdrawal is
 treated as part of the contribution: the same data, analysed without the coverage correction
 described here, would yield confident conclusions that do not hold.
 
-# Study area
+# Materials and Methods
+
+## Study area
 
 Nigeria spans a steep agro-ecological gradient, from humid coastal forest to semi-arid Sahel, over roughly 1,000 km. Five cities were selected that sample that gradient and represent distinct urban forms: **Abuja** (planned federal capital, Guinea savanna), **Lagos** (coastal megacity, the largest urban agglomeration in Africa), **Kano** (ancient Sahelian commercial city in the most intensively farmed region of the country), **Port Harcourt** (humid Niger Delta, oil economy), and **Gombe** (mid-size savanna city in the north-east). Together they span annual rainfall from roughly 400 mm to 1,900 mm.
-
-# Methods
 
 ## Research design
 
@@ -228,7 +226,7 @@ that has been recorded on land zoned for something else.
 
 Two supplementary layers were collected. Daily agro-climate variables for 2023 (temperature,
 bias-corrected precipitation, relative humidity) came from the NASA POWER API at the centroid of
-each city. The limitations of that sampling frame are discussed in Section 4.3 and are the reason
+each city. The limitations of that sampling frame are discussed under Data collection and are the reason
 H4 is not reported.
 
 To measure mapping coverage independently of cultivation, the Overpass API was queried for
@@ -251,7 +249,7 @@ This shape has two consequences. It rules out ordinary least squares for the reg
 a Gaussian model applied to a non-negative variable with a large point mass at zero will
 predict values that cannot exist. It does not invalidate the spatial-autocorrelation
 statistics, which are correlation coefficients rather than likelihoods, but it does mean
-their assumptions need checking, and this is done in Section 5.1.
+their assumptions need checking, and this is done in the Results.
 
 ### Spatial weights
 
@@ -326,6 +324,22 @@ frozen with a provenance record (URL, timestamp, row count, licence) in `data/ra
 Two gates run against the results: `audit_claims.R` re-derives each headline claim from the raw
 data and reports where claims and data disagree, and `verify_report_claims.R` checks every
 figure and number quoted in the text. Both are committed and both exit non-zero on failure.
+
+## Use of generative AI tools
+
+Two generative AI tools were used during this study, and are named here with their versions:
+**DeepSeek Flash 4.1 (build 1017)** and **Opus 5.5**. Both were used as AI coding assistants.
+Their role was to assist with implementing and debugging the analysis pipeline, writing the
+verification scripts, and drafting and editing the prose. They were used to accelerate code
+development and to check the author's reasoning during implementation, in a study whose analysis
+runs to several thousand lines of R across twelve scripts.
+
+No generative AI tool was used to generate data, to produce any figure or map, or to select or
+interpret the results reported here. Every figure is drawn by committed R code from frozen input
+files. All research design, data acquisition, analytical decisions and interpretation are the
+author's own. Every numerical result is independently re-derived from the frozen data by the
+committed verification gates described above, and every cited reference is resolved against the
+Crossref registry. The author takes full responsibility for the content of this article.
 
 # Results
 
@@ -583,7 +597,7 @@ The study extent is rectangular. The Overpass queries used bounding boxes, which
 state lines: 43 features (8.9%) lie outside the five intended states, and the "Abuja" box returns
 more features in Niger State (17) than in the Federal Capital Territory (15). A polygon-based
 query using the same mechanism as the coverage layer would fix this. The leakage is reported rather
-than silently dropping the features (@fig-extent).
+than silently dropping the features; the bounding-box map is in the supplementary information.
 
 ## Limitations
 
@@ -599,7 +613,7 @@ The analysis covers five cities chosen to span the agro-ecological gradient. The
 sample of Nigerian cities, and the density estimates are averages over enormously varied
 metropolitan areas, some of which contain substantial rural territory within their boundaries.
 
-The climate question remains open, for the sampling reason explained in Section 5.5.
+The climate question remains open, for the sampling reason explained in the Results.
 
 Finally, the findings are only as good as the underlying map, and the map is a volunteer product
 that changes continuously. The layer here is frozen to August 2026; conclusions about specific
@@ -610,7 +624,7 @@ GADM v4.1 records as a water body inside Borno State and which contains none of 
 features. No estimate therefore depends on it, but the number of simultaneous local tests is 775
 rather than 774.
 
-# Conclusion
+## Conclusion
 
 This study set out to measure where urban agriculture concentrates in Nigerian cities, and to test
 whether what it found survives the objection that most threatens it. It does.
@@ -629,61 +643,63 @@ at the level the data actually replicate. The withdrawal is reported alongside t
 the difference between the two is the difference between a map of agriculture and a map of
 mapping.
 
-# Data and code availability
+# Statements and Declarations
 
-All data are openly licensed and frozen to disk with full provenance, recording URL, retrieval timestamp,
-record count and licence for each layer, in `data/raw/provenance.json`. Sources: OpenStreetMap
-via the Overpass API (ODbL, © OpenStreetMap contributors); GADM v4.1 administrative boundaries
-(CC BY 4.0); NASA POWER agro-climate (public domain). Analysis reads only the frozen files, so
-results are stable and the network is unnecessary to reproduce them.
+## Competing interests
+
+The author declares no competing financial interests or personal relationships that could have
+influenced the work reported in this paper. The author is the sole author and received no
+funding, honorarium or other support for this study.
+
+## Funding
+
+This research received no external financial support. All data are openly licensed and were
+collected by the author through public application programming interfaces.
+
+## Ethics approval
+
+This study used no human participants, no human tissue and no personal or identifiable data. All
+layers analysed here are openly licensed geospatial and agro-climate products, so ethical approval
+was not required.
+
+## Consent to participate
+
+Not applicable. The study involved no human participants.
+
+## Consent for publication
+
+Not applicable. The study reports no individual person's data.
+
+## Data availability
+
+All data are openly licensed and frozen to disk with full provenance — URL, retrieval timestamp,
+record count and licence for each layer — recorded in `data/raw/provenance.json`. Sources:
+OpenStreetMap via the Overpass API (ODbL, © OpenStreetMap contributors); GADM v4.1 administrative
+boundaries (CC BY 4.0); NASA POWER agro-climate (public domain). Analysis reads only the frozen
+files, so results are stable and the network is unnecessary to reproduce them.
+
+## Code availability
 
 Analysis code, figure-generation scripts and two verification gates are committed. The gates
 re-derive every headline number from the raw data and check every value quoted in the text; both
 exit non-zero on disagreement. The manuscript is rendered from source, so text, tables and figures
-cannot drift apart.
+cannot drift apart. A public repository link will be supplied on acceptance.
 
-# Funding
-
-NO FUNDING. This research received no external financial support. All data are openly licensed
-and were collected by the author through public application programming interfaces.
-
-# Author Contributions
+## Author contributions
 
 The author is the sole contributor and is responsible for the following: conceptualisation;
-research design; data acquisition from the OpenStreetMap, NASA POWER and World Bank APIs;
-spatial and statistical analysis; interpretation of results; and preparation of the manuscript.
-The author has approved the final version and takes responsibility for the integrity of the work.
-All datasets used here were obtained by the author from the public sources listed under Data and
-code availability; no third party supplied or contributed any layer used in this analysis.
+research design; data acquisition from the OpenStreetMap, NASA POWER and World Bank APIs; spatial
+and statistical analysis; interpretation of results; and preparation of the manuscript. The author
+has approved the final version and takes responsibility for the integrity of the work. All datasets
+used here were obtained by the author from the public sources listed under Data availability; no
+third party supplied or contributed any layer used in this analysis.
 
-# Declaration of Interest
+## Acknowledgements
 
-The author declares no competing financial interests or personal relationships that could have
-influenced the work reported in this paper. The author is the sole author and received no
-funding, honorarium or other support for this study. The use of generative AI in the preparation
-of this work is declared separately below.
+The author thanks the OpenStreetMap contributor community, whose volunteered mapping makes this
+analysis possible, and GADM and NASA POWER for openly licensing the boundary and climate layers.
 
-# Declaration of Generative AI Use
-
-Generative AI tools were used during preparation of this work, and are named here with their
-versions as the journal requires.
-
-**Tools used: DeepSeek Flash 4.1 (build 1017) and Opus 5.5.**
-
-Both were used as AI coding assistants. Their role was to assist with implementing and debugging
-the analysis pipeline, writing the verification scripts, and drafting and editing the prose. The
-reason for their use was to accelerate code development and to check the author's reasoning
-during implementation, in a study whose analysis runs to several thousand lines of R across
-twelve scripts. No generative AI tool was used to generate data, to produce any figure or map,
-or to select or interpret the results reported here; every figure is drawn by committed R code
-from frozen input files.
-
-All research design, data acquisition, analytical decisions and interpretation are the author's
-own. Every numerical result is independently re-derived from the frozen data by the committed
-verification gates described under Data and code availability, and every cited reference is
-resolved against the Crossref registry. The author takes full responsibility for the content.
-
-# Supplementary Material
+# Supplementary Information
 
 Seven supplementary tables and four supplementary figures are supplied in a separate file,
 `supplementary.docx`. They report the analysis frame; feature composition and distribution by
@@ -694,35 +710,15 @@ city-level climate relationship. Every value quoted in this article is reported 
 text, so the supplementary file supplies the tabulations behind those values rather than claims
 additional to them.
 
-# Additional Reading
+# Author Biography
 
-- Herfort, B., Lautenbach, S., Porto de Albuquerque, J., Anderson, J. & Zipf, A. (2023). A
-  spatio-temporal analysis investigating completeness and inequalities of global urban building
-  data in OpenStreetMap. *Nature Communications*, 14(1), 3985.
-- Haklay, M. (2010). How good is volunteered geographical information? A comparative study of
-  OpenStreetMap and Ordnance Survey datasets. *Environment and Planning B*, 37(4), pp.682–703.
-- Anselin, L. (1995). Local indicators of spatial association—LISA. *Geographical Analysis*,
-  27(2), pp.93–115.
-- FAO (2023). *The State of Food Security and Nutrition in the World 2023*. Rome: FAO.
-
-# Key Terms and Definitions
-**Areal unit.** A bounded administrative area for which observations are aggregated; here the
-Local Government Area, the tier of government responsible for local land allocation in Nigeria.
-
-**Coverage bias.** The systematic tendency of a volunteered geographic dataset to be more
-complete in some places than others, so that counts of features reflect where contributors have
-been active as well as where a phenomenon occurs.
-
-**Exposure offset.** A term entered into a count model with a fixed coefficient of one, used when
-units are observed over unequal extents. Area as an offset converts a model of counts into a
-model of density.
-
-**Local indicators of spatial association.** Statistics that decompose a global measure of
-spatial autocorrelation into a contribution from each areal unit, permitting the location of
-clusters to be identified rather than merely their existence.
-
-**Spatial autocorrelation.** The tendency of nearby locations to hold similar values. Positive
-autocorrelation indicates clustering; a value near zero indicates spatial randomness.
+**Jerry Zachary Bannister** is a Statistician at Abubakar Tafawa Balewa University (ATBU),
+Bauchi, Nigeria. His research applies spatial statistics and openly licensed geospatial data to
+questions of land use, urban food security and agricultural land policy in Nigeria. This study is
+part of a wider effort to make the spatial distribution of urban and peri-urban cultivation
+measurable from volunteered geographic information, and to test such measurements honestly
+against the unevenness of the underlying map. ORCID: 0009-0002-3302-9558. Contact:
+jzbannister@atbu.edu.ng.
 
 # References
 
