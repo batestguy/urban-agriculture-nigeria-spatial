@@ -204,3 +204,59 @@ needs no edit when the pending folder rename lands.
 
 Nothing has been submitted. The upload is the one step not attempted, because it needs (1) and
 cannot be undone.
+
+## 9. Independent review, 2026-12-05
+
+A fresh read-only review was run against this document's §2 compliance table and §6 change list.
+Its purpose was to catch defects introduced by the restructuring — the author of the changes is the
+worst judge of them. Verdicts, with what was fixed and what was left for the author.
+
+**Confirmed clean.** Structure matches the journal's prescribed skeleton (Results and Discussion
+separate; no "Methodology"/"Background"/"Data" headings; max three heading levels). No prose in
+either `.qmd` names a previous venue, Taylor & Francis, or a display-element cap. No `Section N`
+cross-references survive. The declarations block contains all nine expected statements. The AI
+statement sits inside Materials and Methods. The abstract is one paragraph and carries no citations.
+
+**Defects found and fixed in this pass:**
+
+1. **The abstract juxtaposed two numbers that do not belong together.** It read "falls by about 66
+   per cent per doubling … strengthening under coverage control". The 66% is the negative binomial
+   offset model (b = −1.551). The coverage-control comparison is a different model pair, where the
+   fall moves from 50% (b = −1.001) to 63% (b = −1.421). So the effect does strengthen — but the
+   sentence implied that the 66% itself grows, when the figure under coverage control is 63%,
+   lower than 66%. Reworded to "and the scale effect strengthens rather than disappears under
+   coverage control", which is what the data show. **This defect was pre-existing** — it was in the
+   version submitted to African Geographical Review — and the claims gate could not catch it
+   because it asserts the string "66 per cent per doubling" is present, not that the surrounding
+   claim is coherent.
+2. **A dangling hypothesis label of my own making.** My earlier rewrite of the cross-references
+   turned "in Section 4.3" into "under Data collection" and left "H4 is not reported" standing. The
+   paper never defines H4 (it says "a fourth question"), and the limitation is not in Data
+   collection — it is in Results, under "A hypothesis the data could not test". Now reads "discussed
+   in the Results, and are the reason a fourth hypothesis is not reported."
+3. **The supplementary file stated a rule that no longer applies.** Its visible introduction said
+   the material is supplementary "because the article is limited to six display elements". That was
+   AGR's ceiling; Food Security imposes none. Replaced with the reason that holds at this venue.
+
+**Defects found and NOT fixed — these are the author's calls:**
+
+4. **Nothing to fix on supplementary duplication — the review's claim did not survive checking.**
+   The review reported that five of the seven supplementary tables were "byte-for-byte duplicates"
+   of main-text tables. Checked directly by extracting every `<w:tbl>` from both rendered files and
+   hashing the cell text: the article carries **4** tables and the supplement **7**, and **zero** of
+   the seven match a main-text table by content. They are different tabulations of adjacent
+   quantities — S5 gives the scale coefficient in interpretable units (per e-fold, per doubling,
+   per tenfold) where the article gives the raw coefficient and IRR; S6 quantifies the confound as
+   correlations and medians where the article reports the models that use it. That is the
+   arrangement the article's own sentence describes: the supplement "supplies the tabulations
+   behind those values rather than claims additional to them". The reported defect was not real,
+   and it is recorded here so the check is not repeated.
+5. **No display is cited by number in the prose.** The tables and figures are generated inline at
+   the point where they are discussed, so the argument flows without needing "as Table 3 shows".
+   That is defensible, and common in rendered-from-source manuscripts. Worth knowing that a
+   copy-editor may still ask for numbered cross-references.
+6. **"A public repository link will be supplied on acceptance."** The withholding reason was
+   blind review (D-19). Food Security does not use blind review, and the repository is already
+   public on GitHub, so the sentence now withholds something that is neither withheld nor private.
+   Left as is because changing it means publishing a URL in the manuscript, which is the author's
+   decision.

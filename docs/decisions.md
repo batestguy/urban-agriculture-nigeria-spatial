@@ -560,6 +560,45 @@ returns the paper on scope.
 
 ---
 
+## D-23 · 2026-12-05 · The abstract no longer implies the 66% figure itself strengthens
+
+**Decision.** Reword one clause of the abstract. It read:
+
+> "Density is strongly clustered (Moran's I = 0.300) and falls by about 66 per cent per doubling of
+> Local Government Area, **strengthening under coverage control**."
+
+It now reads:
+
+> "…falls by about 66 per cent per doubling of Local Government Area, **and the scale effect
+> strengthens rather than disappears under coverage control**."
+
+**Why.** The two facts are true but are not the same number, and the original wording implied they
+were. The 66% is the negative binomial offset model, b = −1.551 (1 − 2^b = 65.9%). The
+coverage-control comparison in the article is a *different* model pair: the fall moves from **50%**
+(b = −1.001, area offset only) to **63%** (b = −1.421, area plus mapped-buildings offset). So the
+scale effect does strengthen under coverage control — 50% to 63% — but the figure under that
+control is *lower* than 66%, not higher. A reader of the original sentence would reasonably infer
+the opposite.
+
+**Pre-existing, not introduced by the venue change.** `git show` confirms the sentence was
+identical in the version submitted to African Geographical Review (`b4c9068^`), so it went to
+reviewers in that form. It is recorded because a later reader will want to know why the AGR
+submission and this one differ in the abstract.
+
+**Why the claim gate could not catch it.** `verify_manuscript_claims.R` asserts that the string
+"66 per cent per doubling" is present and that it matches the data. Both were true. A presence
+check cannot detect that two correct numbers have been juxtaposed so as to imply a relation between
+them. The gate is unchanged; this is a limit of what a string assertion can verify, and it is
+written down so no one assumes the gate covers it.
+
+**What did not change.** No number, model, table or figure was touched. The claims gate still passes
+54/54. The clause change adds nine words to the abstract, which remains one paragraph, free of
+citations, at 207 words.
+
+**Status:** Applied. Reviewed independently and confirmed against the model coefficients.
+
+---
+
 ## Open decisions
 
 Not yet made. Recorded so they are not silently forgotten.
