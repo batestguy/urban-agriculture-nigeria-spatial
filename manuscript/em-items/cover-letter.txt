@@ -1,0 +1,17 @@
+Dear Editors,
+
+I am pleased to submit "Where urban agriculture concentrates in Nigerian cities: A spatial analysis with coverage correction" for consideration as a Research Article in Food Security.
+
+Urban agriculture is widely promoted as a lever for urban food security in Nigeria, yet its spatial distribution has rarely been measured: the evidence base is dominated by single-city household surveys that cannot say where cultivation concentrates, and therefore cannot tell a planner which land to protect. This study supplies that layer. It extracts cultivated-land features from OpenStreetMap for five Nigerian cities and analyses their distribution across 774 Local Government Areas, using Moran's I, false-discovery-rate-controlled local indicators, a join-count test and Ripley's K, with scale modelled by negative binomial regression using area as an exposure offset.
+
+The central methodological problem is that volunteered geographic information is contributed unevenly, so a map of cultivation is easily mistaken for a map of mapping effort. The paper confronts this directly: every spatial finding is tested against an independent per-area measure of mapping completeness. Density is strongly clustered (Moran's I = 0.300) and falls by about 66 per cent per doubling of local government area, and the effect strengthens under coverage control. The same data analysed without that control would have supported a climate conclusion the data cannot carry; that hypothesis is withdrawn and the withdrawal reported as part of the contribution.
+
+The findings speak directly to the journal's remit: because cultivation concentrates in a small number of identifiable areas, targeted rather than blanket agricultural land protection becomes feasible. The manuscript is original, is not under consideration elsewhere, and all data are openly licensed with provenance frozen to disk. I am the sole author and declare no competing interests.
+
+Thank you for considering this work.
+
+Yours sincerely,
+
+Jerry Zachary Bannister
+Statistician, Abubakar Tafawa Balewa University (ATBU), Bauchi, Nigeria
+jzbannister@atbu.edu.ng | ORCID 0009-0002-3302-9558

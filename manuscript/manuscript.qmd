@@ -677,14 +677,17 @@ All data are openly licensed and frozen to disk with full provenance — URL, re
 record count and licence for each layer — recorded in `data/raw/provenance.json`. Sources:
 OpenStreetMap via the Overpass API (ODbL, © OpenStreetMap contributors); GADM v4.1 administrative
 boundaries (CC BY 4.0); NASA POWER agro-climate (public domain). Analysis reads only the frozen
-files, so results are stable and the network is unnecessary to reproduce them.
+files, so results are stable and the network is unnecessary to reproduce them. The frozen data
+layers, their provenance record and the cleaning and analysis scripts are publicly archived at
+https://github.com/batestguy/urban-agriculture-nigeria-spatial (no access restrictions).
 
 ## Code availability
 
 Analysis code, figure-generation scripts and two verification gates are committed. The gates
 re-derive every headline number from the raw data and check every value quoted in the text; both
 exit non-zero on disagreement. The manuscript is rendered from source, so text, tables and figures
-cannot drift apart. A public repository link will be supplied on acceptance.
+cannot drift apart. All scripts are publicly archived at
+https://github.com/batestguy/urban-agriculture-nigeria-spatial (no access restrictions).
 
 ## Author contributions
 

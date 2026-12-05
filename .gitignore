@@ -60,6 +60,9 @@ secrets.toml
 # Agent / tooling working artefacts (not part of the research record)
 .codewhale/
 .playwright-mcp/
+# .playwright-cli/ holds a persistent Chrome profile (live journal session cookies)
+# plus downloaded submission proofs; it must never enter git history.
+.playwright-cli/
 
 # Large source documents kept out of git history
 # (the thesis is the source of the survey statistics; it lives on Drive D and is
