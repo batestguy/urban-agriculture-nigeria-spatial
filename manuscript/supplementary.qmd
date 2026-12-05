@@ -1,7 +1,9 @@
 ---
 title: "Supplementary Material"
 subtitle: "Where urban agriculture concentrates in Nigerian cities: A spatial analysis with coverage correction"
-# No `author:` on purpose: this file is uploaded for double-blind review (docs/decisions.md D-18).
+# The author block is omitted from this file: it is the review copy, and de-authoring it keeps the
+# supplementary consistent with the anonymised manuscript (docs/decisions.md D-18). Food Security
+# does not use blind review, so this is a safety convention here rather than a journal rule.
 format:
   docx:
     toc: false
@@ -10,8 +12,8 @@ format:
 
 This file supports the article *Where urban agriculture concentrates in Nigerian cities: A
 spatial analysis with coverage correction*. Every number here also appears in the main text. The
-tables and figures are supplementary because the article is limited to six display elements, not
-because the material is marginal.
+tables and figures are supplementary because they are the tabulations behind the article's
+arguments rather than claims additional to them, so the article can be read without them.
 
 ```{r setup}
 #| include: false

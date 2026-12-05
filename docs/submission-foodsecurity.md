@@ -180,11 +180,16 @@ Rscript analysis/spatial/verify_manuscript_claims.R
 Observed on 2026-12-05: format gate **all checks passed**; claims gate **54 passed, 0
 discrepancies**; `document.xml` parses and carries `lnNumType`.
 
-`verify_author_block.py` reports 3 failures, all of the form `.codewhale/state/*` contains
-"YohannaPaper". Those are agent state files, they are gitignored (`.gitignore:61`), they are not
-part of any submission artefact, and the rendered `manuscript.docx` contains no stale name. The
-gate scans the working tree including ignored directories; that is a pre-existing blind spot, not
-a problem with the manuscript.
+`verify_author_block.py` reports failures, all of them the same kind: its identity scan walks the
+working tree including gitignored directories, so it matches the **stale on-disk folder name**
+wherever it appears in agent state under `.codewhale/state/` (gitignored, `.gitignore:61`). No
+submission artefact contains a stale name — the rendered `manuscript.docx` was scanned directly for
+the old names and for the old folder name, and all are absent. The gate cannot distinguish "the
+artefact contains X" from "a log file mentions X", which is a pre-existing blind spot in the gate,
+not a problem with the manuscript. It also matches this document itself, because this document
+quotes the names it is confirming are absent. Writing the old folder name here at all was a
+mistake: this repository deliberately does not spell it (see `AGENTS.md`), precisely so the record
+needs no edit when the pending folder rename lands.
 
 ## 8. Open items before upload
 
