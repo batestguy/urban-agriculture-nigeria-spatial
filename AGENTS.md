@@ -4,32 +4,43 @@
 - **A spatial study of urban agriculture in Nigeria, by Jerry Zachary Bannister** (Statistician,
   Abubakar Tafawa Balewa University, Bauchi; `jzbannister@atbu.edu.ng`). Manuscript:
   *Where urban agriculture concentrates in Nigerian cities*.
-- **Status: RE-SUBMITTED, in review.** *African Geographical Review* (Taylor & Francis, ISSN
-  1937-6812 / 2163-2642), **submission ID 260528906**. First submitted 9 November 2026, returned
-  unreviewed 10 November because the author's name was in the anonymous file's properties,
-  re-submitted with scrubbed files on 13 November 2026 (D-17 … D-19). **All journal mail goes to
-  `jzbannister@atbu.edu.ng`**, not the personal Gmail — check that inbox for status. The current
-  state is `docs/handoff-2026-11-13.md`; **every decision behind it
-  is `docs/decisions.md` (D-01 … D-19)**
-  — read that before changing the venue, the declarations, or the table/figure count.
+- **Status: REJECTED by African Geographical Review on 4 December 2026; being adapted for
+  *Food Security* (Springer).** AGR reviewed the paper (manuscript ID **RAFG-2026-0302**) and
+  rejected it on the reviewers' concerns — this was **peer review, not a scope screen**; the
+  reviewer reports are in ScholarOne and the author chose not to read them. The T&F transfer offer
+  (Cogent Social Sciences, APC-paying) was declined. The next venue is ***Food Security***
+  (Springer, ISSN 1876-4517 / 1876-4525), chosen free-via-subscription and Scopus-verified. The
+  submission package is `docs/submission-foodsecurity.md`; **every decision is in
+  `docs/decisions.md` (D-01 … D-22)** — read that before changing the venue, the declarations, or
+  the table/figure count. **All journal mail goes to `jzbannister@atbu.edu.ng`**, which is Google
+  Workspace (Gmail) hosted — check that inbox for status.
 - **Venue history, and the two traps in it.** AJLP&GS was dropped on a Scopus check and never
   submitted. Town and Regional Planning was abandoned over its AI clause and **never submitted** —
   do not record it as a rejection. TeMA **did** receive the manuscript and desk-rejected it on
   **scope** on 19 Oct 2026, in under 24 hours, without a reviewer: a scope screen, not an
-  evaluation, and nothing to revise in response.
-- **The AI declaration is REQUIRED and must not be removed.** TeMA had no AI policy, so it was
-  deleted on 2026-10-18; that reasoning was venue-specific. Taylor & Francis requires
-  acknowledgement and counts coding assistance as a permitted use. The declaration names **DeepSeek
-  Flash 4.1 (build 1017)** and **Opus 5.5**, as the submission form's attestation demands, and
-  states that no generative tool produced data, a figure, a map or an interpretation. Never tick an
-  AI attestation against a declaration that omits the tool names and versions — ask the author.
-- **Current manuscript constraints** (AGR): **APA** references (`csl: apa.csl`, not the inhouse
-  Harvard in `manuscript/trp-harvard.csl`); **200-word** abstract, **4–6** keywords; **7,000 words**
-  including references (currently 6,136); **no more than 6 tables and figures combined** — the
-  article carries 4 tables and 2 figures, and anything further goes to `manuscript/supplementary.qmd`.
-  The holdover script `scripts/fix_docx_trp.py` is still the one to use, despite its name: it
-  produces TNR 12 pt single-spaced and injects the author block, and
-  `scripts/verify_trp_format.py` still gates it.
+  evaluation, and nothing to revise in response. African Geographical Review received it and
+  **rejected it after peer review** on 4 Dec 2026 (D-21) — that one *was* an evaluation.
+- **The AI declaration is REQUIRED and must not be removed.** The venue changes the *form* of it,
+  not the need for it. Under Taylor & Francis it was a standalone declaration; ***Food Security*
+  (Springer) requires LLM use to be documented in the Methods section instead**, so it now lives
+  at `## Use of generative AI tools` inside Materials and Methods (D-22). Either way it names
+  **DeepSeek Flash 4.1 (build 1017)** and **Opus 5.5**, and states that no generative tool
+  produced data, a figure, a map or an interpretation. Never tick an AI attestation against a
+  declaration that omits the tool names and versions — ask the author.
+- **Current manuscript constraints** (*Food Security*, Springer): **APA 7** references
+  (`csl: apa.csl`); abstract **one paragraph**, no citations, no undefined abbreviations (currently
+  ~198 words); title **under 25 words**; running title **≤70 characters**; body **~8,000 words**
+  excluding abstract, keywords, references, figures and tables (currently ~4,755); **line numbering
+  is MANDATORY** — a manuscript without it is returned, so `scripts/add_line_numbers.py` must run
+  after `fix_docx_trp.py` and `normalize_docx_meta.py` on every render. Required sections are
+  Introduction, Materials and Methods, Results, Discussion, with **Results and Discussion
+  separate**; do not use "Methodology"/"Background"/"Data" headings. Declarations go under a
+  single **"Statements and Declarations"** heading. Author bios (50–150 words) are required;
+  photos may be refused explicitly. **≥4 suggested reviewers from ≥2 countries** who are not at
+  ATBU are mandatory. The holdover script `scripts/fix_docx_trp.py` is still the one to use,
+  despite its name: it produces TNR 12 pt single-spaced and injects the author block, and
+  `scripts/verify_trp_format.py` still gates it. Full requirement table:
+  `docs/submission-foodsecurity.md`.
 - **Author's name: `Jerry Zachary Bannister`** (family name *Bannister*), as given by ORCID
   `0009-0002-3302-9558`. Corrected from "Jerry Bannister Zachary" on 2026-10-16 — an earlier
   commit had it as "Ibrahim Yohanna". Do not reintroduce either spelling: the ORCID record is

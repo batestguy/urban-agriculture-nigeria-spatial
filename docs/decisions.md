@@ -468,6 +468,98 @@ gate, 54 in the manuscript gate, 24 README claims).
 
 ---
 
+## D-21 · 2026-12-04 · African Geographical Review rejected the paper after review
+
+**Outcome — an event, recorded because it changes the venue.** Not a decision and not a scope
+screen: this time the manuscript reached reviewers.
+
+**Evidence (read at source, 2026-12-05).** Email from
+`African Geographical Review <onbehalfof@manuscriptcentral.com>` to `jzbannister@atbu.edu.ng`,
+**Fri 4 Dec 2026, 06:09**, subject *African Geographical Review - Decision on Manuscript ID
+RAFG-2026-0302*, body dated `04-Dec-2026`:
+
+> "Your manuscript entitled "Where urban agriculture concentrates in Nigerian cities: A spatial
+> analysis with coverage correction" which you submitted to African Geographical Review, has been
+> reviewed."
+>
+> "I regret to inform you that the reviewers have raised concerns, and therefore your paper cannot
+> be accepted for publication in African Geographical Review."
+
+**This is materially different from the TeMA outcome (D-05).** TeMA desk-rejected in under 24
+hours with no reviewer, on scope. Here the paper **was peer reviewed** and the editor cites
+reviewers' concerns. The paper has therefore now been through peer review for the first time in
+this project's history.
+
+**The comments are NOT in the email and have NOT yet been read.** The message carries no reviewer
+report and no attachment. The reports are held in ScholarOne (`mc.manuscriptcentral.com/rafg`)
+under the same manuscript ID, behind the author's own login. **Do not describe, summarise or
+respond to the reviewers' concerns until they have actually been read there.** An earlier version
+of this project invented a Scopus ID from a plausible-looking search summary (see the corrections
+section); the same discipline applies to reviewer reasoning.
+
+**The Taylor & Francis transfer offer was declined on cost grounds.** A second email from
+`transfer@tandf.co.uk`, same day 08:09, offered transfer to **Cogent Social Sciences** only — an
+open-access journal charging an APC. That fails the author's "free to publish" constraint (D-07),
+so the offer is not being taken up. It is recorded here so a later reader does not think it was
+overlooked.
+
+**Status:** Rejected. Venue search reopened. The next venue is chosen under D-22.
+
+---
+
+## D-22 · 2026-12-05 · Food Security selected as the next venue
+
+**Decision.** Target ***Food Security* — The Science, Sociology and Economics of Food Production
+and Access to Food** (Springer, ISSN **1876-4517**, e-ISSN 1876-4525).
+
+**Why the paper fits it.** The manuscript's own abstract opens "Urban agriculture is promoted as a
+lever for urban food security in Nigeria". Food Security's remit is exactly that causal chain, and
+its recent record is not thin in this area: of its last 200 deposited items, **23.5% mention
+Africa, 3.0% Nigeria, 11.5% use spatial/GIS vocabulary, and 3.0% address urban agriculture**
+(Crossref sampling, `.scratch/agri_venues.py`, 2026-12-05). That is the highest Africa density of
+any free agricultural journal tested and a genuine urban-agriculture footprint.
+
+**Scopus — verified by instrument, not summary (per D-06).**
+`https://api.elsevier.com/content/serial/title/issn/18764517` returns HTTP 200 with a
+`scopus-source` link, **sourceId 19500157549**, publisher Springer Science and Business Media B.V.
+
+**Cost — free, verified on the publisher's own page.** Springer's journal page states: "authors
+have a choice between publishing their work under the **subscription model (publication free of
+charge)** or as Open Access (with APC fee)." The $2,790 figure in OpenAlex is the **optional**
+Open Choice price, not a fee the author must pay — exactly the distinction D-07 established. The
+subscription route costs nothing.
+
+**Metrics as displayed by the publisher (2025):** Journal Impact Factor **4.5**, 5-year **7.7**,
+median **36 days** submission to first decision.
+
+**What this choice is trading away, stated plainly.** The strongest *fit* in the agricultural
+cohort was **International Journal of Agricultural Sustainability** (T&F, ISSN 1473-5903) — it has
+published "urban agriculture: evidence from secondary towns in Ethiopia" and "urban agriculture
+dynamics in two sub-Saharan cities", and carries the cohort's highest 2-year mean citation rate
+(9.54). It was **not** chosen because it is **fully open access with a mandatory APC of $2,630**
+(`is_oa: true`, in DOAJ), which fails the free constraint. Food Security is the best-fitting venue
+that is actually free.
+
+**Rejected on cost, recorded so the search is reproducible.** Int J of Agricultural Sustainability
+($2,630), Renewable Agriculture and Food Systems ($3,550), African Journal of Food, Agriculture,
+Nutrition and Development ($750), Tropical and Subtropical Agroecosystems ($150), Journal of
+Agricultural Extension ($100); Journal of Agriculture and Rural Development in the Tropics and
+Subtropics is free but publishes only ~11 items/yr and has no Crossref journal record.
+
+**Rejected on fit.** Agricultural Systems (0.0% Nigeria, 0.5% urban agriculture), Outlook on
+Agriculture (0.5% urban agriculture), African Journal of Agricultural and Resource Economics (0.0%
+urban agriculture, agricultural economics remit).
+
+**Also viable but not chosen.** *Agriculture and Human Values* (Springer, 0889-048X) is free, has
+IF 4.3 and a 6-day median first decision, and is the flagship for urban-agriculture scholarship —
+but it is a qualitative/values journal that publishes 6.5% spatial methods, so a spatial-statistics
+paper risks a repeat of the scope screen. It is the standing second choice if Food Security
+returns the paper on scope.
+
+**Status:** In preparation. Submission requires the author's explicit go-ahead.
+
+---
+
 ## Open decisions
 
 Not yet made. Recorded so they are not silently forgotten.
