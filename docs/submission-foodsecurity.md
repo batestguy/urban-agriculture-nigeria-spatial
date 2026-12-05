@@ -49,60 +49,57 @@ Verified against the journal's own submission guidelines (fetched 2026-12-05,
 
 49 characters (limit 70).
 
-## 4. Suggested reviewers — **2 of 4 emails verified**
+## 4. Suggested reviewers — **complete: 4 verified, 2 countries**
 
-Affiliations below were verified against the published papers via OpenAlex (2026-12-05). Emails
-were then traced to sources that actually publish them; **two are verified and three are not**.
-The journal requires at least four reviewers from at least two countries, with name, email,
-affiliation and a specific justification each. **The list cannot be submitted as it stands:** two
-addresses are still missing, and no address was guessed.
+The journal requires at least four reviewers, from at least two countries, none at ATBU, each with
+name, email, affiliation and a specific justification. **That requirement is now met.** Every
+address was taken from a page that publishes it itself — nothing was guessed.
 
-| # | Name | Affiliation | Country | Email status |
+| # | Name | Affiliation | Country | Email |
 |---|---|---|---|---|
-| 1 | Benjamin Herfort | Heidelberg University / HeiGIT | Germany | **Verified** — publisher `mailto:` link on the Nature Communications article, and the HeiGIT team page |
-| 2 | Alexander Zipf | Heidelberg University / HeiGIT | Germany | **Verified** — HeiGIT team page `mailto:` link |
-| 3 | Muki Haklay | University College London | United Kingdom | Not obtained — UCL returned 502/404 on every profile path tried |
-| 4 | Enrico Gottero | Politecnico di Torino, Viale Mattioli 39, 10125 Torino | Italy | Not obtained — MDPI withholds the address; Polito staff URL returned 400 |
-| 5 | Yana Prados | Czech University of Life Sciences Prague | Czechia | Not obtained |
+| 1 | Benjamin Herfort | Heidelberg University / HeiGIT | Germany | verified |
+| 2 | Alexander Zipf | Heidelberg University / HeiGIT | Germany | verified |
+| 3 | Monika Kuffer | University of Twente, ITC | Netherlands | verified |
+| 4 | Richard V. Sliuzas | University of Twente, ITC | Netherlands | verified |
 
-**The addresses themselves are kept out of this file deliberately.** This repository is public on
-GitHub, so committing colleagues' contact details would republish them; they live in
-`.reviewers.local.md`, which is gitignored (`.gitignore:99`). Everything needed to write the
-submission — names, affiliations, countries and justifications — is below.
+**The addresses are deliberately not written here.** This repository is public on GitHub, so
+committing colleagues' contact details would republish them. They are in `.reviewers.local.md`,
+which is gitignored (`.gitignore:99`) and confirmed invisible to `git status`.
 
-**What was tried, so it is not repeated blindly:** MDPI landing page and PDF (CORS-blocked,
-then address withheld), HeiGIT team and profile pages (success — that is where the two verified
-addresses came from), UCL profile paths (502, then 404), Politecnico staff URL (400),
-DuckDuckGo (bot challenge), Bing (no addresses in results), and server-side fetch of MDPI
-(HTTP 403). Nature Communications was the only publisher that printed a corresponding address.
+### Per-reviewer justification (required by the journal)
 
-### Per-reviewer justification (required by the journal, and already written)
+1. **Herfort** — lead author of the global OpenStreetMap building-completeness analysis (Nature
+   Communications, 2023) on which this paper's coverage correction is directly built. The single
+   most qualified person to judge whether the exposure control is specified correctly.
+2. **Zipf** — head of HeiGIT and co-author of that same completeness work; an authority on
+   volunteered geographic information quality at scale.
+3. **Kuffer** — professor at ITC Twente working on urban remote sensing and deprivation mapping in
+   African cities. Best placed to judge whether the OpenStreetMap feature extraction and the
+   city-bounding-box definition are defensible for this setting.
+4. **Sliuzas** — professor emeritus at ITC Twente, urban planning and GIS for cities in the Global
+   South. Suited to judging the land-policy argument the paper draws from its spatial results.
 
-1. **Herfort** — lead author of the global OpenStreetMap building-completeness analysis
-   (Nature Communications, 2023) on which this paper's coverage correction is directly built. He
-   is the single most qualified person to judge whether the exposure control is specified
-   correctly.
-2. **Zipf** — head of HeiGIT and a co-author of that same completeness work; a GIScience
-   authority on volunteered geographic information quality at scale.
-3. **Haklay** — author of the foundational critique of VGI quality (2010) that this study treats
-   as a hypothesis to be tested rather than an assumption. Best placed to judge whether the test
-   is adequate.
-4. **Gottero** — works on spatial approaches to urban and peri-urban agriculture; represents the
-   agricultural rather than the geospatial side of the paper's readership.
-5. **Prados** — works on drivers of urbanisation and land-use change in African cities, which is
-   the peri-urban land-conversion pressure this paper's policy argument rests on.
+### Honest weaknesses of this list
 
-Four countries are represented (DE, GB, IT, CZ) and none is ATBU. Reviewers 1–3 are cited in the
-manuscript, which is normal and permitted. **Do not submit the list until every email is
-verified** — and, separately, consider whether naming a cited author as a reviewer is the
-impression you want to give; an uncited specialist may read better.
+- **It is uniformly geospatial.** None of the four is a food-security or agricultural economist.
+  That is the right composition for judging a coverage-correction method, and the wrong
+  composition for judging the journal's central subject. The strong original picks — Haklay (UCL),
+  Gottero (Politecnico di Torino), Prados (Czech ULS) — are better disciplinary fits but their
+  addresses could not be verified. **If the author can supply one of them from the paper directly,
+  swap it in for Sliuzas**, who is emeritus and the least available of the four.
+- **Herfort and Zipf are cited in the manuscript.** Normal and permitted, but worth knowing.
+- **Two pairs share an institution.** Allowed by the journal, which only bars the author's own
+  institution.
 
-### The alternative, if the remaining addresses cannot be found
+### What was tried, so it is not repeated blindly
 
-Swap 3–5 for scholars whose institutional pages publish addresses openly. Heidelberg/HeiGIT
-worked because it publishes `mailto:` links on its team page; universities that do the same are
-much easier to satisfy this requirement with. Ask the author before substituting names, since
-reviewer choice is a professional judgement, not a clerical one.
+HeiGIT team page (success, two addresses), Nature Communications article `mailto:` (success), Twente
+people pages (success, two addresses), MDPI landing page and PDF (address withheld, then
+CORS-blocked), server-side fetch of MDPI (HTTP 403), UCL profile paths (502, then 404),
+Politecnico staff URL (400), Wageningen person and search pages (404, then 500), Glasgow staff
+(404 behind a cookie wall), DuckDuckGo (bot challenge), Bing (no addresses in results), PLOS search
+(returned no article links). The pattern that works is an institution that publishes `mailto:`
+links on its staff pages.
 
 ## 5. Cover letter (draft)
 
@@ -191,14 +188,14 @@ a problem with the manuscript.
 
 ## 8. Open items before upload
 
-1. **Two reviewer emails** (§4). Two of the four required are verified; Haklay and Gottero (or
-   replacements) still need addresses. Nothing has been guessed.
-2. **An Editorial Manager account.** `editorialmanager.com/fose` requires a username and password;
-   the author does not currently have a session there. Registration is the author's step.
-3. **Author photo or explicit refusal** — the journal accepts either.
-4. **Bio wording** — confirm or edit the 78-word draft.
-5. **Open Choice** — decline it. It is optional and costs nothing to decline; the subscription
+1. **An Editorial Manager account.** `editorialmanager.com/fose` requires a username and password;
+   there is no session there. Registration is the author's step and the only remaining hard block.
+2. **Author photo or explicit refusal** — the journal accepts either.
+3. **Bio wording** — confirm or edit the 78-word draft.
+4. **Open Choice** — decline it. It is optional and costs nothing to decline; the subscription
    route is free.
+5. **Decide whether to swap a reviewer.** The four are all geospatial; §4 explains the trade and
+   names the better-fitting alternatives.
 
-Nothing has been submitted. The upload itself is the one step that has not been attempted, because
-it needs (2) and cannot be undone.
+Nothing has been submitted. The upload is the one step not attempted, because it needs (1) and
+cannot be undone.
