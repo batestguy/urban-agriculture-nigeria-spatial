@@ -10,8 +10,9 @@
   reviewer reports are in ScholarOne and the author chose not to read them. The T&F transfer offer
   (Cogent Social Sciences, APC-paying) was declined. The next venue is ***Food Security***
   (Springer, ISSN 1876-4517 / 1876-4525), chosen free-via-subscription and Scopus-verified. The
-  submission package is `docs/submission-foodsecurity.md`; **every decision is in
-  `docs/decisions.md` (D-01 … D-22)** — read that before changing the venue, the declarations, or
+  submission package is `docs/submission-foodsecurity.md` and the current state is
+  `docs/handoff-2026-12-05.md`; **every decision is in
+  `docs/decisions.md` (D-01 … D-23)** — read that before changing the venue, the declarations, or
   the table/figure count. **All journal mail goes to `jzbannister@atbu.edu.ng`**, which is Google
   Workspace (Gmail) hosted — check that inbox for status.
 - **Venue history, and the two traps in it.** AJLP&GS was dropped on a Scopus check and never
@@ -80,7 +81,7 @@
   (now marked resolved by the venue change).
   `docs/venue-search-2026-11-09.md` — the search that selected AGR, with the Scopus verification
   instrument and the fit evidence. Supersedes the shortlist in `docs/venue-options.md`.
-  `docs/decisions.md` — **the canonical decision log (D-01 … D-16).** Append, never rewrite.
+  `docs/decisions.md` — **the canonical decision log (D-01 … D-23).** Append, never rewrite.
   `docs/venue-options.md` — the earlier shortlist and the evidence behind each choice; §2 is TeMA.
   Its header still announces TRP as the decision and does not record TeMA's rejection — treat
   `docs/decisions.md` as authoritative where they differ.
