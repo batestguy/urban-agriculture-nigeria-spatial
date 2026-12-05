@@ -652,6 +652,50 @@ paper's substance changed in order to place it here.
 
 ---
 
+## D-25 · 2026-12-05 · The Editorial Office sent the submission back once; corrected and re-approved
+
+**What happened.** At 08:15 on 5 December 2026, JEO Assistant Raiza Mae Ramirez returned
+FOSE-D-26-01687 with three defects found in the editorial pre-check. This is the journal's
+technical check before a submission is formally lodged, **not a decision on the paper**: the
+manuscript went back to the author, was corrected, and was approved again the same day.
+
+The three defects, verbatim:
+
+> • The complete title of the article and the complete author information must be BOTH in the
+> Abstract file section and the Manuscript Text File.
+> • The following figures are included in the manuscript but are not cited in the text: Fig. 1.
+> • The following figures are included in the manuscript but are not cited in the text: Fig. 2.
+
+**Why the first one happened — two distinct causes.** The abstract item (`abstract.docx`) carried
+only the title and the author's name: no affiliation, e-mail or ORCID. Separately, the rendered
+manuscript title read "…Nigerian cities **A** spatial analysis…" with no colon, because the title
+came from `title:` plus `subtitle:` in the YAML, and Quarto joins them with a space. The rendered
+title therefore never matched the full title typed into Editorial Manager's Full Title field.
+
+**Fixes applied.**
+1. `title:` and `subtitle:` merged into a single `title:` carrying the colon, so every rendered
+   artefact now reproduces the full title exactly.
+2. `manuscript/em-items/abstract.md` gained the affiliation, e-mail and ORCID lines and was
+   reconverted to `abstract.docx`; the abstract item and the manuscript file now state the same
+   title and the same author information.
+3. `Fig. 1` cited in the LISA paragraph ("Local statistics locate the clustering (Fig. 1)") and
+   `Fig. 2` at the end of the density-ranking paragraph, where each is actually discussed. The
+   literal strings "Fig. 1"/"Fig. 2" are used rather than Quarto's `@fig-` cross-reference syntax,
+   because that syntax renders as "Figure 1" and the office checks for the figure label as written.
+
+**Verification.** The DOCX was rebuilt through the full chain (`quarto render` →
+`fix_docx_trp.py --anonymise` → `normalize_docx_meta.py` → `add_line_numbers.py`).
+`verify_trp_format.py` passed; `Rscript build.R --audit` gave 62 checks / 0 discrepancies and
+54 checks / 0 discrepancies. Both replacement files were uploaded, the PDF was rebuilt, and the
+proof was text-extracted to confirm all three fixes before approving: the abstract section now
+shows title, name, affiliation, e-mail and ORCID; the text at lines 254 and 304–305 carries the
+figure citations.
+
+**Status:** Approved and resubmitted the same day. FOSE-D-26-01687 is back in Submissions Being
+Processed as a New Submission.
+
+---
+
 ## Open decisions
 
 Not yet made. Recorded so they are not silently forgotten.
