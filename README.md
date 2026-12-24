@@ -11,8 +11,8 @@
 
 ## Status
 
-The paper is being prepared for **Applied Spatial Analysis and Policy** (Springer). We switched our submission to this
-journal because it is a better fit for the work.
+The paper is being prepared for **Applied Spatial Analysis and Policy** (Springer). This is the main
+scope for now.
 
 **Watch:** [`urbanag-walkthrough.mp4`](urbanag-walkthrough.mp4), a captioned walkthrough of just over two minutes.
 **Read:** [`manuscript/manuscript.qmd`](manuscript/manuscript.qmd) and
