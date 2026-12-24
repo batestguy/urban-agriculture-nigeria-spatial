@@ -102,7 +102,7 @@ The measures, Models 1 to 3 and the targeting exercise were fixed in code before
 
 ## Use of generative AI tools
 
-The author conceived the study, decided on the national design and directed the work. The design and the additional checks were developed by the author working with Opus 5.6, a generative AI tool, which was also used to write and run the data-processing, analysis and figure code and to draft and edit the text. DeepSeek Flash 4.1 (build 1017) and Opus 5.5 assisted with code and prose at an earlier stage. No tool generated or altered data: all inputs are the public files named above, and every figure is drawn by code from them. The author reviewed the analysis and the text and takes full responsibility for the content.
+The author conceived the study, decided on its national scope, directed the work and takes full responsibility for the content. Opus 5.6, a generative AI tool, was used under the author's direction to help develop the design, to write and run the analysis code, and to draft and edit the text. DeepSeek Flash 4.1 (build 1017) and Opus 5.5 assisted at an earlier stage. No tool generated or altered data. The author reviewed the analysis and the text.
 
 # Results
 
