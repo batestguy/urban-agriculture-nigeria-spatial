@@ -100,3 +100,12 @@ results/figures/submission/
 # Reviewer contact details for the Food Security submission. Institutional addresses harvested from
 # publishers and university pages; the repository is public, so they stay out of version control.
 .reviewers.local.md
+
+# National layers (743 MB): rebuilt from the URLs and checksums in data/raw/provenance-national.json
+data/external/national/
+
+# Author's private submission notes: kept on disk, not published.
+docs/decisions.md
+docs/handoff-*.md
+docs/venue-*.md
+docs/submission-*.md
