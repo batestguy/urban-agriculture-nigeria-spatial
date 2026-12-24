@@ -19,8 +19,7 @@ of 775 units were never searched, so their zeros are missing data. Check: `analy
 ## D-27 (24 December 2026): national data, and Applied Spatial Analysis and Policy
 
 One dated OpenStreetMap extract (23 December 2026) for all 774 areas, compared with three satellite cropland maps. The
-submission is prepared for *Applied Spatial Analysis and Policy* (Springer), subscription route. This is the main scope for
-now.
+paper was submitted to *Applied Spatial Analysis and Policy* (Springer), subscription route, on 24 December 2026.
 
 Departures from the plan fixed before the data were seen: Poisson with a BYM2 spatial effect is reported in place of the
 negative binomial form, whose dispersion was not identified; two further cropland maps, the within-state comparison and

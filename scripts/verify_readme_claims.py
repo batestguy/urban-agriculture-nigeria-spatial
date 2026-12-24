@@ -24,6 +24,12 @@ claims = {
     "partial search": f"Moran's *I* of {float(fr[3]['I']):.2f}, against {float(fr[0]['I']):.2f} in the full national data",
     "priority areas": f"We list {un['lgas']} such areas",
 }
+rr = lambda r: f"{float(r['rr']):.2f} ({float(r['lo']):.2f} to {float(r['hi']):.2f})"
+for term, name in {"l_crop": "Satellite cropland share", "l_bld": "Mapped buildings per person", "l_hwy": "Mapped highway density", "l_pop": "Population density"}.items():
+    claims[f"model table: {name}"] = f"| {name} | {rr(pick('model_M2.csv', term=term))} | {rr(pick('model_M2_pois.csv', term=term))} |"
+for b in ("0.1", "0.2", "0.3"):
+    q = pick("targeting.csv", **{"class": "All", "budget": b})
+    claims[f"targeting table: {pc(b)}%"] = f"| {pc(b)}% | {pc(q['satellite'])}% | {pc(q['osm_density'])}% | {pc(q['random'])}% ({pc(q['rlo'])} to {pc(q['rhi'])}) |"
 bad = [k for k, s in claims.items() if s not in text]
 for k, s in claims.items(): print("[FAIL]" if k in bad else "[ok]", k, "->", s)
 print(f"{len(claims)-len(bad)} of {len(claims)} README claims match the results"); sys.exit(bool(bad))

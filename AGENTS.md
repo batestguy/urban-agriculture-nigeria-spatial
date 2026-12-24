@@ -4,8 +4,8 @@
 - **A spatial study of urban agriculture in Nigeria, by Jerry Zachary Bannister** (Statistician,
   Abubakar Tafawa Balewa University, Bauchi; `jzbannister@atbu.edu.ng`). Manuscript: *Can volunteered maps show planners
   which farmland to protect? A national test across Nigeria's local government areas*.
-- **Status (24 December 2026):** prepared for *Applied Spatial Analysis and Policy* (Springer), the main scope for now.
-  Not yet submitted. Analysis: `bash analysis/national/run_national.sh`. Upload files:
+- **Status (24 December 2026):** submitted to *Applied Spatial Analysis and Policy* (Springer), subscription route,
+  on this date. Analysis: `bash analysis/national/run_national.sh`. Upload files:
   `python scripts/build_submission.py` (writes `manuscript/submission/`, exits non-zero if a check fails). Video:
   `python scripts/build_walkthrough.py`. README gate: `python scripts/verify_readme_claims.py`.
 - **The five-city results are superseded; do not cite or restore them** (`docs/decisions.md` D-26). `analysis/spatial/`,

@@ -458,5 +458,5 @@ deliberately skipped — the skip list is the part that matters.
 
 - All 774 local government areas analysed with one dated OpenStreetMap extract and three satellite cropland maps.
 - The first five-city results are superseded (`docs/decisions.md` D-26).
-- Main scope for now: *Applied Spatial Analysis and Policy* (Springer).
+- Submitted to *Applied Spatial Analysis and Policy* (Springer), subscription route, on 24 December 2026.
 - README and walkthrough video rebuilt for the new paper.

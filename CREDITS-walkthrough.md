@@ -1,6 +1,6 @@
 # Walkthrough video
 
-`urbanag-walkthrough.mp4` is a silent, captioned tour of the paper prepared for *Applied Spatial Analysis and Policy*.
+`urbanag-walkthrough.mp4` is a silent, captioned tour of the paper submitted to *Applied Spatial Analysis and Policy*.
 `urbanag-walkthrough-moi-je-prouve.mp4` has the same picture with music.
 
 Contents: the question; the data; satellite cropland beside mapped farmland; the blank areas; the link with mapped roads;
