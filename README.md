@@ -25,9 +25,9 @@
 
 ## Video
 
-[![Title frame of the walkthrough video with a play button. Click to open the video](docs/media/poster.png)](https://github.com/batestguy/urban-agriculture-nigeria-spatial/blob/master/urbanag-walkthrough.mp4)
+[![Title frame of the walkthrough video with a play button. Click to open the video](docs/media/poster.png)](https://cdn.jsdelivr.net/gh/batestguy/urban-agriculture-nigeria-spatial@master/urbanag-walkthrough.mp4)
 
-**[Watch the walkthrough](https://github.com/batestguy/urban-agriculture-nigeria-spatial/blob/master/urbanag-walkthrough.mp4)**
+**[Watch the walkthrough](https://cdn.jsdelivr.net/gh/batestguy/urban-agriculture-nigeria-spatial@master/urbanag-walkthrough.mp4)**
 (just over two minutes, captioned, no sound) ·
 [direct download](https://github.com/batestguy/urban-agriculture-nigeria-spatial/raw/master/urbanag-walkthrough.mp4)
 
