@@ -1,0 +1,11 @@
+kind,inside,n
+allotments,TRUE,12
+farmland,FALSE,2927
+farmland,TRUE,9258
+farmyard,FALSE,244
+farmyard,TRUE,1025
+garden,TRUE,215
+greenhouse_horticulture,TRUE,4
+orchard,FALSE,39
+orchard,TRUE,200
+plant_nursery,TRUE,2

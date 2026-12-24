@@ -1,0 +1,3 @@
+map,n,sat,both,jaccard,expected_both
+hh_osm,5,185,0,0,1.1950904392764858
+hh_share,2,185,0,0,0.4780361757105943

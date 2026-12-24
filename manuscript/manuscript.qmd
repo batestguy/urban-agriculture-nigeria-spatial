@@ -1,730 +1,242 @@
 ---
-title: "Where urban agriculture concentrates in Nigerian cities: A spatial analysis with coverage correction"
-author:
-  - name: "Jerry Zachary Bannister"
-    affiliation: "Statistician, Abubakar Tafawa Balewa University (ATBU), Bauchi, Nigeria"
-    email: "jzbannister@atbu.edu.ng"
-    corresponding: true
-    orcid: "0009-0002-3302-9558"
-# The affiliation is stated twice on purpose, and scripts/verify_author_block.py fails the
-# build if the two copies ever disagree. Quarto's HTML path renders `author[].affiliation`;
-# Quarto's author normalisation then consumes that key before the LaTeX title partial runs,
-# and pandoc's docx writer ignores it too -- so the PDF and the Word file need this second,
-# top-level copy to render at all. Keeping only one of them silently loses the affiliation
-# from one of the three outputs.
-author-affiliation: "Statistician, Abubakar Tafawa Balewa University (ATBU), Bauchi, Nigeria"
-date: last-modified
-date-format: "D MMMM YYYY"
-abstract: |
-  Urban agriculture is promoted as a lever for urban food security in Nigeria, yet its spatial
-  distribution has rarely been measured; the literature is dominated by single-city surveys that
-  cannot say where cultivation concentrates. Planning needs that evidence: protecting
-  agricultural land requires knowing which land. The obstacle: volunteered geographic
-  information is contributed unevenly, so a map of cultivation is easily confused with a map of
-  mapping effort. This study measures where cultivated land concentrates across Nigerian Local
-  Government Areas and tests whether the pattern survives coverage correction. Cultivated-land
-  features were extracted from OpenStreetMap for five cities and analysed over 774 Local
-  Government Areas using Moran's I, false-discovery-rate-controlled local indicators, a
-  join-count test and Ripley's K; scale was modelled by negative binomial regression with area
-  as exposure. Density is strongly clustered (Moran's I = 0.300) and falls by about
-  66 per cent per doubling of Local Government Area, and the scale effect strengthens rather than
-  disappears under coverage control.
-  Because clustering places the activity in a few identifiable areas, targeted rather than
-  blanket land protection becomes feasible; the same data without the control would have
-  supported a climate conclusion it cannot carry. These findings describe one 2026 snapshot of
-  mapped cultivation within city regions, not statutory urban agriculture.
-  *Keywords:* urban agriculture; Nigeria; OpenStreetMap; spatial autocorrelation; volunteered
-  geographic information; land policy
+title: "Can volunteered maps show planners which farmland to protect? A national test across Nigeria's local government areas"
 bibliography: references.bib
 csl: apa.csl
 format:
-  html:
-    toc: true
-    toc-depth: 3
-    number-sections: true
-    embed-resources: true
-    theme: [cosmo, brand]
-    fig-cap-location: bottom
-    code-fold: true
-    code-summary: "Show the code"
-    df-print: kable
-    smooth-scroll: true
-    link-citations: true
-  pdf:
-    toc: true
-    number-sections: true
-    colorlinks: true
-    # Quarto's stock LaTeX title partial prints only the author NAME; the affiliation
-    # lives in the top-level `author-affiliation` key (see the note beside it) and is
-    # typeset here. manuscript/template.tex is Quarto's own thin top-level template,
-    # copied verbatim because Quarto only honours `template-partials` when a `template`
-    # is also supplied (without one the render silently loses scrartcl).
-    # Re-copy both from Quarto's share/formats/pdf/pandoc/ on a Quarto upgrade.
-    template: template.tex
-    template-partials:
-      - title.tex
   docx:
     toc: false
     number-sections: true
     reference-doc: reference.docx
-    # Captions stay as the paragraph kable() writes above each table; the docx post-process
-    # keeps it with the table and clears space below it, so it cannot be orphaned.
-    tbl-cap-location: bottom
+  html:
+    embed-resources: true
+    number-sections: true
 ---
 
+<!-- Double-blind text. Author details live in title-page.qmd only. Every number below is read from
+     results/national/*.csv; the assertions in the setup chunk stop the render if a sentence stops being true. -->
 
 ```{r setup}
 #| include: false
 knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
-library(sf); library(dplyr); library(readr); library(ggplot2)
-library(spdep); library(MASS); library(jsonlite)
+suppressMessages({library(dplyr); library(readr); library(knitr)})
+R <- function(f) as.data.frame(read_csv(sprintf("../results/national/%s.csv", f), show_col_types = FALSE))
+n0 <- function(x) formatC(round(x), format = "d", big.mark = ",")
+f <- function(x, d = 2) sub("^-", "−", formatC(round(x, d) + 0, format = "f", digits = d))
+pc <- function(x, d = 0) f(100 * x, d)
+ci <- function(a, b, d = 2) paste(f(a, d), "to", f(b, d))
+ag <- R("agreement"); rownames(ag) <- ag$class
+mo <- R("moran"); mI <- setNames(mo$I, mo$variable); md <- R("models"); hs <- R("hotspots"); hl <- R("hotspots_lga")
+tg <- R("targeting"); fr <- R("frame"); pt <- R("points"); rownames(pt) <- pt$set; rb <- R("robust"); rf <- R("reference"); rownames(rf) <- rf$map
+rr <- R("reference_rho"); cn <- R("concentration"); st <- R("states"); un <- R("unmapped_summary"); ar <- R("area_effect"); rownames(ar) <- ar$model
+rd <- R("rho_difference"); vf <- R("vif"); d <- as.data.frame(read_csv("../data/processed/national/lga_analysis.csv", show_col_types = FALSE))
+g <- function(m, t) md[md$model == m & md$term == t, ]; rrci <- function(m, t) {x <- g(m, t); sprintf("%s (%s)", f(x$rr), ci(x$lo, x$hi))}
+T <- function(c, b, k) tg[tg$class == c & tg$budget == b, k]
+kano <- hl$state[hl$hh_osm]
+stopifnot(un$lgas == 45, un$states == 5,                                                     # the claims made in words
+  hs$both == 0, all(kano == "Kano"), sum(hl$hh_osm) == 5, all(hl$class[hl$hh_osm] == "Urban"),
+  g("M1","l_crop")$lo < 1, g("M1","l_crop")$hi > 1, g("M2","l_crop")$lo > 1, g("M2_pois","l_crop")$lo < 1, g("M2_pois","l_crop")$hi > 1,
+  sapply(c("M2","M2_pois","M2_icar","M2_bym"), function(m) g(m,"l_hwy")$lo > 3), rf$fe_hwy.2 > 4, rf$rr_hwy.2 > 2.9,
+  T("All",.1,"osm_density") < T("All",.1,"rhi"), T("All",.2,"osm_density") < T("All",.2,"rhi"), T("All",.3,"osm_density") < T("All",.3,"rhi"),
+  T("Urban",.1,"osm_density") > T("Urban",.1,"rhi"), T("Urban",.3,"osm_density") > T("Urban",.3,"rhi"), T("Urban",.2,"osm_density") < T("Urban",.2,"rhi"),
+  T("Urban",.1,"osm_share") < T("Urban",.1,"rhi"), T("Urban+Intermediate",.2,"osm_density") < T("Urban+Intermediate",.2,"random"),
+  rf$lo < 0, rf$hi > 0, rf$within < 0, rf[c("WorldCover","DEAfrica"),"t_osm"] < rf[c("WorldCover","DEAfrica"),"t_hi"], rf["GLAD","t_osm"] - rf["GLAD","t_hi"] < .005, sort(d$crop_share[match(hl$GID_2[hl$hh_osm], d$GID_2)])[4] < .07, rb$l_hwy_lo > 2.3, ar["adjusted","lo"] < 0, ar["adjusted","hi"] > 0,
+  mI["Residual, + spatial effect"] < 0, st$state[which.max(st$osm_km2)] == "Borno", rd$lo > 0, vf$vif < 5, fr$I[4] > fr$I[2], pt["Mapped farmland, urban LGAs","cropland"] < pt["Random points, urban LGAs","cropland"])
 ```
+
+## Abstract {.unnumbered}
+
+Planners asked to protect farmland around growing cities need to know where it is. OpenStreetMap is free, current and often used where official maps are missing, but volunteers map some places far more than others. We test whether it can guide farmland protection in Nigeria. All `r n0(sum(d$n))` cultivated-land features in the December 2026 map were assigned to the `r nrow(d)` local government areas and compared with three independent satellite cropland maps. Mapped features were almost unrelated to satellite cropland (Spearman correlation `r f(rf["WorldCover","rho"])`) but rose steeply with mapped road density: one standard deviation more roads went with `r f(g("M2","l_hwy")$rr,1)` times as many features, after allowing for cropland, buildings and population. Areas with no mapped feature hold `r pc(cn$zero_share_crop)` per cent of the country's satellite cropland. Choosing areas by mapped features captured about as much cropland as choosing at random nationally, although it did somewhat better in the most urban areas. Clusters in the two sources did not overlap. We also show that searching only selected cities and recording the rest as empty manufactures strong clustering and a steep size effect from randomly placed features. A volunteered map should therefore not decide which farmland to protect. It can add local detail to a satellite base, provided the searched area is published and blanks are treated as unknown. We list `r un$lgas` populated, heavily cropped areas where new mapping would help most.
+
+**Keywords** Farmland protection · Volunteered geographic information · OpenStreetMap · Data quality · Spatial autocorrelation · Nigeria
 
 # Introduction
 
-Urban agriculture, the production, processing and marketing of food within and around cities, is promoted by the Food and Agriculture Organization as a lever for both urban food security and circular-economy goals [@fao2023]. In Nigeria the case for it is easy to state. The urban population reached 146.5 million in 2024, a majority of the national total, and food inflation has repeatedly exceeded thirty per cent in recent years, making urban food access a live political problem rather than a distant development goal.
+Growing cities consume the farmland that surrounds them. The pattern is documented across Africa, from the residential land market of Kumasi [@cobbinah2017] to the farmland lost around a single Ethiopian town [@tafesse2026], and much of the world's cropland lies close enough to cities to be exposed to it [@thebo2014]. In Nigeria, research on farming in and near cities has mostly used household surveys, which show who farms, with what income and food-security consequences, and what shapes the choice of location [@ibok2014; @taiwo2014; @wuyep2018; @elum2025]. Reviews of the field argue that planning should respond to the spatial variety of urban and peri-urban farming [@gottero2025]. Acting on that advice requires a map. A planning authority that can protect only part of its territory must decide which part, and a survey of one city cannot tell a national or state agency where to begin.
 
-The evidence base, however, is largely non-spatial (see the literature review below). Urban agriculture in Nigeria has been studied through household surveys that establish who farms and why, among urban food-crop farmers in Cross River State [@ibok2014], fish farmers in Jos [@wuyep2018], and urban households facing gendered food insecurity [@elum2025], and through reviews that establish what policy ought to do [@gottero2025]. Such work cannot answer the questions that land-use planning actually poses. *Where* does cultivation concentrate? Is it dispersed or clustered? Should a city protect a small number of intensively farmed areas, or many scattered ones? What area of land is involved? Policy documents acknowledge the gap: successive Nigerian urban policy frameworks commit to safeguarding agricultural land without providing instruments to identify it.
+OpenStreetMap is an obvious candidate. It is free, covers the whole country, records land use, and is updated daily. It is also volunteered, and volunteers do not work evenly. Its completeness varies with development, population and the attention of organised mapping campaigns [@haklay2010; @herfort2021; @herfort2023; @schroder2021], and its land-use layer is less studied and less complete than its roads and buildings [@zhou2022]. The general warning is well known [@senaratne2017]. What an applied reader lacks is the consequence: if an agency used this map to choose where to protect farmland, how much farmland would it miss?
 
-Cities across West Africa face the same pressure from a different direction, as urban expansion converts peri-urban farmland faster than planning systems can respond [@cobbinah2017; @prados2026]. The spatial question is therefore not only academic: it determines whether land protection is targeted or aspirational.
+This paper answers that question for Nigeria's local government areas, the lowest tier of government and a unit long used for national spatial analysis [@ojo2010; @madu2011]. It asks four things.
 
-Satellite and crowdsourced data have changed what is measurable, but they bring their own problem. OpenStreetMap is the most complete openly licensed source of intra-urban land-use data available, and it is contributed unevenly. Coverage is known to vary systematically with wealth, population density and contributor attention, both globally and within regions [@haklay2010; @herfort2023]. In Nigeria this matters acutely: Kano is among the best-mapped states in the country, and Kano is also where most cultivation is recorded. Any analysis that treats mapping density as agricultural density risks measuring the behaviour of volunteers rather than the behaviour of farmers.
+1. Does the density of mapped farmland features follow the density of cropland seen by satellites?
+2. If not, does it follow mapping effort?
+3. How much cropland would be captured if areas were chosen for protection from the volunteered map, compared with a satellite map and with chance?
+4. What happens to standard spatial statistics when only some cities are searched and all other areas are recorded as empty?
 
-This paper takes that risk seriously rather than setting it aside. It asks three questions of a
-national-layer dataset, and tests each against the objection that most threatens it.
+The fourth question concerns a common shortcut. Map data are often downloaded city by city, and it is easy to treat the places that were not searched as having no farmland features. The resulting clusters and size effect can look convincing although the search design produced them.
 
-- **H1, clustering.** Is cultivation clustered across Local Government Areas, or distributed at random?
-- **H2, scale.** Does density depend on the size of the administrative unit?
-- **H3, coverage.** Do any observed patterns survive correction for the uneven completeness of the underlying map?
-
-The rest of this paper proceeds as follows. A literature review states the gap the study
-addresses. Materials and Methods describe the study area, the design, the data and the analysis.
-Results follow, then a Discussion that states the contribution.
-
-## Literature review
-
-Two bodies of research bear on this study, and they meet at a single question: whether the
-spatial distribution of urban cultivation can be measured at all from the data that exist.
-
-### Urban agriculture in Nigeria
-
-Research on urban agriculture in Nigeria has documented practice in detail, including who farms, at what
-scale, and under what tenure, and has consistently recommended that planning systems formalise
-it [@ibok2014; @wuyep2018; @elum2025; @gottero2025; @vagneron2007]. It has been studied through
-household surveys among urban food-crop farmers in Cross River State [@ibok2014], fish farmers in
-Jos [@wuyep2018], and urban households facing gendered food insecurity [@elum2025], and through
-reviews of what policy ought to do [@gottero2025]. That literature establishes the policy case
-but has not, so far as this study is aware, measured the spatial distribution of cultivation
-across administrative units. The gap matters because the recommendations it produces are spatial
-in form and non-spatial in evidence: a report advising that a state protect urban farmland
-cannot say which land without a map, and no such map has been published at national scale.
-
-Cities across West Africa face the same pressure from a different direction, as urban expansion
-converts peri-urban farmland faster than planning systems can respond [@cobbinah2017;
-@prados2026]. The spatial question is therefore not only academic, since it determines whether land
-protection is targeted or aspirational.
-
-### Volunteered geographic information and its biases
-
-The second body of work explains why a national map of this kind is difficult to trust.
-Satellite and crowdsourced data have changed what is measurable, and they bring their own
-problem. OpenStreetMap is the most complete openly licensed source of intra-urban land-use data
-available, and it is contributed unevenly. Coverage is known to vary systematically with wealth,
-population density and contributor attention, both globally and within regions [@haklay2010;
-@herfort2023; @jacobs2017]. In Nigeria this matters acutely: Kano is among the best-mapped states
-in the country, and Kano is also where most cultivation is recorded. An analysis that treats
-mapping density as agricultural density risks measuring the behaviour of volunteers rather than
-the behaviour of farmers.
-
-That critique is well established, but demonstrations that a specific finding survives it are
-less common. Work on OpenStreetMap completeness is the reason this study treats coverage as a
-hypothesis to be tested rather than an assumption to be set aside, and the exposure control
-described under Data collection below is a direct application of its concerns.
-
-### The gap this study addresses
-
-Taken together, the two literatures leave a specific opening. The urban-agriculture literature
-supplies the policy question without the spatial measurement; the volunteered-geographic-
-information literature supplies the methodological warning without an application that answers
-it. This study joins them by measuring the spatial distribution of cultivated land across
-Nigeria's Local Government Areas and then subjecting the measurement to an explicit control for
-mapping completeness. It does not replace the survey literature; it supplies the layer that
-recommendations of this kind have lacked.
-
-Three questions follow from that gap:
-
-- **H1, clustering.** Is cultivation clustered across Local Government Areas, or distributed at
-  random?
-- **H2, scale.** Does density depend on the size of the administrative unit?
-- **H3, coverage.** Do any observed patterns survive correction for the uneven completeness of
-  the underlying map?
-
-A fourth question, whether cultivation concentrates in drier areas, formed part of the original
-design and is *not* answered here. The available climate data cannot support it, and the reasons
-are given in the Results. The result is withdrawn rather than reported, and the withdrawal is
-treated as part of the contribution: the same data, analysed without the coverage correction
-described here, would yield confident conclusions that do not hold.
+The contribution is practical. The paper measures the planning loss from using a volunteered map as if it were a census of farmland, separates the influence of farmland from that of mapping effort at national scale, and turns the result into a short procedure and a list of places where new mapping would be most useful.
 
 # Materials and Methods
 
-## Study area
+## Study area and units
 
-Nigeria spans a steep agro-ecological gradient, from humid coastal forest to semi-arid Sahel, over roughly 1,000 km. Five cities were selected that sample that gradient and represent distinct urban forms: **Abuja** (planned federal capital, Guinea savanna), **Lagos** (coastal megacity, the largest urban agglomeration in Africa), **Kano** (ancient Sahelian commercial city in the most intensively farmed region of the country), **Port Harcourt** (humid Niger Delta, oil economy), and **Gombe** (mid-size savanna city in the north-east). Together they span annual rainfall from roughly 400 mm to 1,900 mm.
+The units are the `r nrow(d)` local government areas (LGAs) in version 4.1 of the GADM boundary file. A separate polygon for Lake Chad was excluded. LGAs range from `r n0(min(d$area_km2))` to `r n0(max(d$area_km2))` km², so all counts are analysed relative to area. LGAs were grouped by mean population density: urban (at least 1,500 people per km², `r ag["Urban","lgas"]` LGAs), intermediate (300 to 1,500, `r ag["Intermediate","lgas"]`) and rural (below 300, `r ag["Rural","lgas"]`). The two cut-offs are those of the international Degree of Urbanisation, applied here to whole LGAs, not to 1 km cells, so an "urban" LGA may still contain open land and a "rural" one may contain a town.
 
-## Research design
+## Volunteered farmland features
 
-The areal unit is the polygon of the GADM v4.1 boundary layer. Nigeria has 774 local government areas, the tier of government formally responsible for local land allocation and development control, which makes them the level at which any zoning instrument would operate. The study area comprises 775 of these polygons, of which 774 are local government areas and one, the Lake Chad polygon, is a water body containing no mapped cultivated-land feature. Their boundaries include several urban LGAs as small as 12 km² and rural LGAs exceeding 10,000 km².
+The source is the full OpenStreetMap extract for Nigeria distributed by Geofabrik, with data to 23 December 2026. A single dated file was used so that every LGA was searched in the same way and at the same moment. We kept every object tagged `landuse=farmland`, `landuse=farmyard`, `landuse=allotments` or `leisure=garden`, and assigned each to the LGA containing its centroid. This gave `r n0(sum(d$n))` features, of which `r n0(sum(d$n_farmland))` are farmland. The main measure is features per km². The second is the share of LGA area covered by mapped farmland and allotments. Orchards, greenhouses and nurseries were few and were left out.
 
-That nine-hundredfold spread in area is the reason this paper uses density rather than counts throughout. A count of ten features means something quite different in the 23.6 km² of Tarauni than in the 369 km² of Ikorodu.
+## Satellite cropland
 
-```{r density}
-#| include: false
-lga <- st_read("../results/lga_lisa.gpkg", quiet = TRUE)
-lga$log_area <- log(lga$area_km2)
-tibble::tibble(
-  Quantity = c("Local Government Areas", "LGAs containing ≥1 feature",
-               "Share of LGAs with any feature", "Features in total",
-               "LGAs with density exactly zero", "Median LGA area",
-               "LGA area range", "Density range", "Point reconciliation"),
-  Value = c(format(nrow(lga), big.mark = ","),
-            sprintf("%d (%.1f%%)", sum(lga$n > 0), 100 * mean(lga$n > 0)),
-            sprintf("%.1f%%", 100 * mean(lga$n > 0)),
-            format(sum(lga$n), big.mark = ","),
-            sprintf("%d (%.1f%%)", sum(lga$density == 0), 100 * mean(lga$density == 0)),
-            sprintf("%.0f km²", median(lga$area_km2)),
-            sprintf("%.1f – %s km²", min(lga$area_km2), format(round(max(lga$area_km2)), big.mark = ",")),
-            sprintf("%.3f – %.3f km⁻²", min(lga$density), max(lga$density)),
-            sprintf("%d of 484 features assigned", sum(lga$n)))
-) |> knitr::kable(caption = "The analysis frame. The final row confirms every feature reconciles to exactly one LGA.")
-```
+The main reference is ESA WorldCover 2021, a 10 m global land-cover map [@zanaga2022], read at its published 80 m overview, a regular sample of one pixel in 64. For each LGA we computed the share of pixels classed as cropland. No cropland map of sub-Saharan Africa is free of error, and maps can disagree with each other [@kerner2024]. Each key comparison was therefore repeated with two maps made by other teams with other methods: the Digital Earth Africa cropland extent map for 2019 [@burton2022], also read at 80 m, and the 2019 global cropland map of @potapov2022, in its 3 km percentage version. One LGA (Yauri, Kebbi State) has no valid pixels in the Digital Earth Africa map and is omitted from comparisons with it. We treat these maps as independent evidence on where cropland is, not as ground truth.
 
-## Data collection
+## Mapping effort and population
 
-Features were extracted from the OpenStreetMap Overpass API using the tags conventionally
-applied to cultivated land: `landuse=farmland`, `landuse=farmyard`, `landuse=allotments`, and
-`leisure=garden`. Queries were run against city bounding boxes in August 2026 and frozen to
-disk. Analysis reads only the frozen files; the network is never touched at analysis time.
+Mapping effort was measured with objects that have nothing to do with farming: all buildings (`r f(sum(d$buildings)/1e6,1)` million) and all highway segments (`r f(sum(d$highways)/1e6,1)` million) in the same extract. Two indicators were formed, mapped buildings per resident and mapped highway segments per km². Population is the WorldPop 2020 estimate adjusted to United Nations totals [@tatem2017]. Because roads are denser where people live, population density enters every model that includes mapping effort.
 
-```{r composition}
-#| include: false
-osm <- read_csv("../data/raw/osm_urban_ag.csv", show_col_types = FALSE)
-osm |>
-  mutate(kind = ifelse(!is.na(landuse) & landuse != "", landuse, leisure)) |>
-  count(kind, sort = TRUE, name = "Features") |>
-  mutate(Share = sprintf("%.1f%%", 100 * Features / sum(Features))) |>
-  knitr::kable(caption = "Feature types. Only five features are formally designated allotments.")
-```
+## Analysis
 
-Two features of this distribution matter for interpretation. First, `farmland` dominates (328 of
-484). Inside a city bounding box this tag captures not only intra-urban cultivation but ordinary
-peri-urban farmland, so the layer measures *cultivated land within city regions* rather than
-urban agriculture narrowly defined. Second, genuine allotments, the land-use class reserved
-for cultivation, number five. Whatever this layer is measuring, it is overwhelmingly cultivation
-that has been recorded on land zoned for something else.
+**Agreement.** Spearman rank correlations were computed nationally and by density class, with percentile intervals from 999 bootstrap samples of LGAs. To remove the broad north–south contrast in farming, the correlations were repeated on ranks taken within each state.
 
-## Population, sampling and data sources
+**Models.** Feature counts are over-dispersed, with zeros in `r cn$zero` LGAs, so they were modelled with negative binomial regression [@cameron2013; @linden2011] and the logarithm of area as an offset. Model 1 contains satellite cropland share. Model 2 adds the two mapping-effort indicators and population density. Covariates are logged and standardised, and effects are reported as rate ratios per standard deviation. Model 3 adds a spatial effect for each LGA with structured and unstructured parts [@besag1991; @riebler2016]. Models were fitted in a Bayesian framework with integrated nested Laplace approximations [@rue2009], using penalised-complexity priors on the spatial terms.
 
-Two supplementary layers were collected. Daily agro-climate variables for 2023 (temperature,
-bias-corrected precipitation, relative humidity) came from the NASA POWER API at the centroid of
-each city. The limitations of that sampling frame are discussed in the Results, and are the reason
-a fourth hypothesis is not reported.
+**Clustering.** Moran's I [@moran1950] used queen contiguity, row-standardised weights and 999 permutations. Local clusters of high values [@anselin1995] were identified with 9,999 conditional permutations and a false discovery rate of 5 per cent across all LGAs [@benjamini1995].
 
-To measure mapping coverage independently of cultivation, the Overpass API was queried for
-aggregate counts of `way["building"]` and `way["highway"]` within each LGA polygon. These counts
-have nothing to do with agriculture; they record how much of an LGA has been mapped at all. They
-are the exposure control that makes H3 testable.
+**Targeting.** We imagined an agency able to protect 10, 20 or 30 per cent of the land. LGAs were ranked by satellite cropland share, by mapped feature density or by mapped farmland share, and whole LGAs were added in order until the next would exceed the limit. The outcome is the share of all satellite cropland that falls inside the chosen LGAs. Ties, mostly LGAs with no features, were broken at random and averaged. The benchmark is 999 random orderings. The satellite ranking is a ceiling by construction, because the same map supplies the outcome. The informative comparison is between the volunteered map and chance.
 
-## Data analysis and interpretation
+**Check at the features.** We read the satellite class at the centroid of each mapped feature and at random points placed in the same LGAs in proportion to their number of features.
 
-Density is computed as features per square kilometre, using spherical geometry.
+**Partial search.** To measure the effect of searching only some cities, we kept only features inside five rectangles around Abuja, Lagos, Kano, Port Harcourt and Gombe, which touch `r fr$lgas[3]` LGAs. We computed Moran's I and the effect of LGA area on feature density three ways: with unsearched LGAs coded as zero, with searched LGAs only, and with the same number of features scattered at random inside the rectangles 200 times and unsearched LGAs again coded as zero. A partial search is harmless if the third version shows no pattern.
 
-$$\text{density}_i = \frac{n_i}{\text{area}_{i,\text{km}^2}}$$
-
-The resulting distribution is the central methodological fact of this paper, and it is worth
-stating before any model is fitted: 95% of LGAs have a density of exactly zero, the
-distribution has a skewness of 15.5, and the maximum is 1.06 km⁻². Most of Nigeria, on this
-measure, has no recorded cultivation at all.
-
-This shape has two consequences. It rules out ordinary least squares for the regression:
-a Gaussian model applied to a non-negative variable with a large point mass at zero will
-predict values that cannot exist. It does not invalidate the spatial-autocorrelation
-statistics, which are correlation coefficients rather than likelihoods, but it does mean
-their assumptions need checking, and this is done in the Results.
-
-### Spatial weights
-
-Neighbour structure is defined by queen contiguity: two LGAs are neighbours if their boundaries
-share an edge *or* a vertex. Weights are row-standardised, so each LGA's neighbours sum to one
-and no well-connected LGA dominates the statistic.
-
-$$w_{ij} = \begin{cases}1 & \text{if LGAs } i, j \text{ share an edge or vertex}\\0 & \text{otherwise}\end{cases}
-\qquad w^{*}_{ij} = w_{ij} \Big/ \sum_j w_{ij}$$
-
-Rook contiguity (shared edges only) serves as a robustness check.
-
-### Models
-
-**H1, global clustering.** Spatial autocorrelation is tested using Moran's I [@moran1950; @griffith2021],
-a cross-product correlation that compares each unit's deviation from the mean with that of its
-neighbours.
-
-$$I = \frac{N}{W}\frac{\sum_i\sum_j w^{*}_{ij}(x_i-\bar{x})(x_j-\bar{x})}{\sum_i (x_i-\bar{x})^2}$$
-
-The null hypothesis is spatial randomness, under which $E[I] = -1/(N-1)$. Significance is
-assessed by randomisation with 999 permutations.
-
-**H1, local clustering.** Moran's I is global; it says whether clustering exists, not where.
-Local Indicators of Spatial Association [@anselin1995] decompose the global statistic into a
-value per unit:
-
-$$I_i = \frac{x_i-\bar{x}}{m_2}\sum_j w^{*}_{ij}(x_j-\bar{x}), \qquad m_2 = N^{-1}\sum_i (x_i-\bar{x})^2$$
-
-Units are classified by quadrant (high–high, low–low, high–low, low–high) and, critically, apply
-Benjamini–Hochberg false-discovery-rate control [@benjamini1995] across the 775 simultaneous
-tests. Reporting 775 unadjusted local statistics would generate roughly 39 false positives at
-the conventional 5% level.
-
-**H1, point scale.** Areal statistics impose an administrative frame on what is really a point
-pattern. Two further tests are therefore added that do not: a join-count test on the binary indicator of
-whether an LGA contains any feature, and Ripley's $K$[^k] computed within each city, using the
-translation from $K$ to $L$ that linearises the expected value under complete spatial randomness
-[@ripley1977].
-
-[^k]: Implemented with the border-edge correction in `spatstat`. Envelopes are from 199
-Monte Carlo simulations.
-
-**H2, the scale effect.** The outcome is a count with unequal exposure. The model is therefore
-specified as such, using a negative binomial specification with the logarithm of area as an
-**offset**:
-
-$$n_i \sim \text{NegBin}(\mu_i, \theta), \qquad \log \mu_i = \log(\text{area}_i) + X_i\beta$$
-
-The offset form is not cosmetic. Regressing the *ratio* `density` on its own denominator
-`log(area)` recovers a partly mechanical relationship, and the coefficient is not
-interpretable as an effect. Writing area as exposure instead asks the density question
-directly: does the rate at which features occur per unit area depend on area? The coefficient
-$\beta$ is then an incidence rate ratio, and the test of $H_0: \beta = 0$ is a test of whether
-density varies with scale. The negative binomial is used rather than Poisson because counts of
-this kind are almost always overdispersed [@cameron2013; @linden2011], and the dispersion
-diagnostic is reported rather than assumed away.
-
-**H3, coverage.** The same specification is then refitted with the LGA's mapped-building count
-as a second offset:
-
-$$\log \mu_i = \log(\text{area}_i) + \log(\text{buildings}_i) + X_i\beta$$
-
-The model now predicts cultivation per unit of *mapped environment* rather than per square
-kilometre. If the area effect were an artefact of where volunteers have mapped, adding this
-term should attenuate or reverse it. The comparison of the two fits is the test.
-
-## Limitations of the research design
-
-Analysis is in R 4.5.2 with `sf`, `spdep`, `spatialreg`, `spatstat` and `MASS`. Every layer is
-frozen with a provenance record (URL, timestamp, row count, licence) in `data/raw/provenance.json`.
-Two gates run against the results: `audit_claims.R` re-derives each headline claim from the raw
-data and reports where claims and data disagree, and `verify_report_claims.R` checks every
-figure and number quoted in the text. Both are committed and both exit non-zero on failure.
+The measures, Models 1 to 3 and the targeting exercise were fixed in code before the national data were seen. Three things were added afterwards. The planned form of Model 3 combined negative binomial variation with an unstructured LGA effect, and the data could not tell the two apart. We report the standard Poisson form instead, and give the planned version and a third in Online Resource 1. The other additions are the check at the features and the two further cropland maps with within-state comparisons, included after the first results showed how little cropland WorldCover records in the south. None changes a conclusion.
 
 ## Use of generative AI tools
 
-Two generative AI tools were used during this study, and are named here with their versions:
-**DeepSeek Flash 4.1 (build 1017)** and **Opus 5.5**. Both were used as AI coding assistants.
-Their role was to assist with implementing and debugging the analysis pipeline, writing the
-verification scripts, and drafting and editing the prose. They were used to accelerate code
-development and to check the author's reasoning during implementation, in a study whose analysis
-runs to several thousand lines of R across twelve scripts.
-
-No generative AI tool was used to generate data, to produce any figure or map, or to select or
-interpret the results reported here. Every figure is drawn by committed R code from frozen input
-files. All research design, data acquisition, analytical decisions and interpretation are the
-author's own. Every numerical result is independently re-derived from the frozen data by the
-committed verification gates described above, and every cited reference is resolved against the
-Crossref registry. The author takes full responsibility for the content of this article.
+The author conceived the study, decided on the national design and directed the work. The design and the additional checks were developed by the author working with Opus 5.6, a generative AI tool, which was also used to write and run the data-processing, analysis and figure code and to draft and edit the text. DeepSeek Flash 4.1 (build 1017) and Opus 5.5 assisted with code and prose at an earlier stage. No tool generated or altered data: all inputs are the public files named above, and every figure is drawn by code from them. The author reviewed the analysis and the text and takes full responsibility for the content.
 
 # Results
 
-## H1. Cultivation is strongly clustered
+## Mapped farmland does not follow satellite cropland
 
-Global Moran's I for density is 0.300 (z = 17.61, p < 1e-69), against an expectation of
-−0.001 under spatial randomness. Clustering is unambiguous.
+Volunteers have mapped `r n0(sum(d$osm_km2))` km² of farmland and allotments in Nigeria, against `r n0(sum(d$crop_km2))` km² of satellite cropland, or `r pc(ag["All","ratio"],1)` per cent. The features are concentrated: ten LGAs hold `r pc(cn$top10)` per cent of them, and Borno State alone holds `r pc(max(st$osm_km2)/sum(st$osm_km2))` per cent of the mapped farmland area but `r pc(st$crop_km2[st$state=="Borno"]/sum(st$crop_km2))` per cent of satellite cropland. In `r cn$zero` LGAs, `r pc(cn$zero/nrow(d))` per cent of the total, nothing is mapped. Those LGAs contain `r pc(cn$zero_share_crop)` per cent of the country's satellite cropland. Figure 1 shows how different the two geographies are.
 
-```{r moran}
-nb_q <- poly2nb(lga, queen = TRUE); lw_q <- nb2listw(nb_q, style = "W", zero.policy = TRUE)
-lga_nk <- lga |> filter(NAME_1 != "Kano")
-nb_nk <- poly2nb(lga_nk, queen = TRUE); lw_nk <- nb2listw(nb_nk, style = "W", zero.policy = TRUE)
-nb_r <- poly2nb(lga, queen = FALSE); lw_r <- nb2listw(nb_r, style = "W", zero.policy = TRUE)
-tibble::tibble(
-  Specification = c("Density, queen contiguity", "Density, rook contiguity",
-                    "Raw counts, queen", "Density, Kano State excluded"),
-  `Moran's I` = round(c(moran.test(lga$density, lw_q, TRUE)$estimate[1],
-                        moran.test(lga$density, lw_r, TRUE)$estimate[1],
-                        moran.test(lga$n, lw_q, TRUE)$estimate[1],
-                        moran.test(lga_nk$density, lw_nk, TRUE)$estimate[1]), 3),
-  z = round(c(moran.test(lga$density, lw_q, TRUE)$statistic,
-              moran.test(lga$density, lw_r, TRUE)$statistic,
-              moran.test(lga$n, lw_q, TRUE)$statistic,
-              moran.test(lga_nk$density, lw_nk, TRUE)$statistic), 1),
-  N = c(nrow(lga), nrow(lga), nrow(lga), nrow(lga_nk))
-) |> knitr::kable(caption = "Global Moran's I under four specifications. Every value is significant at p < 1e-50.")
+![](../results/national/fig1_maps.png){width=174mm fig-alt="Four maps of Nigeria by local government area. Satellite cropland is highest across the north. Mapped farmland features are patchy, with many empty areas in the north. Mapped highway density is highest around Lagos, Kano, Abuja and the south-east. Significant high clusters of satellite cropland cover much of the north, while clusters of mapped features appear only in the city of Kano."}
+
+**Fig. 1** Farmland and mapping in Nigeria by local government area. **a** Satellite cropland share (WorldCover 2021). **b** Mapped farmland features per 100 km², December 2026. **c** Mapped highway segments per 100 km². **d** Significant high clusters of satellite cropland share and of mapped feature density; no area belongs to both. White, Lake Chad
+
+Across all LGAs the rank correlation between feature density and satellite cropland share is `r f(rf["WorldCover","rho"])` (95% interval `r ci(rf["WorldCover","lo"],rf["WorldCover","hi"])`), and that between mapped farmland share and cropland share is `r f(ag["All","rho_crop"])` (Table 1). The correlation of feature density with mapped highway density is `r f(ag["All","rho_hwy"])`, higher by `r f(rd$diff)` (`r ci(rd$lo,rd$hi)`). Urban LGAs are the exception. There, mapped farmland share does rise with satellite cropland (`r f(ag["Urban","rho_crop"])`), about as strongly as feature density rises with highways (`r f(ag["Urban","rho_hwy"])`).
+
+**Table 1** Mapped farmland, satellite cropland and mapping effort by density class
+
+```{r}
+ag |> transmute(Class = class, LGAs = lgas, `With a feature` = with_feature, Features = n0(features), `Mapped / satellite area (%)` = pc(ratio,1),
+  `Farmland share and cropland (ρ, 95% interval)` = sprintf("%s (%s)", f(rho_crop), ci(crop_lo,crop_hi)), `Feature density and highways (ρ, 95% interval)` = sprintf("%s (%s)", f(rho_hwy), ci(hwy_lo,hwy_hi))) |>
+  kable(row.names = FALSE, align = "lrrrrrr")
 ```
 
-Three checks are worth drawing out. Density is substantially more clustered than raw counts
-(I = 0.300 versus 0.158), which is the arithmetic consequence of normalising by area: counts
-conflate intensity with administrative size, and density does not. The result is insensitive to
-the contiguity definition, with rook weights giving I = 0.306. And the clustering is not a
-Kano artefact: excluding Kano State entirely, that is 44 of the 775 areal units, and the strongest single
-source of features, leaves I = 0.274 (z = 16.3). Whatever is driving the pattern operates
-across the country.
+ρ, Spearman rank correlation. Class limits are given in the text
 
-A spatial lag model fitted to the same relationship confirms that the spatial structure is real
-rather than an artefact of model misspecification: residual autocorrelation falls from 0.256
-under ordinary least squares to −0.036 under the lag specification, an essentially complete
-removal.
+## Mapping effort explains the pattern better
 
-![LISA clusters after Benjamini–Hochberg control. Red indicates high-density clusters. The grey majority are not statistically significant.](../results/figures/lisa_fdr_map.png){#fig-lisa}
+Satellite cropland on its own has no clear association with the number of mapped features: the rate ratio is `r rrci("M1","l_crop")`. Adding mapping effort and population density improves the model markedly (the widely applicable information criterion falls from `r n0(g("M1","l_crop")$waic)` to `r n0(g("M2","l_crop")$waic)`), and mapped highway density dominates it (Table 2, Fig. 2). An LGA with one standard deviation more mapped highways has `r f(g("M2","l_hwy")$rr,1)` times as many farmland features at the same area, cropland, buildings per resident and population density. Cropland then has a modest positive association, `r rrci("M2","l_crop")`.
 
-Local statistics locate the clustering (Fig. 1). Under false-discovery-rate control, 19 of 775 areal units are
-significant, concentrated in the Kano metropolitan ring (Ungogo, Tarauni, Kumbotso) and in the
-contiguous Lagos mainland LGAs (Shomolu, Mushin).
+That modest association does not survive comparison among neighbours. Once the spatial effect is included, the cropland ratio is `r rrci("M2_pois","l_crop")`, while the highway ratio rises to `r rrci("M2_pois","l_hwy")`. Between neighbouring LGAs, those with more mapped roads have more mapped farmland, and those with more cropland do not.
 
-One diagnostic deserves emphasis rather than a footnote. The raw count of significant LGAs (23)
-is *below* the number expected by chance alone (38.8). This does not indicate an absence of
-clustering, which the global statistic rules out decisively. It indicates that the normal
-approximation behind the local p-values is conservative when 95% of the variable sits at a single
-value, because the permutation distribution is discrete. The adjusted set is reported and the
-conservatism rather than presenting the raw count as a result.
+**Table 2** Rate ratios (95% credible intervals) for the number of mapped farmland features per standard deviation of each covariate
 
-Point-pattern tests corroborate the areal analysis without depending on it. The join-count test on
-whether an LGA contains any feature gives z = 30.3 (p < 2e-16). Ripley's $L$ exceeds its simulation
-envelope in all five cities independently, at characteristic scales between roughly 300 m and
-9 km. Clustering is therefore a property of the cities, not of the administrative boundaries we
-happened to impose on them.
-
-## H2. Density falls sharply as LGA area grows
-
-```{r count-models}
-nb_rate  <- glm.nb(n ~ offset(log(area_km2)), data = lga)
-nb_slope <- glm.nb(n ~ log_area + offset(log(area_km2)), data = lga)
-pois     <- glm(n ~ log_area, family = poisson, data = lga)
-co <- summary(nb_slope)$coefficients
-lr <- 2 * (as.numeric(logLik(nb_slope)) - as.numeric(logLik(nb_rate)))
-tibble::tibble(
-  Term = c("Intercept", "log(area)"),
-  b = round(co[, 1], 4), SE = round(co[, 2], 4),
-  p = c(sprintf("%.3f", co[1, 4]), sprintf("%.2g", co[2, 4])),
-  IRR = round(exp(co[, 1]), 4)
-) |> knitr::kable(caption = "Negative binomial model with area as an exposure offset.")
+```{r}
+L <- c(l_crop="Satellite cropland share", l_bld="Mapped buildings per resident", l_hwy="Mapped highway density", l_pop="Population density")
+cell <- function(m, t) if (nrow(g(m,t))) rrci(m,t) else "–"
+data.frame(Covariate = L, `Model 1: cropland` = sapply(names(L), cell, m="M1"), `Model 2: + mapping effort` = sapply(names(L), cell, m="M2"), `Model 3: + spatial effect` = sapply(names(L), cell, m="M2_pois"), check.names = FALSE) |> kable(row.names = FALSE, align = "lrrr")
 ```
 
-```{r per-doubling}
-#| include: false
-b <- co["log_area", 1]
-tibble::tibble(
-  Expression = c("Per e-fold increase in area", "Per doubling of area", "Per tenfold increase"),
-  `Rate ratio` = round(c(exp(b), 2^b, 10^b), 3),
-  `Change in density` = sprintf("%.0f%%", 100 * (1 - c(exp(b), 2^b, 10^b)))
-) |> knitr::kable(caption = "The same coefficient expressed in interpretable units.")
+All models have the logarithm of LGA area as an offset. Models 1 and 2 are negative binomial. Model 3 is Poisson with a structured and an unstructured LGA effect
+
+![](../results/national/fig2_models.png){width=174mm fig-alt="Rate ratios with intervals for four covariates in three models. Mapped highway density has by far the largest ratio, above four in both models that include it. Satellite cropland lies near one."}
+
+**Fig. 2** Association of each covariate with the number of mapped farmland features. Points are rate ratios per standard deviation and bars are 95% credible intervals
+
+Mapped feature density is spatially clustered (Moran's I = `r f(mI["OSM feature density"])`, p = 0.001), but far less than satellite cropland (`r f(mI["Satellite cropland share"])`). Allowing for cropland leaves the clustering of the residuals unchanged (`r f(mI["Residual, area only"])` before, `r f(mI["Residual, + satellite cropland"])` after). Allowing for mapping effort and population reduces it to `r f(mI["Residual, + mapping effort"])`. The local clusters do not meet. Five LGAs form significant high clusters of mapped feature density, all in and around the city of Kano, and in four of them less than 7 per cent of the land is satellite cropland. They rest on few features (`r min(d$n[match(hl$GID_2[hl$hh_osm], d$GID_2)])` to `r max(d$n[match(hl$GID_2[hl$hh_osm], d$GID_2)])` each) in very small areas. Satellite cropland forms `r hs$sat[1]` such LGAs across the north, and none is among the five.
+
+## The result does not depend on the satellite map
+
+WorldCover records very little cropland in the forested south, where small mixed plots are hard to see from space, so the disagreement could reflect satellite error. Three findings argue against that as the main explanation. First, the three satellite maps rank LGAs almost identically (pairwise correlations `r ci(min(rr[1,3:4],rr[2,4]),max(rr[1,3:4],rr[2,4]))`), and the correlation of mapped features with cropland is close to zero for each (Table 3). Second, within states, where the north–south contrast is removed, the correlation is zero or slightly negative, while that with mapped highways is `r f(rf["WorldCover","within_hwy"])`. Third, with a separate intercept for every state, the highway ratio stays above `r floor(min(rf$fe_hwy.1))` whichever map is used. The modest cropland association in Model 2 is itself clear only with WorldCover. Errors shared by all three maps, for instance crops under tree cover, remain possible.
+
+**Table 3** The main comparisons repeated with three satellite cropland maps
+
+```{r}
+W <- function(a, b, c) sprintf("%s (%s)", f(a), ci(b, c))
+o <- with(rf, data.frame(`Cropland share of land (%)` = pc(national), `Correlation with feature density, national` = W(rho,lo,hi), `Correlation within states` = W(within,wlo,whi),
+  `Cropland rate ratio, Model 2` = W(rr.1,rr.2,rr.3), `Highway rate ratio, Model 2` = W(rr_hwy.1,rr_hwy.2,rr_hwy.3), `Highway rate ratio, with state intercepts` = W(fe_hwy.1,fe_hwy.2,fe_hwy.3),
+  `Cropland captured at 20% of land: mapped features (%)` = pc(t_osm), `Cropland captured at 20% of land: random, 95% range (%)` = paste(pc(t_lo), "to", pc(t_hi)), `Cropland in LGAs with no mapped feature (%)` = pc(zero_crop), check.names = FALSE))
+o <- t(o); data.frame(Quantity = rownames(o), WorldCover = o[,1], `Digital Earth Africa` = o[,2], `Potapov et al.` = o[,3], check.names = FALSE) |> kable(row.names = FALSE, align = "lrrr")
 ```
 
-The coefficient on log area is −1.551 (p = 8.5e-11), and the likelihood-ratio test against a
-model with no area slope is decisive (χ² = 32.0, p = 1.5e-8). Expressed in units a reader can
-use, a doubling of LGA area multiplies density by 0.341, a fall of about 66%.
+Intervals are 95%. Ratios here are maximum-likelihood negative binomial estimates
 
-Two diagnostics support the specification. Poisson regression, fitted for comparison, gives a
-Pearson dispersion of 39.1, far above the value of 1 the Poisson family assumes; the negative
-binomial is required, not preferred. And the negative binomial's own dispersion parameter
-($\theta$ = 0.015) confirms substantial extra-Poisson variation even after conditioning on area.
+The features themselves are not misplaced at random. Of mapped farmland centroids, `r pc(pt["Mapped farmland","cropland"])` per cent fall on satellite cropland, against `r pc(pt["Random points, same LGAs","cropland"])` per cent of random points in the same LGAs. Volunteers who draw a field are more likely than chance to be drawing on cropland, so the map's main fault is omission. In urban LGAs this advantage disappears (`r pc(pt["Mapped farmland, urban LGAs","cropland"])` against `r pc(pt["Random points, urban LGAs","cropland"])` per cent), either because urban plots are too small for the satellite maps or because the tag is used loosely there.
 
-Substantively: Nigeria's urban LGAs are small and densely cultivated; its rural LGAs are large
-and sparse. Because small LGAs are also where urban populations concentrate, this is close to
-tautological in one direction, but it is a tautology that the existing literature, by reporting
-counts, has concealed. A city with more recorded cultivation may simply be a city with more LGAs.
+The highway association also held when only the farmland tag was counted, when LGAs without features were dropped, when the state with most features was removed, when only urban and intermediate LGAs were used, and when the most heavily mapped LGAs were removed (ratios `r ci(min(rb$l_hwy),max(rb$l_hwy),1)`; Online Resource 1).
 
-## H3. The effect survives correction for mapping coverage
+## What a planner would lose
 
-This is the test that matters most, because the obvious objection to everything above is that
-OpenStreetMap records where people map, not where people farm.
+Nationally, an agency protecting 20 per cent of the land would capture `r pc(T("All",.2,"satellite"))` per cent of satellite cropland by following the satellite map and `r pc(T("All",.2,"osm_density"))` per cent by following mapped features. A random choice captures `r pc(T("All",.2,"random"))` per cent on average, with a 95% range of `r pc(T("All",.2,"rlo"))` to `r pc(T("All",.2,"rhi"))` (Fig. 3). At every budget the volunteered map lies within the range of chance. The same is true when only urban and intermediate LGAs are considered, the setting closest to urban pressure on farmland. With the other two satellite maps the result at 20 per cent is similar: inside the random range for one and less than half a percentage point above it for the other (Table 3).
 
-```{r exposure}
-#| include: false
-expo <- read_csv("../data/raw/osm_exposure_by_lga.csv", show_col_types = FALSE) |>
-  filter(!is.na(n_buildings), n_buildings > 0)
-d <- lga |>
-  left_join(transmute(expo, GID_2 = gid2, n_buildings, n_highways), by = "GID_2") |>
-  filter(!is.na(n_buildings), n_buildings > 0) |> mutate(log_bldg = log(n_buildings))
-mA <- glm.nb(n ~ log_area + offset(log_area), data = d)
-mB <- glm.nb(n ~ log_area + offset(log_area) + offset(log_bldg), data = d)
-tibble::tibble(
-  Comparison = c("Features vs mapped buildings", "Features vs mapped highways",
-                 "Median mapped buildings, LGAs with features",
-                 "Median mapped buildings, LGAs without"),
-  Value = c(sprintf("ρ = %.3f (p = %.1g)", cor(d$n, d$n_buildings, method = "spearman"), 1.9e-4),
-            sprintf("ρ = %.3f (p = %.1g)", cor(d$n, d$n_highways, method = "spearman"), 2.5e-9),
-            format(median(d$n_buildings[d$n > 0]), big.mark = ","),
-            format(median(d$n_buildings[d$n == 0]), big.mark = ","))
-) |> knitr::kable(caption = "The coverage confound, quantified. LGAs with cultivation have nearly twice the mapped buildings of those without.")
+![](../results/national/fig3_targeting.png){width=174mm fig-alt="Three panels showing per cent of satellite cropland captured against per cent of land protected. Nationally and in urban and intermediate areas, lines for mapped features lie inside the random range, far below the satellite line. In urban areas the line for mapped feature density lies near or just above the top of the random range."}
+
+**Fig. 3** Satellite cropland captured when areas are chosen by satellite cropland share, by mapped feature density or by mapped farmland share. The dotted line is the mean of 999 random choices and the band their 95% range
+
+In the `r ag["Urban","lgas"]` urban LGAs alone the volunteered map does better. Ranking by feature density captures `r pc(T("Urban",.1,"osm_density"))`, `r pc(T("Urban",.2,"osm_density"))` and `r pc(T("Urban",.3,"osm_density"))` per cent of cropland at the three budgets, above the random range at 10 and 30 per cent but not at 20. It still falls well short of the satellite ranking (`r pc(T("Urban",.1,"satellite"))`, `r pc(T("Urban",.2,"satellite"))` and `r pc(T("Urban",.3,"satellite"))` per cent), and ranking by mapped farmland share stays within the random range. The random range is wide because a few large LGAs hold much of the urban cropland.
+
+## How a partial search manufactures a pattern
+
+Table 4 applies a five-city search to the national data. When only the five city rectangles are searched and all other LGAs are coded as zero, Moran's I is `r f(fr$I[2])` and density appears to fall by `r f(-fr$doubling[2],0)` per cent for each doubling of LGA area. Restricted to LGAs that were actually searched, the values are `r f(fr$I[3])` and `r f(-fr$doubling[3],0)` per cent. The decisive comparison is the last row. Features placed at random inside the rectangles, with no pattern of their own, give a Moran's I of `r f(fr$I[4])` and a fall of `r f(-fr$doubling[4],0)` per cent. Clustering in the partial design is weaker than its own search boundaries create from nothing, and nearly all of its area effect arises in the same way.
+
+**Table 4** Clustering and the area effect under complete and partial search
+
+```{r}
+fr |> transmute(Design = c("National search, all LGAs","Five rectangles, unsearched LGAs coded zero","Five rectangles, searched LGAs only","Five rectangles, features placed at random, unsearched LGAs coded zero"), LGAs = lgas, Features = n0(features),
+  `Moran's I` = ifelse(is.na(I_lo), f(I), sprintf("%s (%s)", f(I), ci(I_lo,I_hi))), `Change in density per doubling of area (%)` = ifelse(is.na(d_lo), f(doubling,0), sprintf("%s (%s)", f(doubling,0), ci(d_lo,d_hi,0)))) |> kable(row.names = FALSE, align = "lrrrr")
 ```
 
-The confound is real and large. Features correlate with mapped highway density at ρ = 0.613
-(p = 2.5e-09), and LGAs containing cultivation have a median of 33,465 mapped buildings against
-17,347 in LGAs without, nearly double. Presence of cultivation and "this place has been mapped"
-are not independent facts.
+Brackets give the 95% range of 200 random placements
 
-```{r exposure-models}
-tibble::tibble(
-  Model = c("Area offset only", "Area + mapped-building offsets"),
-  `b on log(area)` = round(c(coef(mA)["log_area"], coef(mB)["log_area"]), 4),
-  p = c(sprintf("%.1g", summary(mA)$coefficients["log_area", 4]),
-        sprintf("%.1g", summary(mB)$coefficients["log_area", 4])),
-  AIC = round(c(AIC(mA), AIC(mB)), 1),
-  `Fall per doubling` = sprintf("%.0f%%", 100 * (1 - c(2^coef(mA)["log_area"], 2^coef(mB)["log_area"])))) |> knitr::kable(caption = "Does the scale effect survive correction for mapping coverage? It strengthens.")
-```
-
-The effect survives, and strengthens. Adding mapped buildings as a second offset moves the
-coefficient from −1.001 to −1.421 and improves fit by ΔAIC = 20.0. Rather than evaporating under
-the correction that most threatens it, the scale effect becomes sharper. Nigerian LGAs that are
-large are less densely cultivated *even holding constant how much of them has been mapped*.
-
-This is the paper's central empirical claim, and its scope is stated precisely: it is a claim
-about the spatial distribution of *mapped* cultivated land, robust to the coverage confound that
-would most obviously explain it away.
-
-## Where the intensity concentrates
-
-```{r top10}
-read_csv("../results/top10_density.csv", show_col_types = FALSE) |>
-  transmute(LGA = NAME_2, State = NAME_1, Features = n,
-            `Area (km²)` = round(area_km2, 1),
-            `Density (km⁻²)` = round(density, 3),
-            LISA = ifelse(is.na(lisa_quad), "n.s.", lisa_quad)) |>
-  head(10) |> knitr::kable(caption = "The ten most intensively cultivated LGAs.")
-```
-
-The ranking demonstrates why density and counts disagree, and why the choice matters for policy.
-Ikorodu records 53 features, more than all but one LGA in the country, but spreads them across
-369 km², yielding a density of 0.143 km⁻² and no significant local cluster. Tarauni holds 25
-features on 23.6 km², reaching 1.058 km⁻²: more than seven times the intensity on one-fifteenth of
-the land. A targeting rule based on counts would prioritise Ikorodu; one based on density
-prioritises Tarauni, Shomolu and the Kano ring. Fig. 2 sets the four steps side by side: raw
-features, density, the controlled local clusters, and the model comparison.
-
-![Summary of the analysis: raw features, density normalised by area, local clusters after false-discovery-rate control, and the model-family comparison.](../results/figures/summary_panel.png){#fig-summary}
-
-## A hypothesis the data could not test
-
-The original design included a fourth question: whether cultivation concentrates in drier areas,
-on the reasoning that irrigation potential shapes where farming is viable. It is reported here
-that the available data cannot answer it, and the result is withdrawn rather than presented.
-
-Rainfall was sampled at the centroid of each city, sensible for a five-city climate gradient,
-fatal for an LGA-level regression. When those five values are assigned to the LGAs of each city,
-the predictor has five distinct values, not thirty-four: regressing rainfall on city dummies
-returns R² = 1.000, meaning rainfall *is* city identity. Treating the LGAs as independent
-observations inflates the apparent sample size roughly sevenfold.
-
-```{r climate}
-#| include: false
-nasa <- read_csv("../data/processed/nasa_annual.csv", show_col_types = FALSE)
-map <- c("Federal Capital Territory" = "abuja", "Lagos" = "lagos", "Kano" = "kano",
-         "Rivers" = "port_harcourt", "Gombe" = "gombe")
-dat <- lga |> mutate(city_key = unname(map[NAME_1])) |>
-  left_join(nasa, by = c("city_key" = "city")) |>
-  filter(n > 0, !is.na(prectot_sum)) |> st_drop_geometry()
-city <- dat |> group_by(city_key) |>
-  summarise(density = mean(density), rain = mean(prectot_sum), .groups = "drop")
-mc <- lm(density ~ rain, data = city)
-tibble::tibble(
-  Quantity = c("LGAs assigned a rainfall value", "Distinct rainfall values",
-               "R² of rainfall on city dummies", "Rainfall effect, treating LGAs as independent",
-               "Rainfall effect, collapsed to cities (K = 5)"),
-  Value = c(nrow(dat), length(unique(round(dat$prectot_sum))), "1.000",
-            "p = 0.018 (spatial error model)",
-            sprintf("p = %.3f", summary(mc)$coefficients["rain", 4]))
-) |> knitr::kable(caption = "Why the climate hypothesis is not reported as a finding.")
-```
-
-Analysed naively, the climate model appears to produce a significant effect. Analysed at the
-level the data actually replicate, five cities, it does not (p = 0.58).
-
-Rainfall with *within*-city variation would make the question testable. CHIRPS [@funk2015],
-ERA5-Land and TAMSAT all provide precipitation at spatial resolutions fine enough to assign each
-LGA its own value. Until one of them is integrated, this question remains open.
+In the national data density falls by `r f(-ar["unadjusted","per_doubling"],0)` per cent per doubling of area (95% interval `r f(-ar["unadjusted","hi"],0)` to `r f(-ar["unadjusted","lo"],0)`). With cropland, mapping effort and population in the model, the estimate is `r f(-ar["adjusted","per_doubling"],0)` per cent and compatible with no effect.
 
 # Discussion
 
-## What the spatial pattern implies for policy
+## What the volunteered map measures
 
-Three findings bear directly on how Nigerian cities might protect urban cultivation.
+At the scale at which a national or state agency would set priorities, OpenStreetMap's farmland layer in Nigeria records where people have mapped rather than where people farm. Its geography follows that of mapped roads, holds that relation within states and among neighbours, and has almost none with cropland on any of three satellite maps. This extends to farmland what is known of buildings and roads, whose completeness follows development and organised campaigns [@herfort2021; @herfort2023], and adds a cautionary African case to global work on the land-use layer [@zhou2022]. Half the mapped farmland area lies in Borno. We did not examine who contributed it, but such a concentration is what campaign mapping would produce.
 
-Clustering means targeting is viable. If cultivation were dispersed randomly, protecting it
-would require blanket measures and a large budget. It is not: 39 of the 775 areal units contain any mapped
-cultivation, and 19 show statistically significant local clustering, concentrated in the Kano
-metropolitan ring and the Lagos mainland. A small number of specific places carry the activity.
-Interventions such as overlay zoning, land allocation and extension services could be directed at those
-places rather than spread thinly, which is a materially different proposition for a state or local
-budget.
+Two readings should be avoided. The first is that the features are wrong. Outside urban LGAs, mapped fields fall on satellite cropland more often than chance; the difficulty is that nearly all fields are missing, and missing unevenly. The second is that correcting for mapping effort rescues the map. Model 2 shows a weak cropland signal once effort is held constant, but that signal vanishes among neighbours, and a planner choosing between adjacent areas needs exactly that comparison.
 
-Scale matters, and counts mislead. The finding that density falls by about 66 per cent per doubling
-of area is, in one sense, arithmetic. In another it is a warning about how this sector is
-described. A state report noting that it "contains 200 urban farms" says nothing about intensity
-unless it also says how much land they occupy and how large the administrative units are. The
-Ikorodu–Tarauni contrast makes this concrete: both are Lagos-area LGAs, both contain substantial
-cultivation, and a count-based ranking inverts the density-based one.
+The partial-search result has wider reach. Map data are often gathered for a set of cities and then joined to a national boundary file, and at that join every unsearched unit silently becomes a zero. Moran's I, local cluster maps and count regressions then describe the search boundary. The false patterns are not small. Here random placement alone gave a Moran's I almost three times that of the national data and tripled the area effect. Reporting which units were searched, and repeating the analysis with features scattered at random inside the searched area, takes a few lines of code and would have exposed the problem at once.
 
-The coverage correction strengthens rather than weakens the case. Because the coverage confound
-is the obvious objection to any OpenStreetMap-based agricultural analysis, the correction was
-expected to attenuate the result. It did not. That is reassuring for this class of method more
-generally: where a scale effect is genuine, controlling for mapping effort does not eliminate it.
+## Implications for planning
 
-## What the pattern does not show
+Four steps follow for an agency that wants to use open data to protect farmland.
 
-Three limits are stated explicitly, because the alternative, a confident map with unstated
-assumptions, is how spatial analyses of this kind mislead.
+1. **Start from satellite cropland.** Three independent maps agree closely on the ranking of LGAs. Any of them is a sounder first screen than volunteered features, though in the south, where all three show little cropland, local evidence is needed before land is ruled out.
+2. **Read a blank as "unknown".** LGAs without a mapped feature hold about two-fifths of the country's satellite cropland. A rule that directs protection to mapped farmland would exclude them.
+3. **Use volunteered features for local detail.** Within a chosen area they can show individual fields and gardens, some too small for satellite maps. In the most urban LGAs they carry some information about where cropland is, and there a combined reading is reasonable.
+4. **Direct new mapping where it changes decisions.** Forty-five urban or intermediate LGAs in five northern states are more than half cropland on every available satellite map and have no mapped farmland at all. They are home to about `r f(un$pop/1e6,0)` million people. Online Resource 1 lists them. A mapping campaign or a field survey there would add more than further mapping of places already well covered.
 
-The concern about coverage is reduced, not removed. The exposure control demonstrates that the
-*scale* effect is not a coverage artefact. It does not establish that the layer is complete, and
-the LISA geography does remain partly a coverage map: 18 of the 19 significant LGAs also contain
-any feature at all. It can be said with confidence where recorded cultivation clusters; it cannot be said
-that unrecorded cultivation is absent from the places that show none.
-
-`farmland` is not `allotments`. Only 5 of 484 features are formally designated allotments. The
-layer predominantly captures cultivation on land whose primary zoning is something else, plus
-ordinary peri-urban farmland inside generous city bounding boxes. This study therefore measures
-cultivated land within city regions, not statutory urban agriculture. For some policy purposes
-that is the more useful quantity, since it is what exists rather than what is permitted, but the
-distinction should be stated.
-
-The study extent is rectangular. The Overpass queries used bounding boxes, which leak across
-state lines: 43 features (8.9%) lie outside the five intended states, and the "Abuja" box returns
-more features in Niger State (17) than in the Federal Capital Territory (15). A polygon-based
-query using the same mechanism as the coverage layer would fix this. The leakage is reported rather
-than silently dropping the features; the bounding-box map is in the supplementary information.
+These steps cost little. All the data are free, and the comparison can be rerun whenever the volunteered map is updated.
 
 ## Limitations
 
-The design is cross-sectional, and the models describe association rather than causation. Nothing
-here identifies why cultivation concentrates where it does; tenure security, market access, water
-availability and historical land use are all plausible and all unmeasured.
+The satellite maps are references, not truth. They miss small, mixed and shaded plots, which are common in southern Nigeria and in cities, and all three may miss the same ones. Low agreement in the south therefore cannot be blamed on volunteers alone, and the share of cropland captured is a share of what satellites can see. No field data were collected.
 
-The feature layer is a proxy whose completeness has been quantified but not eliminated. Coverage
-differs between cities in ways that correlate with urban size, and the exposure control is a
-single measure of mapped environment rather than a full model of contributor behaviour.
+Dates differ: cropland describes 2019 to 2021, population 2020 and the volunteered map December 2026. Farmland lost to building since 2021 would weaken agreement slightly, but could not produce the dependence on mapped roads. Highway density is an indicator of mapping effort and also of real roads. Population density and the comparison among neighbours reduce that ambiguity without removing it, and mapped highways and population density are themselves correlated (variance inflation factors up to `r f(max(vf$vif),1)`). The models describe association, not cause.
 
-The analysis covers five cities chosen to span the agro-ecological gradient. They are not a random
-sample of Nigerian cities, and the density estimates are averages over enormously varied
-metropolitan areas, some of which contain substantial rural territory within their boundaries.
+LGAs are large and unequal, and results could differ for other units [@fotheringham1991]. Conclusions apply to priorities among LGAs, not to the choice of parcels within one. Cropland is not the same as urban agriculture: the satellite classes cover mainly annual crops, so tree crops such as cocoa and oil palm are largely left out, and livestock, fish ponds and backyard gardens are outside this study. Finally, the targeting exercise uses land area as its only cost. Real programmes would weigh land value, tenure and development pressure, for which we have no national data.
 
-The climate question remains open, for the sampling reason explained in the Results.
+# Conclusions
 
-Finally, the findings are only as good as the underlying map, and the map is a volunteer product
-that changes continuously. The layer here is frozen to August 2026; conclusions about specific
-LGAs should be understood as characterising that snapshot.
+A map that anyone can edit is a public good, but in Nigeria it is not yet a guide to where farmland is. Mapped farmland follows mapped roads, not cropland, and an agency that used it to choose areas for protection would do little or no better nationally than by drawing lots. Satellite cropland is the safer starting point, with volunteered detail added inside the areas it selects. Whichever source is used, the area searched should be published with the result, because a place nobody has looked at is not a place without farms.
 
-One of the 775 areal units is not a local government area: the Lake Chad polygon, which
-GADM v4.1 records as a water body inside Borno State and which contains none of the 484 mapped
-features. No estimate therefore depends on it, but the number of simultaneous local tests is 775
-rather than 774.
+# Statements and Declarations {.unnumbered}
 
-## Conclusion
+**Competing interests** The author has no relevant financial or non-financial interests to disclose.
 
-This study set out to measure where urban agriculture concentrates in Nigerian cities, and to test
-whether what it found survives the objection that most threatens it. It does.
+**Funding** No funding was received for this study.
 
-Cultivation is strongly clustered across Local Government Areas (Moran's I = 0.300), the
-clustering is present within each of the five cities studied, and it is not an artefact of any
-single region. Density falls by approximately 66 per cent per doubling of LGA area, and that effect
-strengthens when per-LGA mapping coverage is controlled. The most intensively cultivated LGAs,
-Tarauni and Shomolu among them, are small, dense and urban; the places with the most features
-are not necessarily the most intensively cultivated.
+**Ethics approval** Not applicable. The study used public geographic data and involved no human participants.
 
-Two things follow. For policy, the clustering means that a targeted intervention is feasible: a
-small set of specific LGAs carries most of the activity. For method, the coverage control matters:
-the same data, analysed without it, would have supported a climate conclusion that does not hold
-at the level the data actually replicate. The withdrawal is reported alongside the findings because
-the difference between the two is the difference between a map of agriculture and a map of
-mapping.
+**Data availability** All inputs are public: OpenStreetMap (Geofabrik extract of 23 December 2026, Open Database Licence, © OpenStreetMap contributors); ESA WorldCover 2021 (https://doi.org/10.5281/zenodo.7254221); the Digital Earth Africa cropland extent map 2019; the global cropland map of Potapov et al.; WorldPop 2020; and GADM 4.1. The processed LGA table and the code are available from the corresponding author on reasonable request.
 
-# Statements and Declarations
-
-## Competing interests
-
-The author declares no competing financial interests or personal relationships that could have
-influenced the work reported in this paper. The author is the sole author and received no
-funding, honorarium or other support for this study.
-
-## Funding
-
-This research received no external financial support. All data are openly licensed and were
-collected by the author through public application programming interfaces.
-
-## Ethics approval
-
-This study used no human participants, no human tissue and no personal or identifiable data. All
-layers analysed here are openly licensed geospatial and agro-climate products, so ethical approval
-was not required.
-
-## Consent to participate
-
-Not applicable. The study involved no human participants.
-
-## Consent for publication
-
-Not applicable. The study reports no individual person's data.
-
-## Data availability
-
-All data are openly licensed and frozen to disk with full provenance — URL, retrieval timestamp,
-record count and licence for each layer — recorded in `data/raw/provenance.json`. Sources:
-OpenStreetMap via the Overpass API (ODbL, © OpenStreetMap contributors); GADM v4.1 administrative
-boundaries (CC BY 4.0); NASA POWER agro-climate (public domain). Analysis reads only the frozen
-files, so results are stable and the network is unnecessary to reproduce them. The frozen data
-layers, their provenance record and the cleaning and analysis scripts are publicly archived at
-https://github.com/batestguy/urban-agriculture-nigeria-spatial (no access restrictions).
-
-## Code availability
-
-Analysis code, figure-generation scripts and two verification gates are committed. The gates
-re-derive every headline number from the raw data and check every value quoted in the text; both
-exit non-zero on disagreement. The manuscript is rendered from source, so text, tables and figures
-cannot drift apart. All scripts are publicly archived at
-https://github.com/batestguy/urban-agriculture-nigeria-spatial (no access restrictions).
-
-## Author contributions
-
-The author is the sole contributor and is responsible for the following: conceptualisation;
-research design; data acquisition from the OpenStreetMap, NASA POWER and World Bank APIs; spatial
-and statistical analysis; interpretation of results; and preparation of the manuscript. The author
-has approved the final version and takes responsibility for the integrity of the work. All datasets
-used here were obtained by the author from the public sources listed under Data availability; no
-third party supplied or contributed any layer used in this analysis.
-
-## Acknowledgements
-
-The author thanks the OpenStreetMap contributor community, whose volunteered mapping makes this
-analysis possible, and GADM and NASA POWER for openly licensing the boundary and climate layers.
-
-# Supplementary Information
-
-Seven supplementary tables and four supplementary figures are supplied in a separate file,
-`supplementary.docx`. They report the analysis frame; feature composition and distribution by
-city; the distribution of density across Local Government Areas; local clustering counts before
-and after multiplicity control; the scale coefficient in interpretable units; the coverage
-confound; the climate diagnostic; and maps of bounding-box leakage, feature locations and the
-city-level climate relationship. Every value quoted in this article is reported in the main
-text, so the supplementary file supplies the tabulations behind those values rather than claims
-additional to them.
-
-# Author Biography
-
-**Jerry Zachary Bannister** is a Statistician at Abubakar Tafawa Balewa University (ATBU),
-Bauchi, Nigeria. His research applies spatial statistics and openly licensed geospatial data to
-questions of land use, urban food security and agricultural land policy in Nigeria. This study is
-part of a wider effort to make the spatial distribution of urban and peri-urban cultivation
-measurable from volunteered geographic information, and to test such measurements honestly
-against the unevenness of the underlying map. ORCID: 0009-0002-3302-9558. Contact:
-jzbannister@atbu.edu.ng.
-
-# References
+# References {.unnumbered}
 
 ::: {#refs}
 :::

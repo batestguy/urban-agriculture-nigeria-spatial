@@ -25,7 +25,7 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "manuscript" / "references.bib"
-UA = {"User-Agent": "urban-agriculture-nigeria-spatial-bibbuild/1.0 (mailto:jzbannister@atbu.edu.ng)"}
+UA = {"User-Agent": "research-client/1.0"}
 API = "https://api.crossref.org/works"
 
 # doi -> bibtex key. Chosen by the author; the metadata is fetched, not trusted.
@@ -55,7 +55,27 @@ WANTED: dict[str, str] = {
     "10.1016/j.landusepol.2026.108185":         "prados2026",
     # --- climate data --------------------------------------------------------
     "10.1038/sdata.2015.66":                    "funk2015",
+    # --- national rebuild (docs/decisions.md D-27) ---------------------------
+    "10.1038/s41597-024-03306-z":               "kerner2024",
+    "10.1038/sdata.2017.4":                     "tatem2017",
+    "10.1007/bf00116466":                       "besag1991",
+    "10.1177/0962280216660421":                 "riebler2016",
+    "10.1111/j.1467-9868.2008.00700.x":         "rue2009",
+    "10.1016/j.apgeog.2022.102742":             "zhou2022",
+    "10.1080/13658816.2016.1189556":            "senaratne2017",
+    "10.1088/1748-9326/9/11/114002":            "thebo2014",
+    "10.1016/j.landusepol.2014.02.003":         "taiwo2014",
+    "10.1068/a231025":                          "fotheringham1991",
+    "10.1007/s10708-021-10547-7":               "schroder2021",
+    "10.1038/s41598-021-82404-z":               "herfort2021",
+    "10.1038/s43016-021-00429-z":               "potapov2022",
+    "10.1002/essoar.10510081.1":                "burton2022",
+    "10.1007/s12061-010-9058-0":                "ojo2010",
+    "10.1007/s12061-011-9064-x":                "madu2011",
+    "10.1007/s12061-026-10042-x":               "tafesse2026",
+    "10.5281/zenodo.7254221":                   "zanaga2022",
 }
+DATACITE = {"zanaga2022"}      # datasets are registered with DataCite, not Crossref
 
 
 # Author metadata that Crossref does not carry. Kept as an explicit override so it is
@@ -65,6 +85,8 @@ WANTED: dict[str, str] = {
 # institutional publisher as "FAO; IFAD; UNICEF; WFP; WHO". The institutional author
 # below is the standard citation form.
 AUTHOR_OVERRIDE = {
+    # the Crossref record holds a corrupted character in the third surname
+    "besag1991": "Besag, J. and York, J. and Mollié, A.",
     "fao2023": "{Food and Agriculture Organization of the United Nations and "
                "International Fund for Agricultural Development and "
                "United Nations Children's Fund and World Food Programme and "
@@ -76,6 +98,16 @@ def fetch(doi: str):
     req = urllib.request.Request(f"{API}/{urllib.parse.quote(doi)}", headers=UA)
     with urllib.request.urlopen(req, timeout=45) as r:
         return json.loads(r.read())["message"]
+
+
+def fetch_datacite(doi: str) -> dict:
+    """DataCite record of a dataset, mapped onto the Crossref fields build() reads."""
+    req = urllib.request.Request("https://api.datacite.org/dois/" + doi, headers=UA)
+    with urllib.request.urlopen(req, timeout=45) as r:
+        a = json.loads(r.read())["data"]["attributes"]
+    au = [dict(zip(("family", "given"), [x.strip() for x in c["name"].split(",", 1)])) for c in a["creators"]]
+    return {"type": "dataset", "title": [a["titles"][0]["title"]], "author": au,
+            "issued": {"date-parts": [[a["publicationYear"]]]}, "publisher": a["publisher"] if isinstance(a["publisher"], str) else a["publisher"]["name"]}
 
 
 def bibtex_type(t: str) -> str:
@@ -106,7 +138,7 @@ def esc(s: str) -> str:
 _PROPER_NOUNS = {
     # places
     "Ghana", "Kumasi", "Jos", "Nigeria", "Bangkok", "Cross", "River", "State",
-    "Africa", "African", "Asia", "Europe", "Global", "Central", "Eastern",
+    "WorldCover", "Sub-Saharan", "Sentinel-2", "Ethiopia", "Robe", "Lagos", "Bayesian", "Laplace", "Gaussian", "Africa", "African", "Asia", "Europe", "Global", "Central", "Eastern",
     "Ordnance", "Survey",
     # identifiers and products that must not be lowercased
     "OpenStreetMap", "LISA", "UPA", "CHIRPS", "ERA5-Land", "TAMSAT", "GADM",
@@ -131,9 +163,9 @@ def _protect_title_case(title: str) -> str:
     """
     out: list[str] = []
     for w in title.split(" "):
-        lead = w[: len(w) - len(w.lstrip(".,;:()[]\""))]
-        trail = w[len(w.rstrip(".,;:()[]\"")):]
-        core = w.strip(".,;:()[]\"")
+        lead = w[: len(w) - len(w.lstrip(".,;:()[]\"?"))]
+        trail = w[len(w.rstrip(".,;:()[]\"?")):]
+        core = w.strip(".,;:()[]\"?")
         if not core:
             out.append(w)
             continue
@@ -143,7 +175,7 @@ def _protect_title_case(title: str) -> str:
         for part in re.split(r"[\u2014\u2013\-/]", core):
             hits.add(part)
             hits.add(part.strip("()"))
-        has_internal_cap = any(c.isupper() for c in core[1:])
+        has_internal_cap = any(c.isupper() for part in re.split(r"[\u2014\u2013\-/]", core) for c in part[1:])
         if has_internal_cap or (hits & _PROPER_NOUNS):
             out.append(f"{lead}{{{core}}}{trail}")
         else:
@@ -154,7 +186,8 @@ def _protect_title_case(title: str) -> str:
 def authors(ms) -> str:
     out = []
     for a in ms.get("author") or []:
-        fam, giv = esc(a.get("family", "")), esc(a.get("given", ""))
+        fam, giv = esc(a.get("family", "")), re.sub(r"\(.*?\)", "", esc(a.get("given", ""))).strip()
+        fam = fam.title() if fam.isupper() and len(fam) > 3 else fam
         if fam and giv:
             initials = " ".join(f"{p[0]}." for p in giv.replace("-", " ").split() if p)
             out.append(f"{fam}, {initials}")
@@ -177,7 +210,8 @@ def build(key: str, doi: str, ms: dict) -> str:
     # Title case is protected word by word: pandoc's BibTeX reader lowercases unprotected
     # capitals, and the journal's inhouse Harvard needs sentence case with proper nouns
     # intact. Without this, "Ghana" renders as "ghana".
-    title = _protect_title_case(esc((ms.get("title") or ["?"])[0]))
+    raw = esc((ms.get("title") or ["?"])[0])
+    title = _protect_title_case(raw.capitalize() if raw.isupper() else raw)
     yr = year_of(ms)
     journal = esc((ms.get("container-title") or [""])[0])
     vol, iss = ms.get("volume"), ms.get("issue")
@@ -211,7 +245,7 @@ def main() -> int:
     entries, failed = [], []
     for doi, key in WANTED.items():
         try:
-            ms = fetch(doi)
+            ms = (fetch_datacite if key in DATACITE else fetch)(doi)
         except Exception as e:
             failed.append((key, doi, f"{type(e).__name__}: {e}"))
             print(f"FAIL  {key:16s} {doi}")

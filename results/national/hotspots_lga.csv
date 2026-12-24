@@ -1,0 +1,775 @@
+GID_2,state,lga,class,hh_osm,hh_share,hh_sat
+NGA.1.1_1,Abia,Aba North,Urban,FALSE,FALSE,FALSE
+NGA.1.2_1,Abia,Aba South,Urban,FALSE,FALSE,FALSE
+NGA.1.3_1,Abia,Arochukwu,Intermediate,FALSE,FALSE,FALSE
+NGA.1.4_1,Abia,Bende,Intermediate,FALSE,FALSE,FALSE
+NGA.1.5_1,Abia,Ikwuano,Intermediate,FALSE,FALSE,FALSE
+NGA.1.6_1,Abia,Isiala Ngwa North,Intermediate,FALSE,FALSE,FALSE
+NGA.1.7_1,Abia,Isiala Ngwa South,Intermediate,FALSE,FALSE,FALSE
+NGA.1.8_1,Abia,Isuikwuato,Intermediate,FALSE,FALSE,FALSE
+NGA.1.9_1,Abia,Obi Ngwa,Intermediate,FALSE,FALSE,FALSE
+NGA.1.10_1,Abia,Ohafia,Intermediate,FALSE,FALSE,FALSE
+NGA.1.11_1,Abia,Osisioma Ngwa,Urban,FALSE,FALSE,FALSE
+NGA.1.12_1,Abia,Ugwunagbo,Intermediate,FALSE,FALSE,FALSE
+NGA.1.13_1,Abia,Ukwa East,Intermediate,FALSE,FALSE,FALSE
+NGA.1.14_1,Abia,Ukwa West,Intermediate,FALSE,FALSE,FALSE
+NGA.1.15_1,Abia,Umu Nneochi,Intermediate,FALSE,FALSE,FALSE
+NGA.1.16_1,Abia,Umuahia North,Intermediate,FALSE,FALSE,FALSE
+NGA.1.17_1,Abia,Umuahia South,Intermediate,FALSE,FALSE,FALSE
+NGA.2.1_1,Adamawa,Demsa,Rural,FALSE,FALSE,TRUE
+NGA.2.2_1,Adamawa,Fufore,Rural,FALSE,FALSE,TRUE
+NGA.2.3_1,Adamawa,Ganye,Rural,FALSE,FALSE,FALSE
+NGA.2.4_1,Adamawa,Girie,Rural,FALSE,FALSE,FALSE
+NGA.2.5_1,Adamawa,Gombi,Rural,FALSE,FALSE,TRUE
+NGA.2.6_1,Adamawa,Guyuk,Intermediate,FALSE,FALSE,FALSE
+NGA.2.7_1,Adamawa,Hong,Rural,FALSE,FALSE,FALSE
+NGA.2.8_1,Adamawa,Jada,Rural,FALSE,FALSE,FALSE
+NGA.2.9_1,Adamawa,Lamurde,Rural,FALSE,FALSE,FALSE
+NGA.2.10_1,Adamawa,Madagali,Intermediate,FALSE,FALSE,FALSE
+NGA.2.11_1,Adamawa,Maiha,Rural,FALSE,FALSE,FALSE
+NGA.2.12_1,Adamawa,Mayo-Belwa,Rural,FALSE,FALSE,FALSE
+NGA.2.13_1,Adamawa,Michika,Rural,FALSE,FALSE,FALSE
+NGA.2.14_1,Adamawa,Mubi North,Intermediate,FALSE,FALSE,FALSE
+NGA.2.15_1,Adamawa,Mubi South,Intermediate,FALSE,FALSE,FALSE
+NGA.2.16_1,Adamawa,Numan,Rural,FALSE,FALSE,FALSE
+NGA.2.17_1,Adamawa,Shelleng,Rural,FALSE,FALSE,FALSE
+NGA.2.18_1,Adamawa,Song,Rural,FALSE,FALSE,TRUE
+NGA.2.19_1,Adamawa,Teungo,Rural,FALSE,FALSE,FALSE
+NGA.2.20_1,Adamawa,Yola North,Urban,FALSE,FALSE,TRUE
+NGA.2.21_1,Adamawa,Yola South,Intermediate,FALSE,FALSE,FALSE
+NGA.3.1_1,Akwa Ibom,Abak,Intermediate,FALSE,FALSE,FALSE
+NGA.3.2_1,Akwa Ibom,Eastern Obolo,Intermediate,FALSE,FALSE,FALSE
+NGA.3.3_1,Akwa Ibom,Eket,Intermediate,FALSE,FALSE,FALSE
+NGA.3.4_1,Akwa Ibom,Esit Eket,Intermediate,FALSE,FALSE,FALSE
+NGA.3.5_1,Akwa Ibom,Essien Udim,Intermediate,FALSE,FALSE,FALSE
+NGA.3.6_1,Akwa Ibom,Etim Ekpo,Intermediate,FALSE,FALSE,FALSE
+NGA.3.7_1,Akwa Ibom,Etinan,Intermediate,FALSE,FALSE,FALSE
+NGA.3.8_1,Akwa Ibom,Ibeno,Intermediate,FALSE,FALSE,FALSE
+NGA.3.9_1,Akwa Ibom,Ibesikpo Asutan,Intermediate,FALSE,FALSE,FALSE
+NGA.3.10_1,Akwa Ibom,Ibiono Ibom,Intermediate,FALSE,FALSE,FALSE
+NGA.3.11_1,Akwa Ibom,Ika,Intermediate,FALSE,FALSE,FALSE
+NGA.3.12_1,Akwa Ibom,Ikono,Intermediate,FALSE,FALSE,FALSE
+NGA.3.13_1,Akwa Ibom,Ikot Abasi,Intermediate,FALSE,FALSE,FALSE
+NGA.3.14_1,Akwa Ibom,Ikot Ekpene,Urban,FALSE,FALSE,FALSE
+NGA.3.15_1,Akwa Ibom,Ini,Intermediate,FALSE,FALSE,FALSE
+NGA.3.16_1,Akwa Ibom,Itu,Intermediate,FALSE,FALSE,FALSE
+NGA.3.17_1,Akwa Ibom,Mbo,Intermediate,FALSE,FALSE,FALSE
+NGA.3.18_1,Akwa Ibom,Mkpat Enin,Intermediate,FALSE,FALSE,FALSE
+NGA.3.19_1,Akwa Ibom,Nsit Atai,Intermediate,FALSE,FALSE,FALSE
+NGA.3.20_1,Akwa Ibom,Nsit Ibom,Intermediate,FALSE,FALSE,FALSE
+NGA.3.21_1,Akwa Ibom,Nsit Ubium,Intermediate,FALSE,FALSE,FALSE
+NGA.3.22_1,Akwa Ibom,Obot Akara,Intermediate,FALSE,FALSE,FALSE
+NGA.3.23_1,Akwa Ibom,Okobo,Intermediate,FALSE,FALSE,FALSE
+NGA.3.24_1,Akwa Ibom,Onna,Intermediate,FALSE,FALSE,FALSE
+NGA.3.25_1,Akwa Ibom,Oron,Urban,FALSE,FALSE,FALSE
+NGA.3.26_1,Akwa Ibom,Oruk Anam,Intermediate,FALSE,FALSE,FALSE
+NGA.3.27_1,Akwa Ibom,Udung Uko,Intermediate,FALSE,FALSE,FALSE
+NGA.3.28_1,Akwa Ibom,Ukanafun,Intermediate,FALSE,FALSE,FALSE
+NGA.3.29_1,Akwa Ibom,Uruan,Intermediate,FALSE,FALSE,FALSE
+NGA.3.30_1,Akwa Ibom,Urue Offong,Intermediate,FALSE,FALSE,FALSE
+NGA.3.31_1,Akwa Ibom,Uyo,Urban,FALSE,FALSE,FALSE
+NGA.4.1_1,Anambra,Aguata,Urban,FALSE,FALSE,FALSE
+NGA.4.2_1,Anambra,Anambra East,Intermediate,FALSE,FALSE,FALSE
+NGA.4.3_1,Anambra,Anambra West,Intermediate,FALSE,FALSE,FALSE
+NGA.4.4_1,Anambra,Anaocha,Urban,FALSE,FALSE,FALSE
+NGA.4.5_1,Anambra,Awka North,Intermediate,FALSE,FALSE,FALSE
+NGA.4.6_1,Anambra,Awka South,Urban,FALSE,FALSE,FALSE
+NGA.4.7_1,Anambra,Ayamelum,Intermediate,FALSE,FALSE,FALSE
+NGA.4.8_1,Anambra,Dunukofia,Urban,FALSE,FALSE,FALSE
+NGA.4.9_1,Anambra,Ekwusigo,Urban,FALSE,FALSE,FALSE
+NGA.4.10_1,Anambra,Idemili North,Urban,FALSE,FALSE,FALSE
+NGA.4.11_1,Anambra,Idemili South,Urban,FALSE,FALSE,FALSE
+NGA.4.12_1,Anambra,Ihiala,Urban,FALSE,FALSE,FALSE
+NGA.4.13_1,Anambra,Njikoka,Urban,FALSE,FALSE,FALSE
+NGA.4.14_1,Anambra,Nnewi North,Urban,FALSE,FALSE,FALSE
+NGA.4.15_1,Anambra,Nnewi South,Urban,FALSE,FALSE,FALSE
+NGA.4.16_1,Anambra,Ogbaru,Intermediate,FALSE,FALSE,FALSE
+NGA.4.17_1,Anambra,Onitsha North,Urban,FALSE,FALSE,FALSE
+NGA.4.18_1,Anambra,Onitsha South,Urban,FALSE,FALSE,FALSE
+NGA.4.19_1,Anambra,Orumba North,Intermediate,FALSE,FALSE,FALSE
+NGA.4.20_1,Anambra,Orumba South,Intermediate,FALSE,FALSE,FALSE
+NGA.4.21_1,Anambra,Oyi,Urban,FALSE,FALSE,FALSE
+NGA.5.1_1,Bauchi,Alkaleri,Rural,FALSE,FALSE,TRUE
+NGA.5.2_1,Bauchi,Bauchi,Rural,FALSE,FALSE,FALSE
+NGA.5.3_1,Bauchi,Bogoro,Rural,FALSE,FALSE,FALSE
+NGA.5.4_1,Bauchi,Damban,Rural,FALSE,FALSE,TRUE
+NGA.5.5_1,Bauchi,Darazo,Rural,FALSE,FALSE,TRUE
+NGA.5.6_1,Bauchi,Dass,Rural,FALSE,FALSE,FALSE
+NGA.5.7_1,Bauchi,Gamawa,Rural,FALSE,FALSE,TRUE
+NGA.5.8_1,Bauchi,Ganjuwa,Rural,FALSE,FALSE,TRUE
+NGA.5.9_1,Bauchi,Giade,Intermediate,FALSE,FALSE,TRUE
+NGA.5.10_1,Bauchi,Itas/Gadau,Rural,FALSE,FALSE,TRUE
+NGA.5.11_1,Bauchi,Jama'are,Intermediate,FALSE,FALSE,TRUE
+NGA.5.12_1,Bauchi,Katagum,Rural,FALSE,FALSE,TRUE
+NGA.5.13_1,Bauchi,Kirfi,Rural,FALSE,FALSE,TRUE
+NGA.5.14_1,Bauchi,Misau,Intermediate,FALSE,FALSE,TRUE
+NGA.5.15_1,Bauchi,Ningi,Rural,FALSE,FALSE,TRUE
+NGA.5.16_1,Bauchi,Shira,Intermediate,FALSE,FALSE,TRUE
+NGA.5.17_1,Bauchi,Tafawa-Balewa,Rural,FALSE,FALSE,FALSE
+NGA.5.18_1,Bauchi,Toro,Rural,FALSE,FALSE,FALSE
+NGA.5.19_1,Bauchi,Warji,Rural,FALSE,FALSE,TRUE
+NGA.5.20_1,Bauchi,Zaki,Rural,FALSE,FALSE,TRUE
+NGA.6.1_1,Bayelsa,Brass,Rural,FALSE,FALSE,FALSE
+NGA.6.2_1,Bayelsa,Ekeremor,Rural,FALSE,FALSE,FALSE
+NGA.6.3_1,Bayelsa,Kolokuma/Opokuma,Rural,FALSE,FALSE,FALSE
+NGA.6.4_1,Bayelsa,Nembe,Rural,FALSE,FALSE,FALSE
+NGA.6.5_1,Bayelsa,Ogbia,Intermediate,FALSE,FALSE,FALSE
+NGA.6.6_1,Bayelsa,Sagbama,Intermediate,FALSE,FALSE,FALSE
+NGA.6.7_1,Bayelsa,Southern Ijaw,Rural,FALSE,FALSE,FALSE
+NGA.6.8_1,Bayelsa,Yenagoa,Intermediate,FALSE,FALSE,FALSE
+NGA.7.1_1,Benue,Ado,Rural,FALSE,FALSE,FALSE
+NGA.7.2_1,Benue,Agatu,Rural,FALSE,FALSE,FALSE
+NGA.7.3_1,Benue,Apa,Rural,FALSE,FALSE,FALSE
+NGA.7.4_1,Benue,Bukuru,Rural,FALSE,FALSE,FALSE
+NGA.7.5_1,Benue,Gboko,Rural,FALSE,FALSE,FALSE
+NGA.7.6_1,Benue,Guma,Rural,FALSE,FALSE,FALSE
+NGA.7.7_1,Benue,Gwer East,Rural,FALSE,FALSE,FALSE
+NGA.7.8_1,Benue,Gwer West,Rural,FALSE,FALSE,FALSE
+NGA.7.9_1,Benue,Katsina-Ala,Rural,FALSE,FALSE,FALSE
+NGA.7.10_1,Benue,Konshisha,Rural,FALSE,FALSE,FALSE
+NGA.7.11_1,Benue,Kwande,Rural,FALSE,FALSE,FALSE
+NGA.7.12_1,Benue,Logo,Rural,FALSE,FALSE,FALSE
+NGA.7.13_1,Benue,Makurdi,Intermediate,FALSE,FALSE,FALSE
+NGA.7.14_1,Benue,Obi,Intermediate,FALSE,FALSE,FALSE
+NGA.7.15_1,Benue,Ogbadibo,Intermediate,FALSE,FALSE,FALSE
+NGA.7.16_1,Benue,Ohimini,Rural,FALSE,FALSE,FALSE
+NGA.7.17_1,Benue,Oju,Rural,FALSE,FALSE,FALSE
+NGA.7.18_1,Benue,Okpokwu,Intermediate,FALSE,FALSE,FALSE
+NGA.7.19_1,Benue,Otukpo,Rural,FALSE,FALSE,FALSE
+NGA.7.20_1,Benue,Tarka,Rural,FALSE,FALSE,FALSE
+NGA.7.21_1,Benue,Ukum,Rural,FALSE,FALSE,FALSE
+NGA.7.22_1,Benue,Ushongo,Rural,FALSE,FALSE,FALSE
+NGA.7.23_1,Benue,Vande Ikya,Intermediate,FALSE,FALSE,FALSE
+NGA.8.1_1,Borno,Abadam,Rural,FALSE,FALSE,FALSE
+NGA.8.2_1,Borno,Askira/Uba,Rural,FALSE,FALSE,FALSE
+NGA.8.3_1,Borno,Bama,Rural,FALSE,FALSE,FALSE
+NGA.8.4_1,Borno,Bayo,Rural,FALSE,FALSE,FALSE
+NGA.8.5_1,Borno,Biu,Rural,FALSE,FALSE,FALSE
+NGA.8.6_1,Borno,Chibok,Rural,FALSE,FALSE,FALSE
+NGA.8.7_1,Borno,Damboa,Rural,FALSE,FALSE,FALSE
+NGA.8.8_1,Borno,Dikwa,Rural,FALSE,TRUE,FALSE
+NGA.8.9_1,Borno,Gubio,Rural,FALSE,FALSE,FALSE
+NGA.8.10_1,Borno,Guzamala,Rural,FALSE,FALSE,FALSE
+NGA.8.11_1,Borno,Gwoza,Rural,FALSE,FALSE,FALSE
+NGA.8.12_1,Borno,Hawul,Rural,FALSE,FALSE,FALSE
+NGA.8.13_1,Borno,Jere,Intermediate,FALSE,FALSE,FALSE
+NGA.8.14_1,Borno,Kaga,Rural,FALSE,FALSE,FALSE
+NGA.8.15_1,Borno,Kala/Balge,Rural,FALSE,FALSE,FALSE
+NGA.8.16_1,Borno,Konduga,Rural,FALSE,FALSE,FALSE
+NGA.8.17_1,Borno,Kukawa,Rural,FALSE,FALSE,FALSE
+NGA.8.18_1,Borno,Kwaya Kusar,Rural,FALSE,FALSE,FALSE
+NGA.8.20_1,Borno,Mafa,Rural,FALSE,FALSE,FALSE
+NGA.8.21_1,Borno,Magumeri,Rural,FALSE,FALSE,FALSE
+NGA.8.22_1,Borno,Maiduguri,Urban,FALSE,FALSE,FALSE
+NGA.8.23_1,Borno,Marte,Rural,FALSE,FALSE,FALSE
+NGA.8.24_1,Borno,Mobbar,Rural,FALSE,FALSE,FALSE
+NGA.8.25_1,Borno,Monguno,Rural,FALSE,FALSE,FALSE
+NGA.8.26_1,Borno,Ngala,Rural,FALSE,TRUE,FALSE
+NGA.8.27_1,Borno,Nganzai,Rural,FALSE,FALSE,FALSE
+NGA.8.28_1,Borno,Shani,Rural,FALSE,FALSE,FALSE
+NGA.9.1_1,Cross River,Abi,Intermediate,FALSE,FALSE,FALSE
+NGA.9.2_1,Cross River,Akamkpa,Rural,FALSE,FALSE,FALSE
+NGA.9.3_1,Cross River,Akpabuyo,Intermediate,FALSE,FALSE,FALSE
+NGA.9.4_1,Cross River,Bakassi,Intermediate,FALSE,FALSE,FALSE
+NGA.9.5_1,Cross River,Bekwarra,Intermediate,FALSE,FALSE,FALSE
+NGA.9.6_1,Cross River,Biase,Rural,FALSE,FALSE,FALSE
+NGA.9.7_1,Cross River,Boki,Rural,FALSE,FALSE,FALSE
+NGA.9.8_1,Cross River,Calabar,Urban,FALSE,FALSE,FALSE
+NGA.9.9_1,Cross River,Calabar South,Intermediate,FALSE,FALSE,FALSE
+NGA.9.10_1,Cross River,Etung,Rural,FALSE,FALSE,FALSE
+NGA.9.11_1,Cross River,Ikom,Rural,FALSE,FALSE,FALSE
+NGA.9.12_1,Cross River,Obanliku,Rural,FALSE,FALSE,FALSE
+NGA.9.13_1,Cross River,Obubra,Rural,FALSE,FALSE,FALSE
+NGA.9.14_1,Cross River,Obudu,Intermediate,FALSE,FALSE,FALSE
+NGA.9.15_1,Cross River,Odukpani,Rural,FALSE,FALSE,FALSE
+NGA.9.16_1,Cross River,Ogoja,Rural,FALSE,FALSE,FALSE
+NGA.9.17_1,Cross River,Yakurr,Intermediate,FALSE,FALSE,FALSE
+NGA.9.18_1,Cross River,Yala,Rural,FALSE,FALSE,FALSE
+NGA.10.1_1,Delta,Aniocha North,Intermediate,FALSE,FALSE,FALSE
+NGA.10.2_1,Delta,Aniocha South,Rural,FALSE,FALSE,FALSE
+NGA.10.3_1,Delta,Bomadi,Intermediate,FALSE,FALSE,FALSE
+NGA.10.4_1,Delta,Burutu,Rural,FALSE,FALSE,FALSE
+NGA.10.6_1,Delta,Ethiope East,Intermediate,FALSE,FALSE,FALSE
+NGA.10.5_1,Delta,Ethiope West,Intermediate,FALSE,FALSE,FALSE
+NGA.10.7_1,Delta,Ika North-East,Intermediate,FALSE,FALSE,FALSE
+NGA.10.8_1,Delta,Ika South,Intermediate,FALSE,FALSE,FALSE
+NGA.10.9_1,Delta,Isoko North,Intermediate,FALSE,FALSE,FALSE
+NGA.10.10_1,Delta,Isoko South,Intermediate,FALSE,FALSE,FALSE
+NGA.10.11_1,Delta,Ndokwa East,Rural,FALSE,FALSE,FALSE
+NGA.10.12_1,Delta,Ndokwa West,Rural,FALSE,FALSE,FALSE
+NGA.10.13_1,Delta,Okpe,Intermediate,FALSE,FALSE,FALSE
+NGA.10.14_1,Delta,Oshimili North,Intermediate,FALSE,FALSE,FALSE
+NGA.10.15_1,Delta,Oshimili South,Intermediate,FALSE,FALSE,FALSE
+NGA.10.16_1,Delta,Patani,Intermediate,FALSE,FALSE,FALSE
+NGA.10.17_1,Delta,Sapele,Intermediate,FALSE,FALSE,FALSE
+NGA.10.18_1,Delta,Udu,Urban,FALSE,FALSE,FALSE
+NGA.10.19_1,Delta,Ughelli North,Intermediate,FALSE,FALSE,FALSE
+NGA.10.20_1,Delta,Ughelli South,Intermediate,FALSE,FALSE,FALSE
+NGA.10.21_1,Delta,Ukwuani,Intermediate,FALSE,FALSE,FALSE
+NGA.10.22_1,Delta,Uvwie,Urban,FALSE,FALSE,FALSE
+NGA.10.23_1,Delta,Warri North,Rural,FALSE,FALSE,FALSE
+NGA.10.24_1,Delta,Warri South,Intermediate,FALSE,FALSE,FALSE
+NGA.10.25_1,Delta,Warri South-West,Rural,FALSE,FALSE,FALSE
+NGA.11.1_1,Ebonyi,Abakaliki,Intermediate,FALSE,FALSE,FALSE
+NGA.11.2_1,Ebonyi,Afikpo North,Intermediate,FALSE,FALSE,FALSE
+NGA.11.3_1,Ebonyi,Afikpo South,Intermediate,FALSE,FALSE,FALSE
+NGA.11.4_1,Ebonyi,Ebonyi,Intermediate,FALSE,FALSE,FALSE
+NGA.11.5_1,Ebonyi,Ezza North,Intermediate,FALSE,FALSE,FALSE
+NGA.11.6_1,Ebonyi,Ezza South,Intermediate,FALSE,FALSE,FALSE
+NGA.11.7_1,Ebonyi,Ikwo,Intermediate,FALSE,FALSE,FALSE
+NGA.11.8_1,Ebonyi,Ishielu,Rural,FALSE,FALSE,FALSE
+NGA.11.9_1,Ebonyi,Ivo,Intermediate,FALSE,FALSE,FALSE
+NGA.11.10_1,Ebonyi,Izzi,Intermediate,FALSE,FALSE,FALSE
+NGA.11.11_1,Ebonyi,Ohaozara,Intermediate,FALSE,FALSE,FALSE
+NGA.11.12_1,Ebonyi,Ohaukwu,Intermediate,FALSE,FALSE,FALSE
+NGA.11.13_1,Ebonyi,Onicha,Intermediate,FALSE,FALSE,FALSE
+NGA.12.1_1,Edo,Akoko-Edo,Rural,FALSE,FALSE,FALSE
+NGA.12.2_1,Edo,Egor,Urban,FALSE,FALSE,FALSE
+NGA.12.3_1,Edo,Esan Central,Intermediate,FALSE,FALSE,FALSE
+NGA.12.4_1,Edo,Esan North-East,Intermediate,FALSE,FALSE,FALSE
+NGA.12.5_1,Edo,Esan South-East,Rural,FALSE,FALSE,FALSE
+NGA.12.6_1,Edo,Esan West,Intermediate,FALSE,FALSE,FALSE
+NGA.12.7_1,Edo,Etsako Central,Rural,FALSE,FALSE,FALSE
+NGA.12.8_1,Edo,Etsako East,Rural,FALSE,FALSE,FALSE
+NGA.12.9_1,Edo,Etsako West,Rural,FALSE,FALSE,FALSE
+NGA.12.10_1,Edo,Igueben,Rural,FALSE,FALSE,FALSE
+NGA.12.11_1,Edo,Ikpoba-Okha,Intermediate,FALSE,FALSE,FALSE
+NGA.12.12_1,Edo,Oredo,Urban,FALSE,FALSE,FALSE
+NGA.12.13_1,Edo,Orhionmwon,Rural,FALSE,FALSE,FALSE
+NGA.12.14_1,Edo,Ovia North-East,Rural,FALSE,FALSE,FALSE
+NGA.12.15_1,Edo,Ovia South-West,Rural,FALSE,FALSE,FALSE
+NGA.12.16_1,Edo,Owan East,Rural,FALSE,FALSE,FALSE
+NGA.12.17_1,Edo,Owan West,Rural,FALSE,FALSE,FALSE
+NGA.12.18_1,Edo,Uhunmwonde,Rural,FALSE,FALSE,FALSE
+NGA.13.1_1,Ekiti,Ado-Ekiti,Intermediate,FALSE,FALSE,FALSE
+NGA.13.2_1,Ekiti,Efon,Intermediate,FALSE,FALSE,FALSE
+NGA.13.3_1,Ekiti,Ekiti East,Intermediate,FALSE,FALSE,FALSE
+NGA.13.4_1,Ekiti,Ekiti South-West,Intermediate,FALSE,FALSE,FALSE
+NGA.13.5_1,Ekiti,Ekiti West,Intermediate,FALSE,FALSE,FALSE
+NGA.13.6_1,Ekiti,Emure/Ise/Orun,Intermediate,FALSE,FALSE,FALSE
+NGA.13.7_1,Ekiti,Gboyin,Intermediate,FALSE,FALSE,FALSE
+NGA.13.8_1,Ekiti,Ido-Osi,Intermediate,FALSE,FALSE,FALSE
+NGA.13.9_1,Ekiti,Ijero,Intermediate,FALSE,FALSE,FALSE
+NGA.13.10_1,Ekiti,Ikere,Intermediate,FALSE,FALSE,FALSE
+NGA.13.11_1,Ekiti,Ikole,Rural,FALSE,FALSE,FALSE
+NGA.13.12_1,Ekiti,Ilejemeje,Intermediate,FALSE,FALSE,FALSE
+NGA.13.13_1,Ekiti,Irepodun/Ifelodun,Intermediate,FALSE,FALSE,FALSE
+NGA.13.14_1,Ekiti,Ise/Orun,Intermediate,FALSE,FALSE,FALSE
+NGA.13.15_1,Ekiti,Moba,Intermediate,FALSE,FALSE,FALSE
+NGA.13.16_1,Ekiti,Oye,Intermediate,FALSE,FALSE,FALSE
+NGA.14.1_1,Enugu,Aninri,Intermediate,FALSE,FALSE,FALSE
+NGA.14.2_1,Enugu,Awgu,Intermediate,FALSE,FALSE,FALSE
+NGA.14.3_1,Enugu,Enugu East,Intermediate,FALSE,FALSE,FALSE
+NGA.14.4_1,Enugu,Enugu North,Urban,FALSE,FALSE,FALSE
+NGA.14.5_1,Enugu,Enugu South,Urban,FALSE,FALSE,FALSE
+NGA.14.6_1,Enugu,Ezeagu,Intermediate,FALSE,FALSE,FALSE
+NGA.14.7_1,Enugu,Igbo-Etiti,Intermediate,FALSE,FALSE,FALSE
+NGA.14.8_1,Enugu,Igbo-eze North,Intermediate,FALSE,FALSE,FALSE
+NGA.14.9_1,Enugu,Igbo-eze South,Intermediate,FALSE,FALSE,FALSE
+NGA.14.10_1,Enugu,Isi-Uzo,Rural,FALSE,FALSE,FALSE
+NGA.14.11_1,Enugu,Nkanu East,Rural,FALSE,FALSE,FALSE
+NGA.14.12_1,Enugu,Nkanu West,Intermediate,FALSE,FALSE,FALSE
+NGA.14.13_1,Enugu,Nsukka,Intermediate,FALSE,FALSE,FALSE
+NGA.14.14_1,Enugu,Oji-River,Intermediate,FALSE,FALSE,FALSE
+NGA.14.15_1,Enugu,Udenu,Intermediate,FALSE,FALSE,FALSE
+NGA.14.16_1,Enugu,Udi,Intermediate,FALSE,FALSE,FALSE
+NGA.14.17_1,Enugu,Uzo-Uwani,Rural,FALSE,FALSE,FALSE
+NGA.15.1_1,Federal Capital Territory,Abaji,Rural,FALSE,FALSE,FALSE
+NGA.15.2_1,Federal Capital Territory,Abuja,Urban,FALSE,FALSE,FALSE
+NGA.15.3_1,Federal Capital Territory,Bwari,Intermediate,FALSE,FALSE,FALSE
+NGA.15.4_1,Federal Capital Territory,Gwagwalada,Intermediate,FALSE,FALSE,FALSE
+NGA.15.5_1,Federal Capital Territory,Kuje,Rural,FALSE,FALSE,FALSE
+NGA.15.6_1,Federal Capital Territory,Kwali,Rural,FALSE,FALSE,FALSE
+NGA.16.1_1,Gombe,Akko,Rural,FALSE,FALSE,TRUE
+NGA.16.2_1,Gombe,Balanga,Rural,FALSE,FALSE,FALSE
+NGA.16.3_1,Gombe,Billiri,Intermediate,FALSE,FALSE,FALSE
+NGA.16.4_1,Gombe,Dukku,Rural,FALSE,FALSE,TRUE
+NGA.16.5_1,Gombe,Funakaye,Rural,FALSE,FALSE,TRUE
+NGA.16.6_1,Gombe,Gombe,Urban,FALSE,FALSE,TRUE
+NGA.16.7_1,Gombe,Kaltungo,Rural,FALSE,FALSE,TRUE
+NGA.16.8_1,Gombe,Kwami,Rural,FALSE,FALSE,TRUE
+NGA.16.9_1,Gombe,Nafada,Rural,FALSE,FALSE,TRUE
+NGA.16.10_1,Gombe,Shomgom,Rural,FALSE,FALSE,FALSE
+NGA.16.11_1,Gombe,Yamaltu/Deba,Rural,FALSE,FALSE,TRUE
+NGA.17.1_1,Imo,Aboh-Mbaise,Urban,FALSE,FALSE,FALSE
+NGA.17.2_1,Imo,Ahiazu-Mbaise,Urban,FALSE,FALSE,FALSE
+NGA.17.3_1,Imo,Ehime-Mbano,Intermediate,FALSE,FALSE,FALSE
+NGA.17.4_1,Imo,Ezinihitte Mbaise,Urban,FALSE,FALSE,FALSE
+NGA.17.6_1,Imo,Ideato North,Intermediate,FALSE,FALSE,FALSE
+NGA.17.5_1,Imo,Ideato South,Urban,FALSE,FALSE,FALSE
+NGA.17.7_1,Imo,Ihitte/Uboma,Urban,FALSE,FALSE,FALSE
+NGA.17.8_1,Imo,Ikeduru,Intermediate,FALSE,FALSE,FALSE
+NGA.17.9_1,Imo,Isiala Mbano,Urban,FALSE,FALSE,FALSE
+NGA.17.10_1,Imo,Isu,Urban,FALSE,FALSE,FALSE
+NGA.17.11_1,Imo,Mbatoli,Urban,FALSE,FALSE,FALSE
+NGA.17.12_1,Imo,Ngor-Okpala,Intermediate,FALSE,FALSE,FALSE
+NGA.17.13_1,Imo,Njaba,Urban,FALSE,FALSE,FALSE
+NGA.17.14_1,Imo,Nkwerre,Urban,FALSE,FALSE,FALSE
+NGA.17.15_1,Imo,Nwangele,Urban,FALSE,FALSE,FALSE
+NGA.17.16_1,Imo,Obowo,Urban,FALSE,FALSE,FALSE
+NGA.17.17_1,Imo,Oguta,Intermediate,FALSE,FALSE,FALSE
+NGA.17.18_1,Imo,Ohaji/Egbema,Rural,FALSE,FALSE,FALSE
+NGA.17.19_1,Imo,Okigwe,Intermediate,FALSE,FALSE,FALSE
+NGA.17.20_1,Imo,Orlu,Urban,FALSE,FALSE,FALSE
+NGA.17.21_1,Imo,Orsu,Intermediate,FALSE,FALSE,FALSE
+NGA.17.22_1,Imo,Oru East,Intermediate,FALSE,FALSE,FALSE
+NGA.17.23_1,Imo,Oru West,Urban,FALSE,FALSE,FALSE
+NGA.17.24_1,Imo,Owerri Municipal,Urban,FALSE,FALSE,FALSE
+NGA.17.25_1,Imo,Owerri North,Intermediate,FALSE,FALSE,FALSE
+NGA.17.26_1,Imo,Owerri West,Intermediate,FALSE,FALSE,FALSE
+NGA.17.27_1,Imo,Unuimo,Urban,FALSE,FALSE,FALSE
+NGA.18.1_1,Jigawa,Auyo,Intermediate,FALSE,FALSE,TRUE
+NGA.18.2_1,Jigawa,Babura,Rural,FALSE,FALSE,TRUE
+NGA.18.3_1,Jigawa,Biriniwa,Rural,FALSE,FALSE,TRUE
+NGA.18.4_1,Jigawa,Birnin Kudu,Intermediate,FALSE,FALSE,TRUE
+NGA.18.5_1,Jigawa,Buji,Rural,FALSE,FALSE,TRUE
+NGA.18.6_1,Jigawa,Dutse,Intermediate,FALSE,FALSE,TRUE
+NGA.18.7_1,Jigawa,Gagarawa,Rural,FALSE,FALSE,TRUE
+NGA.18.8_1,Jigawa,Garki,Rural,FALSE,FALSE,TRUE
+NGA.18.9_1,Jigawa,Gumel,Intermediate,FALSE,FALSE,TRUE
+NGA.18.10_1,Jigawa,Guri,Rural,FALSE,FALSE,TRUE
+NGA.18.11_1,Jigawa,Gwaram,Rural,FALSE,FALSE,TRUE
+NGA.18.12_1,Jigawa,Gwiwa,Intermediate,FALSE,FALSE,TRUE
+NGA.18.13_1,Jigawa,Hadejia,Urban,FALSE,FALSE,TRUE
+NGA.18.14_1,Jigawa,Jahun,Rural,FALSE,FALSE,TRUE
+NGA.18.15_1,Jigawa,Kafin Hausa,Rural,FALSE,FALSE,TRUE
+NGA.18.16_1,Jigawa,Kaugama,Rural,FALSE,FALSE,TRUE
+NGA.18.17_1,Jigawa,Kazaure,Intermediate,FALSE,FALSE,TRUE
+NGA.18.18_1,Jigawa,Kiri Kasama,Intermediate,FALSE,FALSE,TRUE
+NGA.18.19_1,Jigawa,Kiyawa,Rural,FALSE,FALSE,TRUE
+NGA.18.20_1,Jigawa,Maigatari,Rural,FALSE,FALSE,TRUE
+NGA.18.21_1,Jigawa,Malam Maduri,Intermediate,FALSE,FALSE,TRUE
+NGA.18.22_1,Jigawa,Miga,Rural,FALSE,FALSE,TRUE
+NGA.18.23_1,Jigawa,Ringim,Intermediate,FALSE,FALSE,TRUE
+NGA.18.24_1,Jigawa,Roni,Intermediate,FALSE,FALSE,TRUE
+NGA.18.25_1,Jigawa,Sule Tankarkar,Rural,FALSE,FALSE,TRUE
+NGA.18.26_1,Jigawa,Taura,Rural,FALSE,FALSE,TRUE
+NGA.18.27_1,Jigawa,Yankwashi,Intermediate,FALSE,FALSE,TRUE
+NGA.19.1_1,Kaduna,Birnin Gwari,Rural,FALSE,FALSE,TRUE
+NGA.19.2_1,Kaduna,Chikun,Rural,FALSE,FALSE,FALSE
+NGA.19.3_1,Kaduna,Giwa,Rural,FALSE,FALSE,TRUE
+NGA.19.4_1,Kaduna,Igabi,Rural,FALSE,FALSE,FALSE
+NGA.19.5_1,Kaduna,Ikara,Intermediate,FALSE,FALSE,TRUE
+NGA.19.6_1,Kaduna,Jaba,Intermediate,FALSE,FALSE,FALSE
+NGA.19.7_1,Kaduna,Jema'a,Rural,FALSE,FALSE,FALSE
+NGA.19.8_1,Kaduna,Kachia,Rural,FALSE,FALSE,FALSE
+NGA.19.9_1,Kaduna,Kaduna North,Urban,FALSE,FALSE,FALSE
+NGA.19.10_1,Kaduna,Kaduna South,Urban,FALSE,FALSE,FALSE
+NGA.19.11_1,Kaduna,Kagarko,Rural,FALSE,FALSE,FALSE
+NGA.19.12_1,Kaduna,Kajuru,Rural,FALSE,FALSE,FALSE
+NGA.19.13_1,Kaduna,Kaura,Intermediate,FALSE,FALSE,FALSE
+NGA.19.14_1,Kaduna,Kauru,Rural,FALSE,FALSE,TRUE
+NGA.19.15_1,Kaduna,Kubau,Rural,FALSE,FALSE,TRUE
+NGA.19.16_1,Kaduna,Kudan,Intermediate,FALSE,FALSE,TRUE
+NGA.19.17_1,Kaduna,Lere,Rural,FALSE,FALSE,FALSE
+NGA.19.18_1,Kaduna,Makarfi,Intermediate,FALSE,FALSE,TRUE
+NGA.19.19_1,Kaduna,Sabon Gari,Urban,FALSE,FALSE,TRUE
+NGA.19.20_1,Kaduna,Sanga,Rural,FALSE,FALSE,FALSE
+NGA.19.21_1,Kaduna,Soba,Rural,FALSE,FALSE,TRUE
+NGA.19.22_1,Kaduna,Zangon Kataf,Rural,FALSE,FALSE,FALSE
+NGA.19.23_1,Kaduna,Zaria,Urban,FALSE,FALSE,TRUE
+NGA.20.1_1,Kano,Ajingi,Intermediate,FALSE,FALSE,TRUE
+NGA.20.2_1,Kano,Albasu,Intermediate,FALSE,FALSE,TRUE
+NGA.20.3_1,Kano,Bagwai,Intermediate,FALSE,FALSE,TRUE
+NGA.20.4_1,Kano,Bebeji,Intermediate,FALSE,FALSE,TRUE
+NGA.20.5_1,Kano,Bichi,Intermediate,FALSE,FALSE,TRUE
+NGA.20.6_1,Kano,Bunkure,Intermediate,FALSE,FALSE,TRUE
+NGA.20.7_1,Kano,Dala,Urban,FALSE,FALSE,FALSE
+NGA.20.8_1,Kano,Dambatta,Intermediate,FALSE,FALSE,TRUE
+NGA.20.9_1,Kano,Dawakin Kudu,Intermediate,FALSE,FALSE,TRUE
+NGA.20.10_1,Kano,Dawakin Tofa,Intermediate,FALSE,FALSE,TRUE
+NGA.20.11_1,Kano,Doguwa,Rural,FALSE,FALSE,TRUE
+NGA.20.12_1,Kano,Fagge,Urban,TRUE,FALSE,FALSE
+NGA.20.13_1,Kano,Gabasawa,Intermediate,FALSE,FALSE,TRUE
+NGA.20.14_1,Kano,Garko,Intermediate,FALSE,FALSE,TRUE
+NGA.20.15_1,Kano,Garum Mallam,Intermediate,FALSE,FALSE,TRUE
+NGA.20.16_1,Kano,Gaya,Intermediate,FALSE,FALSE,TRUE
+NGA.20.17_1,Kano,Gezawa,Intermediate,FALSE,FALSE,TRUE
+NGA.20.18_1,Kano,Gwale,Urban,TRUE,FALSE,FALSE
+NGA.20.19_1,Kano,Gwarzo,Intermediate,FALSE,FALSE,TRUE
+NGA.20.20_1,Kano,Kabo,Intermediate,FALSE,FALSE,TRUE
+NGA.20.21_1,Kano,Kano,Urban,TRUE,FALSE,FALSE
+NGA.20.22_1,Kano,Karaye,Intermediate,FALSE,FALSE,TRUE
+NGA.20.23_1,Kano,Kibiya,Intermediate,FALSE,FALSE,FALSE
+NGA.20.24_1,Kano,Kiru,Intermediate,FALSE,FALSE,TRUE
+NGA.20.25_1,Kano,Kumbotso,Urban,TRUE,FALSE,FALSE
+NGA.20.26_1,Kano,Kunchi,Rural,FALSE,FALSE,TRUE
+NGA.20.27_1,Kano,Kura,Intermediate,FALSE,FALSE,TRUE
+NGA.20.28_1,Kano,Madobi,Intermediate,FALSE,FALSE,TRUE
+NGA.20.29_1,Kano,Makoda,Intermediate,FALSE,FALSE,TRUE
+NGA.20.30_1,Kano,Minjibir,Intermediate,FALSE,FALSE,TRUE
+NGA.20.31_1,Kano,Nasarawa,Urban,TRUE,FALSE,FALSE
+NGA.20.32_1,Kano,Rano,Intermediate,FALSE,FALSE,TRUE
+NGA.20.33_1,Kano,Rimin Gado,Intermediate,FALSE,FALSE,TRUE
+NGA.20.34_1,Kano,Rogo,Intermediate,FALSE,FALSE,TRUE
+NGA.20.35_1,Kano,Shanono,Intermediate,FALSE,FALSE,TRUE
+NGA.20.36_1,Kano,Sumaila,Intermediate,FALSE,FALSE,FALSE
+NGA.20.37_1,Kano,Takai,Intermediate,FALSE,FALSE,TRUE
+NGA.20.38_1,Kano,Tarauni,Urban,FALSE,FALSE,FALSE
+NGA.20.39_1,Kano,Tofa,Intermediate,FALSE,FALSE,TRUE
+NGA.20.40_1,Kano,Tsanyawa,Intermediate,FALSE,FALSE,TRUE
+NGA.20.41_1,Kano,Tudun Wada,Intermediate,FALSE,FALSE,TRUE
+NGA.20.42_1,Kano,Ungogo,Urban,FALSE,FALSE,FALSE
+NGA.20.43_1,Kano,Warawa,Intermediate,FALSE,FALSE,TRUE
+NGA.20.44_1,Kano,Wudil,Intermediate,FALSE,FALSE,TRUE
+NGA.21.1_1,Katsina,Bakori,Intermediate,FALSE,FALSE,TRUE
+NGA.21.2_1,Katsina,Batagarawa,Intermediate,FALSE,FALSE,TRUE
+NGA.21.3_1,Katsina,Batsari,Rural,FALSE,FALSE,TRUE
+NGA.21.4_1,Katsina,Baure,Intermediate,FALSE,FALSE,TRUE
+NGA.21.5_1,Katsina,Bindawa,Intermediate,FALSE,FALSE,TRUE
+NGA.21.6_1,Katsina,Charanchi,Intermediate,FALSE,FALSE,TRUE
+NGA.21.7_1,Katsina,Dandume,Intermediate,FALSE,FALSE,TRUE
+NGA.21.8_1,Katsina,Danja,Intermediate,FALSE,FALSE,TRUE
+NGA.21.9_1,Katsina,Danmusa,Rural,FALSE,FALSE,TRUE
+NGA.21.10_1,Katsina,Daura,Intermediate,FALSE,FALSE,TRUE
+NGA.21.11_1,Katsina,Dutsi,Intermediate,FALSE,FALSE,TRUE
+NGA.21.12_1,Katsina,Dutsinma,Intermediate,FALSE,FALSE,TRUE
+NGA.21.13_1,Katsina,Faskari,Rural,FALSE,FALSE,TRUE
+NGA.21.14_1,Katsina,Funtua,Intermediate,FALSE,FALSE,TRUE
+NGA.21.15_1,Katsina,Ingawa,Intermediate,FALSE,FALSE,TRUE
+NGA.21.16_1,Katsina,Jibia,Rural,FALSE,FALSE,TRUE
+NGA.21.17_1,Katsina,Kafur,Rural,FALSE,FALSE,TRUE
+NGA.21.18_1,Katsina,Kaita,Rural,FALSE,FALSE,TRUE
+NGA.21.19_1,Katsina,Kankara,Rural,FALSE,FALSE,TRUE
+NGA.21.20_1,Katsina,Kankia,Rural,FALSE,FALSE,TRUE
+NGA.21.21_1,Katsina,Katsina,Urban,FALSE,FALSE,TRUE
+NGA.21.22_1,Katsina,Kurfi,Intermediate,FALSE,FALSE,TRUE
+NGA.21.23_1,Katsina,Kusada,Intermediate,FALSE,FALSE,TRUE
+NGA.21.24_1,Katsina,Mai'Adua,Intermediate,FALSE,FALSE,TRUE
+NGA.21.25_1,Katsina,Malumfashi,Intermediate,FALSE,FALSE,TRUE
+NGA.21.26_1,Katsina,Mani,Intermediate,FALSE,FALSE,TRUE
+NGA.21.27_1,Katsina,Mashi,Rural,FALSE,FALSE,TRUE
+NGA.21.28_1,Katsina,Matazu,Intermediate,FALSE,FALSE,TRUE
+NGA.21.29_1,Katsina,Musawa,Rural,FALSE,FALSE,TRUE
+NGA.21.30_1,Katsina,Rimi,Intermediate,FALSE,FALSE,TRUE
+NGA.21.31_1,Katsina,Sabuwa,Intermediate,FALSE,FALSE,TRUE
+NGA.21.32_1,Katsina,Safana,Rural,FALSE,FALSE,TRUE
+NGA.21.33_1,Katsina,Sandamu,Intermediate,FALSE,FALSE,TRUE
+NGA.21.34_1,Katsina,Zango,Intermediate,FALSE,FALSE,TRUE
+NGA.22.1_1,Kebbi,Aleiro,Rural,FALSE,FALSE,TRUE
+NGA.22.2_1,Kebbi,Arewa Dandi,Rural,FALSE,FALSE,TRUE
+NGA.22.3_1,Kebbi,Argungu,Rural,FALSE,FALSE,TRUE
+NGA.22.4_1,Kebbi,Augie,Rural,FALSE,FALSE,FALSE
+NGA.22.5_1,Kebbi,Bagudo,Rural,FALSE,FALSE,TRUE
+NGA.22.6_1,Kebbi,Birnin Kebbi,Intermediate,FALSE,FALSE,TRUE
+NGA.22.7_1,Kebbi,Bunza,Rural,FALSE,FALSE,TRUE
+NGA.22.8_1,Kebbi,Dandi,Rural,FALSE,FALSE,FALSE
+NGA.22.9_1,Kebbi,Danko Wasagu,Rural,FALSE,FALSE,TRUE
+NGA.22.10_1,Kebbi,Fakai,Rural,FALSE,FALSE,TRUE
+NGA.22.11_1,Kebbi,Gwandu,Rural,FALSE,FALSE,TRUE
+NGA.22.12_1,Kebbi,Jega,Intermediate,FALSE,FALSE,FALSE
+NGA.22.13_1,Kebbi,Kalgo,Rural,FALSE,FALSE,FALSE
+NGA.22.14_1,Kebbi,Koko/Besse,Rural,FALSE,FALSE,FALSE
+NGA.22.15_1,Kebbi,Maiyama,Rural,FALSE,FALSE,TRUE
+NGA.22.16_1,Kebbi,Ngaski,Rural,FALSE,FALSE,TRUE
+NGA.22.17_1,Kebbi,Sakaba,Rural,FALSE,FALSE,TRUE
+NGA.22.18_1,Kebbi,Shanga,Rural,FALSE,FALSE,TRUE
+NGA.22.19_1,Kebbi,Suru,Rural,FALSE,FALSE,TRUE
+NGA.22.20_1,Kebbi,Yauri,Rural,FALSE,FALSE,FALSE
+NGA.22.21_1,Kebbi,Zuru,Intermediate,FALSE,FALSE,TRUE
+NGA.23.1_1,Kogi,Adavi,Intermediate,FALSE,FALSE,FALSE
+NGA.23.2_1,Kogi,Ajaokuta,Rural,FALSE,FALSE,FALSE
+NGA.23.3_1,Kogi,Ankpa,Rural,FALSE,FALSE,FALSE
+NGA.23.4_1,Kogi,Bassa,Rural,FALSE,FALSE,FALSE
+NGA.23.5_1,Kogi,Dekina,Rural,FALSE,FALSE,FALSE
+NGA.23.6_1,Kogi,Ibaji,Rural,FALSE,FALSE,FALSE
+NGA.23.7_1,Kogi,Idah,Urban,FALSE,FALSE,FALSE
+NGA.23.8_1,Kogi,Igalamela-Odolu,Rural,FALSE,FALSE,FALSE
+NGA.23.9_1,Kogi,Ijumu,Rural,FALSE,FALSE,FALSE
+NGA.23.10_1,Kogi,Kabba/Bunu,Rural,FALSE,FALSE,FALSE
+NGA.23.11_1,Kogi,Kogi,Rural,FALSE,FALSE,FALSE
+NGA.23.12_1,Kogi,Lokoja,Rural,FALSE,FALSE,FALSE
+NGA.23.13_1,Kogi,Mopa-Muro,Rural,FALSE,FALSE,FALSE
+NGA.23.14_1,Kogi,Ofu,Rural,FALSE,FALSE,FALSE
+NGA.23.15_1,Kogi,Ogori/Magongo,Intermediate,FALSE,FALSE,FALSE
+NGA.23.16_1,Kogi,Okehi,Intermediate,FALSE,FALSE,FALSE
+NGA.23.17_1,Kogi,Okene,Intermediate,FALSE,FALSE,FALSE
+NGA.23.18_1,Kogi,Olamaboro,Rural,FALSE,FALSE,FALSE
+NGA.23.19_1,Kogi,Omala,Rural,FALSE,FALSE,FALSE
+NGA.23.20_1,Kogi,Yagba East,Rural,FALSE,FALSE,FALSE
+NGA.23.21_1,Kogi,Yagba West,Rural,FALSE,FALSE,FALSE
+NGA.24.1_1,Kwara,Asa,Rural,FALSE,FALSE,FALSE
+NGA.24.2_1,Kwara,Baruten,Rural,FALSE,FALSE,FALSE
+NGA.24.3_1,Kwara,Edu,Rural,FALSE,FALSE,FALSE
+NGA.24.4_1,Kwara,Ekiti,Rural,FALSE,FALSE,FALSE
+NGA.24.5_1,Kwara,Ifelodun,Rural,FALSE,FALSE,FALSE
+NGA.24.6_1,Kwara,Ilorin East,Intermediate,FALSE,FALSE,FALSE
+NGA.24.7_1,Kwara,Ilorin South,Urban,FALSE,FALSE,FALSE
+NGA.24.8_1,Kwara,Ilorin West,Urban,FALSE,FALSE,FALSE
+NGA.24.9_1,Kwara,Irepodun,Rural,FALSE,FALSE,FALSE
+NGA.24.10_1,Kwara,Isin,Rural,FALSE,FALSE,FALSE
+NGA.24.11_1,Kwara,Kaiama,Rural,FALSE,FALSE,FALSE
+NGA.24.12_1,Kwara,Moro,Rural,FALSE,FALSE,FALSE
+NGA.24.13_1,Kwara,Offa,Intermediate,FALSE,FALSE,FALSE
+NGA.24.14_1,Kwara,Oke-Ero,Rural,FALSE,FALSE,FALSE
+NGA.24.15_1,Kwara,Oyun,Rural,FALSE,FALSE,FALSE
+NGA.24.16_1,Kwara,Pategi,Rural,FALSE,FALSE,FALSE
+NGA.25.1_1,Lagos,Agege,Urban,FALSE,FALSE,FALSE
+NGA.25.2_1,Lagos,Ajeromi/Ifelodun,Urban,FALSE,FALSE,FALSE
+NGA.25.3_1,Lagos,Alimosho,Urban,FALSE,FALSE,FALSE
+NGA.25.4_1,Lagos,Amuwo Odofin,Urban,FALSE,FALSE,FALSE
+NGA.25.5_1,Lagos,Apapa,Urban,FALSE,FALSE,FALSE
+NGA.25.6_1,Lagos,Badagry,Intermediate,FALSE,FALSE,FALSE
+NGA.25.7_1,Lagos,Epe,Rural,FALSE,FALSE,FALSE
+NGA.25.8_1,Lagos,Eti-Osa,Urban,FALSE,FALSE,FALSE
+NGA.25.9_1,Lagos,Ibeju-Lekki,Intermediate,FALSE,FALSE,FALSE
+NGA.25.10_1,Lagos,Ifako/Ijaye,Urban,FALSE,FALSE,FALSE
+NGA.25.11_1,Lagos,Ikeja,Urban,FALSE,FALSE,FALSE
+NGA.25.12_1,Lagos,Ikorodu,Urban,FALSE,FALSE,FALSE
+NGA.25.13_1,Lagos,Kosofe,Urban,FALSE,FALSE,FALSE
+NGA.25.14_1,Lagos,Lagos Island,Intermediate,FALSE,FALSE,FALSE
+NGA.25.15_1,Lagos,Mainland,Urban,FALSE,FALSE,FALSE
+NGA.25.16_1,Lagos,Mushin,Urban,FALSE,FALSE,FALSE
+NGA.25.17_1,Lagos,Ojo,Urban,FALSE,FALSE,FALSE
+NGA.25.18_1,Lagos,Oshodi/Isolo,Urban,FALSE,FALSE,FALSE
+NGA.25.19_1,Lagos,Shomolu,Urban,FALSE,FALSE,FALSE
+NGA.25.20_1,Lagos,Surulere,Urban,FALSE,FALSE,FALSE
+NGA.26.1_1,Nasarawa,Akwanga,Rural,FALSE,FALSE,FALSE
+NGA.26.2_1,Nasarawa,Awe,Rural,FALSE,FALSE,TRUE
+NGA.26.3_1,Nasarawa,Doma,Rural,FALSE,FALSE,FALSE
+NGA.26.4_1,Nasarawa,Karu,Rural,FALSE,FALSE,FALSE
+NGA.26.5_1,Nasarawa,Keana,Rural,FALSE,FALSE,TRUE
+NGA.26.6_1,Nasarawa,Keffi,Intermediate,FALSE,FALSE,FALSE
+NGA.26.7_1,Nasarawa,Kokona,Rural,FALSE,FALSE,TRUE
+NGA.26.8_1,Nasarawa,Lafia,Rural,FALSE,FALSE,FALSE
+NGA.26.9_1,Nasarawa,Nasarawa,Rural,FALSE,FALSE,FALSE
+NGA.26.10_1,Nasarawa,Nasarawa Eggon,Rural,FALSE,FALSE,FALSE
+NGA.26.11_1,Nasarawa,Obi,Rural,FALSE,FALSE,FALSE
+NGA.26.12_1,Nasarawa,Toto,Rural,FALSE,FALSE,FALSE
+NGA.26.13_1,Nasarawa,Wamba,Rural,FALSE,FALSE,FALSE
+NGA.27.1_1,Niger,Agaie,Rural,FALSE,FALSE,FALSE
+NGA.27.2_1,Niger,Agwara,Rural,FALSE,FALSE,FALSE
+NGA.27.3_1,Niger,Bida,Urban,FALSE,FALSE,FALSE
+NGA.27.4_1,Niger,Borgu,Rural,FALSE,FALSE,FALSE
+NGA.27.5_1,Niger,Bosso,Rural,FALSE,FALSE,TRUE
+NGA.27.6_1,Niger,Chanchaga,Urban,FALSE,FALSE,FALSE
+NGA.27.7_1,Niger,Edati,Intermediate,FALSE,FALSE,FALSE
+NGA.27.8_1,Niger,Gbako,Rural,FALSE,FALSE,TRUE
+NGA.27.9_1,Niger,Gurara,Rural,FALSE,FALSE,FALSE
+NGA.27.10_1,Niger,Katcha,Rural,FALSE,FALSE,FALSE
+NGA.27.11_1,Niger,Kontagora,Rural,FALSE,FALSE,FALSE
+NGA.27.12_1,Niger,Lapai,Rural,FALSE,FALSE,FALSE
+NGA.27.13_1,Niger,Lavun,Rural,FALSE,FALSE,FALSE
+NGA.27.14_1,Niger,Magama,Rural,FALSE,FALSE,TRUE
+NGA.27.15_1,Niger,Mariga,Rural,FALSE,FALSE,TRUE
+NGA.27.16_1,Niger,Mashegu,Rural,FALSE,FALSE,TRUE
+NGA.27.17_1,Niger,Mokwa,Rural,FALSE,FALSE,FALSE
+NGA.27.18_1,Niger,Muya,Rural,FALSE,FALSE,FALSE
+NGA.27.19_1,Niger,Paikoro,Rural,FALSE,FALSE,TRUE
+NGA.27.20_1,Niger,Rafi,Rural,FALSE,FALSE,FALSE
+NGA.27.21_1,Niger,Rijau,Rural,FALSE,FALSE,TRUE
+NGA.27.22_1,Niger,Shiroro,Rural,FALSE,FALSE,FALSE
+NGA.27.23_1,Niger,Suleja,Urban,FALSE,FALSE,FALSE
+NGA.27.24_1,Niger,Tafa,Intermediate,FALSE,FALSE,FALSE
+NGA.27.25_1,Niger,Wushishi,Rural,FALSE,FALSE,FALSE
+NGA.28.2_1,Ogun,Abeokuta North,Intermediate,FALSE,FALSE,FALSE
+NGA.28.1_1,Ogun,Abeokuta South,Urban,FALSE,FALSE,FALSE
+NGA.28.3_1,Ogun,Ado Odo/Ota,Intermediate,FALSE,FALSE,FALSE
+NGA.28.6_1,Ogun,Ewekoro,Rural,FALSE,FALSE,FALSE
+NGA.28.7_1,Ogun,Ifo,Urban,FALSE,FALSE,FALSE
+NGA.28.11_1,Ogun,Ijebu-Ode,Intermediate,FALSE,FALSE,FALSE
+NGA.28.9_1,Ogun,Ijebu East,Rural,FALSE,FALSE,FALSE
+NGA.28.10_1,Ogun,Ijebu North,Intermediate,FALSE,FALSE,FALSE
+NGA.28.8_1,Ogun,Ijebu North-East,Intermediate,FALSE,FALSE,FALSE
+NGA.28.12_1,Ogun,Ikenne,Intermediate,FALSE,FALSE,FALSE
+NGA.28.13_1,Ogun,Imeko-Afon,Rural,FALSE,FALSE,FALSE
+NGA.28.14_1,Ogun,Ipokia,Intermediate,FALSE,FALSE,FALSE
+NGA.28.15_1,Ogun,Obafemi-Owode,Rural,FALSE,FALSE,FALSE
+NGA.28.16_1,Ogun,Odeda,Rural,FALSE,FALSE,FALSE
+NGA.28.17_1,Ogun,Odogbolu,Intermediate,FALSE,FALSE,FALSE
+NGA.28.18_1,Ogun,Ogun Waterside,Rural,FALSE,FALSE,FALSE
+NGA.28.19_1,Ogun,Remo-North,Intermediate,FALSE,FALSE,FALSE
+NGA.28.20_1,Ogun,Shagamu,Intermediate,FALSE,FALSE,FALSE
+NGA.28.4_1,Ogun,Yewa North,Rural,FALSE,FALSE,FALSE
+NGA.28.5_1,Ogun,Yewa South,Intermediate,FALSE,FALSE,FALSE
+NGA.29.1_1,Ondo,Akoko North-East,Intermediate,FALSE,FALSE,FALSE
+NGA.29.4_1,Ondo,Akoko North-West,Intermediate,FALSE,FALSE,FALSE
+NGA.29.2_1,Ondo,Akoko South-East,Intermediate,FALSE,FALSE,FALSE
+NGA.29.3_1,Ondo,Akoko South-West,Intermediate,FALSE,FALSE,FALSE
+NGA.29.5_1,Ondo,Akure North,Rural,FALSE,FALSE,FALSE
+NGA.29.6_1,Ondo,Akure South,Urban,FALSE,FALSE,FALSE
+NGA.29.7_1,Ondo,Ese-Odo,Intermediate,FALSE,FALSE,FALSE
+NGA.29.8_1,Ondo,Idanre,Rural,FALSE,FALSE,FALSE
+NGA.29.9_1,Ondo,Ifedore,Intermediate,FALSE,FALSE,FALSE
+NGA.29.10_1,Ondo,Ilaje,Rural,FALSE,FALSE,FALSE
+NGA.29.11_1,Ondo,Ile-Oluji/Okeigbo,Intermediate,FALSE,FALSE,FALSE
+NGA.29.12_1,Ondo,Irele,Rural,FALSE,FALSE,FALSE
+NGA.29.13_1,Ondo,Odigbo,Rural,FALSE,FALSE,FALSE
+NGA.29.14_1,Ondo,Okitipupa,Intermediate,FALSE,FALSE,FALSE
+NGA.29.15_1,Ondo,Ondo East,Intermediate,FALSE,FALSE,FALSE
+NGA.29.16_1,Ondo,Ondo West,Intermediate,FALSE,FALSE,FALSE
+NGA.29.17_1,Ondo,Ose,Rural,FALSE,FALSE,FALSE
+NGA.29.18_1,Ondo,Owo,Intermediate,FALSE,FALSE,FALSE
+NGA.30.3_1,Osun,Aiyedade,Rural,FALSE,FALSE,FALSE
+NGA.30.1_1,Osun,Atakumosa East,Rural,FALSE,FALSE,FALSE
+NGA.30.2_1,Osun,Atakumosa West,Rural,FALSE,FALSE,FALSE
+NGA.30.4_1,Osun,Ayedire,Intermediate,FALSE,FALSE,FALSE
+NGA.30.5_1,Osun,Boluwaduro,Intermediate,FALSE,FALSE,FALSE
+NGA.30.6_1,Osun,Boripe,Intermediate,FALSE,FALSE,FALSE
+NGA.30.7_1,Osun,Ede North,Intermediate,FALSE,FALSE,FALSE
+NGA.30.8_1,Osun,Ede South,Intermediate,FALSE,FALSE,FALSE
+NGA.30.9_1,Osun,Egbedore,Intermediate,FALSE,FALSE,FALSE
+NGA.30.10_1,Osun,Ejigbo,Intermediate,FALSE,FALSE,FALSE
+NGA.30.14_1,Osun,Ife Central,Urban,FALSE,FALSE,FALSE
+NGA.30.11_1,Osun,Ife East,Urban,FALSE,FALSE,FALSE
+NGA.30.12_1,Osun,Ife North,Rural,FALSE,FALSE,FALSE
+NGA.30.13_1,Osun,Ife South,Intermediate,FALSE,FALSE,FALSE
+NGA.30.15_1,Osun,Ifedayo,Intermediate,FALSE,FALSE,FALSE
+NGA.30.16_1,Osun,Ifelodun,Intermediate,FALSE,FALSE,FALSE
+NGA.30.17_1,Osun,Ila,Rural,FALSE,FALSE,FALSE
+NGA.30.18_1,Osun,Ilesha East,Urban,FALSE,FALSE,FALSE
+NGA.30.19_1,Osun,Ilesha West,Urban,FALSE,FALSE,FALSE
+NGA.30.20_1,Osun,Irepodun,Urban,FALSE,FALSE,FALSE
+NGA.30.21_1,Osun,Irewole,Intermediate,FALSE,FALSE,FALSE
+NGA.30.22_1,Osun,Isokan,Intermediate,FALSE,FALSE,FALSE
+NGA.30.23_1,Osun,Iwo,Intermediate,FALSE,FALSE,FALSE
+NGA.30.24_1,Osun,Obokun,Intermediate,FALSE,FALSE,FALSE
+NGA.30.25_1,Osun,Odo-Otin,Intermediate,FALSE,FALSE,FALSE
+NGA.30.26_1,Osun,Ola Oluwa,Intermediate,FALSE,FALSE,FALSE
+NGA.30.27_1,Osun,Olorunda,Urban,FALSE,FALSE,FALSE
+NGA.30.28_1,Osun,Oriade,Intermediate,FALSE,FALSE,FALSE
+NGA.30.29_1,Osun,Orolu,Urban,FALSE,FALSE,FALSE
+NGA.30.30_1,Osun,Osogbo,Urban,FALSE,FALSE,FALSE
+NGA.31.1_1,Oyo,Afijio,Rural,FALSE,FALSE,FALSE
+NGA.31.2_1,Oyo,Akinyele,Intermediate,FALSE,FALSE,FALSE
+NGA.31.3_1,Oyo,Atiba,Rural,FALSE,FALSE,FALSE
+NGA.31.4_1,Oyo,Atisbo,Rural,FALSE,FALSE,FALSE
+NGA.31.5_1,Oyo,Egbeda,Urban,FALSE,FALSE,FALSE
+NGA.31.6_1,Oyo,Ibadan North,Urban,FALSE,FALSE,FALSE
+NGA.31.7_1,Oyo,Ibadan North-East,Urban,FALSE,FALSE,FALSE
+NGA.31.8_1,Oyo,Ibadan North-West,Urban,FALSE,FALSE,FALSE
+NGA.31.9_1,Oyo,Ibadan South-East,Urban,FALSE,FALSE,FALSE
+NGA.31.10_1,Oyo,Ibadan South-West,Urban,FALSE,FALSE,FALSE
+NGA.31.11_1,Oyo,Ibarapa Central,Intermediate,FALSE,FALSE,FALSE
+NGA.31.12_1,Oyo,Ibarapa East,Rural,FALSE,FALSE,FALSE
+NGA.31.13_1,Oyo,Ibarapa North,Rural,FALSE,FALSE,FALSE
+NGA.31.14_1,Oyo,Ido,Rural,FALSE,FALSE,FALSE
+NGA.31.15_1,Oyo,Irepo,Rural,FALSE,FALSE,FALSE
+NGA.31.16_1,Oyo,Iseyin,Rural,FALSE,FALSE,FALSE
+NGA.31.17_1,Oyo,Itesiwaju,Rural,FALSE,FALSE,FALSE
+NGA.31.18_1,Oyo,Iwajowa,Rural,FALSE,FALSE,FALSE
+NGA.31.19_1,Oyo,Kajola,Intermediate,FALSE,FALSE,FALSE
+NGA.31.20_1,Oyo,Lagelu,Intermediate,FALSE,FALSE,FALSE
+NGA.31.21_1,Oyo,Ogbomosho North,Urban,FALSE,FALSE,FALSE
+NGA.31.22_1,Oyo,Ogbomosho South,Urban,FALSE,FALSE,FALSE
+NGA.31.23_1,Oyo,Ogo Oluwa,Rural,FALSE,FALSE,FALSE
+NGA.31.24_1,Oyo,Olorunsogo,Rural,FALSE,FALSE,FALSE
+NGA.31.25_1,Oyo,Oluyole,Intermediate,FALSE,FALSE,FALSE
+NGA.31.26_1,Oyo,Ona Ara,Intermediate,FALSE,FALSE,FALSE
+NGA.31.27_1,Oyo,Orelope,Rural,FALSE,FALSE,FALSE
+NGA.31.28_1,Oyo,Ori-Ire,Rural,FALSE,FALSE,FALSE
+NGA.31.29_1,Oyo,Oyo East,Intermediate,FALSE,FALSE,FALSE
+NGA.31.30_1,Oyo,Oyo West,Intermediate,FALSE,FALSE,FALSE
+NGA.31.31_1,Oyo,Saki East,Rural,FALSE,FALSE,FALSE
+NGA.31.32_1,Oyo,Saki West,Rural,FALSE,FALSE,FALSE
+NGA.31.33_1,Oyo,Surulere,Rural,FALSE,FALSE,FALSE
+NGA.32.1_1,Plateau,Barkin Ladi,Intermediate,FALSE,FALSE,FALSE
+NGA.32.2_1,Plateau,Bassa,Rural,FALSE,FALSE,FALSE
+NGA.32.3_1,Plateau,Bokkos,Rural,FALSE,FALSE,FALSE
+NGA.32.4_1,Plateau,Jos East,Rural,FALSE,FALSE,FALSE
+NGA.32.5_1,Plateau,Jos North,Urban,FALSE,FALSE,FALSE
+NGA.32.6_1,Plateau,Jos South,Intermediate,FALSE,FALSE,FALSE
+NGA.32.7_1,Plateau,Kanam,Rural,FALSE,FALSE,FALSE
+NGA.32.8_1,Plateau,Kanke,Rural,FALSE,FALSE,FALSE
+NGA.32.9_1,Plateau,Langtang North,Rural,FALSE,FALSE,FALSE
+NGA.32.10_1,Plateau,Langtang South,Rural,FALSE,FALSE,FALSE
+NGA.32.11_1,Plateau,Mangu,Rural,FALSE,FALSE,FALSE
+NGA.32.12_1,Plateau,Mikang,Rural,FALSE,FALSE,FALSE
+NGA.32.13_1,Plateau,Pankshin,Rural,FALSE,FALSE,TRUE
+NGA.32.14_1,Plateau,Qua'an Pan,Rural,FALSE,FALSE,TRUE
+NGA.32.15_1,Plateau,Riyom,Rural,FALSE,FALSE,FALSE
+NGA.32.16_1,Plateau,Shendam,Rural,FALSE,FALSE,TRUE
+NGA.32.17_1,Plateau,Wase,Rural,FALSE,FALSE,FALSE
+NGA.33.1_1,Rivers,Abua/Odual,Intermediate,FALSE,FALSE,FALSE
+NGA.33.2_1,Rivers,Ahoada East,Intermediate,FALSE,FALSE,FALSE
+NGA.33.3_1,Rivers,Ahoada West,Intermediate,FALSE,FALSE,FALSE
+NGA.33.4_1,Rivers,Akuku-Toru,Intermediate,FALSE,FALSE,FALSE
+NGA.33.5_1,Rivers,Andoni,Intermediate,FALSE,FALSE,FALSE
+NGA.33.6_1,Rivers,Asari-Toru,Urban,FALSE,FALSE,FALSE
+NGA.33.7_1,Rivers,Bonny,Intermediate,FALSE,FALSE,FALSE
+NGA.33.8_1,Rivers,Degema,Intermediate,FALSE,FALSE,FALSE
+NGA.33.9_1,Rivers,Eleme,Urban,FALSE,FALSE,FALSE
+NGA.33.10_1,Rivers,Emuoha,Intermediate,FALSE,FALSE,FALSE
+NGA.33.11_1,Rivers,Etche,Intermediate,FALSE,FALSE,FALSE
+NGA.33.12_1,Rivers,Gokana,Urban,FALSE,FALSE,FALSE
+NGA.33.13_1,Rivers,Ikwerre,Intermediate,FALSE,FALSE,FALSE
+NGA.33.14_1,Rivers,Khana,Intermediate,FALSE,FALSE,FALSE
+NGA.33.15_1,Rivers,Obio/Akpor,Urban,FALSE,FALSE,FALSE
+NGA.33.16_1,Rivers,Ogba/Egbema/Ndoni,Intermediate,FALSE,FALSE,FALSE
+NGA.33.17_1,Rivers,Ogu/Bolo,Urban,FALSE,FALSE,FALSE
+NGA.33.18_1,Rivers,Okrika,Urban,FALSE,FALSE,FALSE
+NGA.33.19_1,Rivers,Omumma,Intermediate,FALSE,FALSE,FALSE
+NGA.33.20_1,Rivers,Opobo/Nkoro,Intermediate,FALSE,FALSE,FALSE
+NGA.33.21_1,Rivers,Oyigbo,Intermediate,FALSE,FALSE,FALSE
+NGA.33.22_1,Rivers,Port Harcourt,Urban,FALSE,FALSE,FALSE
+NGA.33.23_1,Rivers,Tai,Urban,FALSE,FALSE,FALSE
+NGA.34.1_1,Sokoto,Binji,Rural,FALSE,FALSE,FALSE
+NGA.34.2_1,Sokoto,Bodinga,Intermediate,FALSE,FALSE,FALSE
+NGA.34.3_1,Sokoto,Dange-Shuni,Rural,FALSE,FALSE,TRUE
+NGA.34.4_1,Sokoto,Gada,Intermediate,FALSE,FALSE,FALSE
+NGA.34.5_1,Sokoto,Goronyo,Rural,FALSE,FALSE,FALSE
+NGA.34.6_1,Sokoto,Gudu,Rural,FALSE,FALSE,FALSE
+NGA.34.7_1,Sokoto,Gwadabawa,Intermediate,FALSE,FALSE,TRUE
+NGA.34.8_1,Sokoto,Illela,Rural,FALSE,FALSE,TRUE
+NGA.34.9_1,Sokoto,Isa,Rural,FALSE,FALSE,FALSE
+NGA.34.10_1,Sokoto,Kebbe,Rural,FALSE,FALSE,FALSE
+NGA.34.11_1,Sokoto,Kware,Rural,FALSE,FALSE,FALSE
+NGA.34.12_1,Sokoto,Rabah,Rural,FALSE,FALSE,FALSE
+NGA.34.13_1,Sokoto,Sabon Birni,Rural,FALSE,FALSE,FALSE
+NGA.34.14_1,Sokoto,Shagari,Rural,FALSE,FALSE,FALSE
+NGA.34.15_1,Sokoto,Silame,Rural,FALSE,FALSE,FALSE
+NGA.34.16_1,Sokoto,Sokoto North,Urban,FALSE,FALSE,FALSE
+NGA.34.17_1,Sokoto,Sokoto South,Urban,FALSE,FALSE,FALSE
+NGA.34.18_1,Sokoto,Tambuwal,Rural,FALSE,FALSE,TRUE
+NGA.34.19_1,Sokoto,Tangaza,Rural,FALSE,FALSE,TRUE
+NGA.34.20_1,Sokoto,Tureta,Rural,FALSE,FALSE,TRUE
+NGA.34.21_1,Sokoto,Wamako,Intermediate,FALSE,FALSE,TRUE
+NGA.34.22_1,Sokoto,Wurno,Intermediate,FALSE,FALSE,FALSE
+NGA.34.23_1,Sokoto,Yabo,Rural,FALSE,FALSE,FALSE
+NGA.35.1_1,Taraba,Ardo-Kola,Rural,FALSE,FALSE,FALSE
+NGA.35.2_1,Taraba,Bali,Rural,FALSE,FALSE,FALSE
+NGA.35.3_1,Taraba,Donga,Rural,FALSE,FALSE,FALSE
+NGA.35.4_1,Taraba,Gashaka,Rural,FALSE,FALSE,FALSE
+NGA.35.5_1,Taraba,Gassol,Rural,FALSE,FALSE,FALSE
+NGA.35.6_1,Taraba,Ibi,Rural,FALSE,FALSE,TRUE
+NGA.35.7_1,Taraba,Jalingo,Intermediate,FALSE,FALSE,FALSE
+NGA.35.8_1,Taraba,Karim Lamido,Rural,FALSE,FALSE,TRUE
+NGA.35.9_1,Taraba,Kurmi,Rural,FALSE,FALSE,FALSE
+NGA.35.10_1,Taraba,Lau,Rural,FALSE,FALSE,TRUE
+NGA.35.11_1,Taraba,Sardauna,Rural,FALSE,FALSE,FALSE
+NGA.35.12_1,Taraba,Takum,Rural,FALSE,FALSE,FALSE
+NGA.35.13_1,Taraba,Ussa,Rural,FALSE,FALSE,FALSE
+NGA.35.14_1,Taraba,Wukari,Rural,FALSE,FALSE,FALSE
+NGA.35.15_1,Taraba,Yorro,Rural,FALSE,FALSE,TRUE
+NGA.35.16_1,Taraba,Zing,Rural,FALSE,FALSE,FALSE
+NGA.36.1_1,Yobe,Bade,Rural,FALSE,FALSE,FALSE
+NGA.36.2_1,Yobe,Borsari,Rural,FALSE,FALSE,FALSE
+NGA.36.3_1,Yobe,Damaturu,Rural,FALSE,FALSE,FALSE
+NGA.36.4_1,Yobe,Fika,Rural,FALSE,FALSE,TRUE
+NGA.36.5_1,Yobe,Fune,Rural,FALSE,FALSE,TRUE
+NGA.36.6_1,Yobe,Geidam,Rural,FALSE,FALSE,FALSE
+NGA.36.7_1,Yobe,Gujba,Rural,FALSE,FALSE,FALSE
+NGA.36.8_1,Yobe,Gulani,Rural,FALSE,FALSE,TRUE
+NGA.36.9_1,Yobe,Jakusko,Rural,FALSE,FALSE,TRUE
+NGA.36.10_1,Yobe,Karasuwa,Rural,FALSE,FALSE,FALSE
+NGA.36.11_1,Yobe,Machina,Rural,FALSE,FALSE,TRUE
+NGA.36.12_1,Yobe,Nangere,Rural,FALSE,FALSE,TRUE
+NGA.36.13_1,Yobe,Nguru,Rural,FALSE,FALSE,FALSE
+NGA.36.14_1,Yobe,Potiskum,Intermediate,FALSE,FALSE,FALSE
+NGA.36.15_1,Yobe,Tarmuwa,Rural,FALSE,FALSE,FALSE
+NGA.36.16_1,Yobe,Yunusari,Rural,FALSE,FALSE,FALSE
+NGA.36.17_1,Yobe,Yusufari,Rural,FALSE,FALSE,FALSE
+NGA.37.1_1,Zamfara,Anka,Rural,FALSE,FALSE,TRUE
+NGA.37.2_1,Zamfara,Bakura,Rural,FALSE,FALSE,FALSE
+NGA.37.3_1,Zamfara,Birnin-Magaji/Kiyaw,Rural,FALSE,FALSE,TRUE
+NGA.37.4_1,Zamfara,Bukkuyum,Rural,FALSE,FALSE,TRUE
+NGA.37.5_1,Zamfara,Bungudu,Rural,FALSE,FALSE,FALSE
+NGA.37.6_1,Zamfara,Gummi,Rural,FALSE,FALSE,TRUE
+NGA.37.7_1,Zamfara,Gusau,Rural,FALSE,FALSE,TRUE
+NGA.37.8_1,Zamfara,Kaura Namoda,Intermediate,FALSE,FALSE,FALSE
+NGA.37.9_1,Zamfara,Maradun,Rural,FALSE,FALSE,FALSE
+NGA.37.10_1,Zamfara,Maru,Rural,FALSE,FALSE,TRUE
+NGA.37.11_1,Zamfara,Shinkafi,Rural,FALSE,FALSE,FALSE
+NGA.37.12_1,Zamfara,Talata-Mafara,Intermediate,FALSE,FALSE,FALSE
+NGA.37.13_1,Zamfara,Tsafe,Rural,FALSE,FALSE,FALSE
+NGA.37.14_1,Zamfara,Zurmi,Rural,FALSE,FALSE,TRUE

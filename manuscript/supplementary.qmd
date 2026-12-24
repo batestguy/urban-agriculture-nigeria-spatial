@@ -1,158 +1,65 @@
 ---
-title: "Supplementary Material"
-subtitle: "Where urban agriculture concentrates in Nigerian cities: A spatial analysis with coverage correction"
-# The author block is omitted from this file: it is the review copy, and de-authoring it keeps the
-# supplementary consistent with the anonymised manuscript (docs/decisions.md D-18). Food Security
-# does not use blind review, so this is a safety convention here rather than a journal rule.
+title: "Online Resource 1"
+subtitle: "Can volunteered maps show planners which farmland to protect? A national test across Nigeria's local government areas. Applied Spatial Analysis and Policy"
 format:
   docx:
-    toc: false
-    number-sections: false
+    reference-doc: reference.docx
 ---
-
-This file supports the article *Where urban agriculture concentrates in Nigerian cities: A
-spatial analysis with coverage correction*. Every number here also appears in the main text. The
-tables and figures are supplementary because they are the tabulations behind the article's
-arguments rather than claims additional to them, so the article can be read without them.
 
 ```{r setup}
 #| include: false
 knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
-library(sf); library(dplyr); library(readr); library(ggplot2)
-library(spdep); library(MASS)
-
-lga <- st_read("../results/lga_lisa.gpkg", quiet = TRUE)
-lga$log_area <- log(lga$area_km2)
-osm <- read_csv("../data/raw/osm_urban_ag.csv", show_col_types = FALSE)
+suppressMessages({library(dplyr); library(readr); library(knitr)})
+R <- function(f) as.data.frame(read_csv(sprintf("../results/national/%s.csv", f), show_col_types = FALSE))
+f <- function(x, d = 2) sub("^-", "−", formatC(round(x, d) + 0, format = "f", digits = d)); n0 <- function(x) formatC(round(x), format = "d", big.mark = ",")
+ci <- function(r, a, b, d = 2) sprintf("%s (%s to %s)", f(r,d), f(a,d), f(b,d)); L <- c(l_crop="Satellite cropland share", l_bld="Mapped buildings per resident", l_hwy="Mapped highway density", l_pop="Population density")
 ```
 
-# Table S1. The analysis frame
+Author details are withheld for double-blind review. LGA, local government area.
 
-```{r s1}
-tibble::tibble(
-  Quantity = c("Local Government Areas", "LGAs containing ≥1 feature",
-               "Share of LGAs with any feature", "Features in total",
-               "LGAs with density exactly zero", "Median LGA area",
-               "LGA area range", "Density range", "Point reconciliation"),
-  Value = c(format(nrow(lga), big.mark = ","),
-            sprintf("%d (%.1f%%)", sum(lga$n > 0), 100 * mean(lga$n > 0)),
-            sprintf("%.1f%%", 100 * mean(lga$n > 0)),
-            format(sum(lga$n), big.mark = ","),
-            sprintf("%d (%.1f%%)", sum(lga$density == 0), 100 * mean(lga$density == 0)),
-            sprintf("%.0f km²", median(lga$area_km2)),
-            sprintf("%.1f – %s km²", min(lga$area_km2), format(round(max(lga$area_km2)), big.mark = ",")),
-            sprintf("%.3f – %.3f km⁻²", min(lga$density), max(lga$density)),
-            sprintf("%d of 484 features assigned", sum(lga$n)))
-) |> knitr::kable(caption = "The analysis frame. The final row confirms every feature reconciles to exactly one LGA.")
+**Table S1** Alternative forms of the spatial model with all covariates (rate ratios per standard deviation, 95% credible intervals)
+
+```{r}
+m <- R("models"); g <- function(k) {x <- m[m$model == k, ]; x <- x[match(names(L), x$term), ]; ci(x$rr, x$lo, x$hi)}
+data.frame(Covariate = L, `Poisson, structured and unstructured effect (Model 3)` = g("M2_pois"), `Negative binomial, structured effect only` = g("M2_icar"), `Negative binomial, both effects (planned form)` = g("M2_bym"), check.names = FALSE) |> kable(row.names = FALSE, align = "lrrr")
+q <- R("planned_model_repeats"); stopifnot(nrow(q) == 5, q$hwy_lo > 4); i <- m[m$model == "M2_icar", ][1, ]
 ```
 
-# Table S2. Feature types
+In the planned form the negative binomial dispersion could not be estimated, because the unstructured effect already gives each LGA its own variation. Five identical runs settled at one of two very different values (posterior mean size about `r f(min(q$size),1)` or above `r n0(floor(min(q$size[q$size>100])/100)*100)`), so the last column shows one run. The highway ratio was `r f(min(q$hwy),1)` to `r f(max(q$hwy),1)` in all five. The other two forms were run twice and agreed to within 0.2 per cent. With the structured effect only, size is `r ci(i$size, i$size_lo, i$size_hi)`. All forms lead to the same conclusion.
 
-```{r s2}
-osm |>
-  mutate(kind = ifelse(!is.na(landuse) & landuse != "", landuse, leisure)) |>
-  count(kind, sort = TRUE, name = "Features") |>
-  mutate(Share = sprintf("%.1f%%", 100 * Features / sum(Features))) |>
-  knitr::kable(caption = "Feature types. Only five features are formally designated allotments.")
+**Table S2** Model 2 under other definitions (maximum-likelihood rate ratios per standard deviation, 95% confidence intervals)
+
+```{r}
+b <- R("robust"); w <- function(k) ci(b[[k]], b[[paste0(k,"_lo")]], b[[paste0(k,"_hi")]])
+data.frame(Definition = b$check, LGAs = b$lgas, Features = n0(b$features), Cropland = w("l_crop"), `Buildings per resident` = w("l_bld"), `Highway density` = w("l_hwy"), `Population density` = w("l_pop"), check.names = FALSE) |> kable(row.names = FALSE, align = "lrrrrrr")
+v <- R("vif")
 ```
 
-# Table S3. Features by city
+Variance inflation factors in the main definition: `r paste(sprintf("%s %s", tolower(L[v$term]), f(v$vif,1)), collapse = "; ")`.
 
-```{r s3}
-osm |> count(city, sort = TRUE, name = "Features") |>
-  mutate(Share = sprintf("%.1f%%", 100 * Features / sum(Features))) |>
-  knitr::kable(caption = "Features by city. Kano alone holds 39% of all features.")
+**Table S3** Spatial autocorrelation (Moran's I, queen contiguity, 999 permutations)
+
+```{r}
+R("moran") |> transmute(Variable = gsub("OSM", "Mapped", variable), `Moran's I` = f(I), `One-sided p` = f(p,3)) |> kable(row.names = FALSE, align = "lrr")
 ```
 
-# Figure S1. Bounding-box leakage
+The spatial-effect residuals are from the negative binomial model with a structured effect (Table S1, third column).
 
-![Bounding-box leakage in the feature layer. Forty-three of 484 features (8.9%) fall outside the five declared study states, because the Overpass query used rectangles rather than administrative boundaries.](../results/figures/study_extent.png)
+**Table S4** Satellite class (WorldCover 2021) at mapped features and at random points
 
-# Figure S2. Distribution of density
-
-```{r s4, fig.height=3.4, fig.width=9, fig.cap="Distribution of urban agriculture density across 775 LGAs: a spike at zero with a long right tail."}
-ggplot(lga, aes(x = density)) +
-  geom_histogram(bins = 60, fill = "#4575b4", colour = "white", linewidth = 0.1) +
-  labs(x = "Density (features per km²)", y = "LGAs") +
-  theme_minimal(base_size = 11) +
-  annotate("text", x = 0.35, y = 300,
-           label = sprintf("95%% of LGAs = exactly zero\nskewness = 15.5\nmax = %.2f per km2", max(lga$density)),
-           hjust = 0, size = 3.4, colour = "grey25")
+```{r}
+p <- function(x) f(100 * x, 1)
+R("points") |> transmute(Set = set, Points = n0(points), `Cropland (%)` = p(cropland), `Built-up (%)` = p(built), `Tree cover (%)` = p(tree), `Shrub or grass (%)` = p(shrub_grass)) |> kable(row.names = FALSE, align = "lrrrrr")
 ```
 
-# Table S4. Local clustering before and after multiplicity control
+**Table S5** Mapped features and satellite cropland by state
 
-```{r s5}
-nb_q <- poly2nb(lga, queen = TRUE); lw_q <- nb2listw(nb_q, style = "W", zero.policy = TRUE)
-lm_res <- localmoran(lga$density, lw_q, zero.policy = TRUE)
-p_raw <- lm_res[, 5]; p_bh <- p.adjust(p_raw, method = "BH")
-tibble::tibble(
-  Criterion = c("Raw p < 0.05, uncorrected", "Benjamini–Hochberg FDR 5%", "Bonferroni",
-                "Expected false positives at α = 0.05"),
-  LGAs = c(sum(p_raw < 0.05), sum(p_bh < 0.05), sum(p.adjust(p_raw, "bonferroni") < 0.05),
-           sprintf("%.1f", 0.05 * length(p_raw)))
-) |> knitr::kable(caption = "Local clustering before and after multiplicity control.")
+```{r}
+R("states") |> arrange(state) |> transmute(State = state, LGAs = lgas, Features = n0(features), `LGAs with none` = zero, `Mapped farmland (km²)` = f(osm_km2,1), `Satellite cropland (km²)` = n0(crop_km2), `Highway segments` = n0(highways)) |> kable(row.names = FALSE, align = "lrrrrrr")
 ```
 
-# Figure S3. Features across the five study cities
+**Table S6** Priority areas for new mapping: urban and intermediate LGAs with no mapped farmland feature and more than half of their land under cropland on all available satellite maps, by population
 
-![The 484 features across the five study cities.](../results/figures/osm_points.png)
-
-# Table S5. The scale coefficient in interpretable units
-
-```{r s6}
-nb_rate  <- glm.nb(n ~ offset(log(area_km2)), data = lga)
-nb_slope <- glm.nb(n ~ log_area + offset(log(area_km2)), data = lga)
-co <- summary(nb_slope)$coefficients
-b <- co["log_area", 1]
-tibble::tibble(
-  Expression = c("Per e-fold increase in area", "Per doubling of area", "Per tenfold increase"),
-  `Rate ratio` = round(c(exp(b), 2^b, 10^b), 3),
-  `Change in density` = sprintf("%.0f%%", 100 * (1 - c(exp(b), 2^b, 10^b)))
-) |> knitr::kable(caption = "The same coefficient expressed in interpretable units.")
+```{r}
+R("unmapped_priority") |> transmute(LGA = lga, State = state, Class = class, `Population 2020` = n0(pop2020), `Area (km²)` = n0(area_km2), `WorldCover (%)` = f(100*crop_share,0), `Digital Earth Africa (%)` = f(100*dea_share,0), `Potapov et al. (%)` = f(100*glad_share,0)) |> kable(row.names = FALSE, align = "lllrrrrr")
 ```
-
-# Table S6. The coverage confound, quantified
-
-```{r s7}
-expo <- read_csv("../data/raw/osm_exposure_by_lga.csv", show_col_types = FALSE) |>
-  filter(!is.na(n_buildings), n_buildings > 0)
-d <- lga |>
-  left_join(transmute(expo, GID_2 = gid2, n_buildings, n_highways), by = "GID_2") |>
-  filter(!is.na(n_buildings), n_buildings > 0) |> mutate(log_bldg = log(n_buildings))
-tibble::tibble(
-  Comparison = c("Features vs mapped buildings", "Features vs mapped highways",
-                 "Median mapped buildings, LGAs with features",
-                 "Median mapped buildings, LGAs without"),
-  Value = c(sprintf("ρ = %.3f (p = %.1g)", cor(d$n, d$n_buildings, method = "spearman"), 1.9e-4),
-            sprintf("ρ = %.3f (p = %.1g)", cor(d$n, d$n_highways, method = "spearman"), 2.5e-9),
-            format(median(d$n_buildings[d$n > 0]), big.mark = ","),
-            format(median(d$n_buildings[d$n == 0]), big.mark = ","))
-) |> knitr::kable(caption = "The coverage confound, quantified. LGAs with cultivation have nearly twice the mapped buildings of those without.")
-```
-
-# Table S7. The climate diagnostic
-
-```{r s8}
-nasa <- read_csv("../data/processed/nasa_annual.csv", show_col_types = FALSE)
-map <- c("Federal Capital Territory" = "abuja", "Lagos" = "lagos", "Kano" = "kano",
-         "Rivers" = "port_harcourt", "Gombe" = "gombe")
-dat <- lga |> mutate(city_key = unname(map[NAME_1])) |>
-  left_join(nasa, by = c("city_key" = "city")) |>
-  filter(n > 0, !is.na(prectot_sum)) |> st_drop_geometry()
-city <- dat |> group_by(city_key) |>
-  summarise(density = mean(density), rain = mean(prectot_sum), .groups = "drop")
-mc <- lm(density ~ rain, data = city)
-tibble::tibble(
-  Quantity = c("LGAs assigned a rainfall value", "Distinct rainfall values",
-               "R² of rainfall on city dummies", "Rainfall effect, treating LGAs as independent",
-               "Rainfall effect, collapsed to cities (K = 5)"),
-  Value = c(nrow(dat), length(unique(round(dat$prectot_sum))), "1.000",
-            "p = 0.018 (spatial error model)",
-            sprintf("p = %.3f", summary(mc)$coefficients["rain", 4]))
-) |> knitr::kable(caption = "Why the climate hypothesis is not reported as a finding.")
-```
-
-# Figure S4. The climate question at the honest unit of analysis
-
-![The climate question at the honest unit of analysis. The data are consistent with an aridity effect but cannot establish one.](../results/figures/climate_honest.png)

@@ -1,0 +1,26 @@
+---
+title: "Cover letter"
+format:
+  docx:
+    reference-doc: reference.docx
+---
+
+24 December 2026
+
+The Editors, *Applied Spatial Analysis and Policy*
+
+Dear Editors,
+
+Please consider the manuscript "Can volunteered maps show planners which farmland to protect? A national test across Nigeria's local government areas" as an original article, to be published under the subscription model.
+
+Agencies that lack official land-use maps often turn to OpenStreetMap. The manuscript measures what a planner would lose by doing so. It compares every farmland feature mapped in Nigeria with three independent satellite cropland maps across all 774 local government areas. Mapped farmland follows mapped roads, not cropland, and choosing areas for protection from it captures about as much cropland as choosing at random. The paper ends with a four-step procedure and a list of 45 areas where new mapping would be most useful. It continues the journal's interest in the spatial analysis of Nigeria's local government areas (Ojo et al., 2012) and of its farmland (Madu, 2012).
+
+The use of generative AI tools is described in the Methods section. The manuscript is not under consideration elsewhere. I am the sole author and have no competing interests. No funding was received.
+
+Yours faithfully,
+
+Jerry Zachary Bannister
+
+Abubakar Tafawa Balewa University, Bauchi, Nigeria
+
+jzbannister@atbu.edu.ng

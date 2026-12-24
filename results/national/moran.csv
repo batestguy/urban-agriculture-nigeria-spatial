@@ -1,0 +1,9 @@
+variable,I,p
+OSM feature density,0.2212528454171539,0.001
+OSM farmland share,0.27998609069809105,0.001
+Satellite cropland share,0.8835440536428361,0.001
+Mapped highway density (log),0.6059267364868349,0.001
+"Residual, area only",0.21394141070539263,0.001
+"Residual, + satellite cropland",0.21619847158521308,0.001
+"Residual, + mapping effort",0.08690584611037384,0.003
+"Residual, + spatial effect",-0.04334474567407339,0.974

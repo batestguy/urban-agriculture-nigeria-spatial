@@ -1,5 +1,7 @@
 #!/usr/bin/env Rscript
-# build.R — one entry point for the whole reproducible pipeline.
+# build.R — entry point for the EARLIER five-city analysis, whose findings are withdrawn (docs/decisions.md D-26).
+# The current paper is built by: bash analysis/national/run_national.sh ; python scripts/build_submission.py (D-27).
+#
 #
 # Fixes the portability problem in render.ps1 / render.bat, which hardcoded
 # D:\urban-agriculture-nigeria-spatial and therefore failed for anyone who cloned the repo.

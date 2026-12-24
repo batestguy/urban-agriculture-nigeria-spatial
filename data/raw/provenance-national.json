@@ -1,0 +1,1556 @@
+[
+ {
+  "source": "OpenStreetMap, Geofabrik Nigeria extract",
+  "url": "https://download.geofabrik.de/africa/nigeria-261223.osm.pbf",
+  "snapshot_utc": "2026-12-23T21:21:27Z",
+  "license": "ODbL 1.0, (c) OpenStreetMap contributors",
+  "raw": [
+   {
+    "file": "data/external/national/nigeria.osm.pbf",
+    "bytes": 721706437,
+    "md5": "bb4b0d502d64385beacbe250ca5def20",
+    "file_date": "2026-12-24"
+   }
+  ],
+  "transform": "scripts/extract_osm_national.py ag | mapping",
+  "derived": [
+   {
+    "file": "data/processed/national/osm_ag.csv",
+    "rows": 13926,
+    "md5": "5499353115cffebc6a2369c894b05ef6"
+   },
+   {
+    "file": "data/processed/national/osm_mapping_grid.csv.gz",
+    "rows": 1253464,
+    "md5": "c1e895709ef979471384c7a5d1eb03cb"
+   }
+  ],
+  "notes": "Buildings and highways counted at their first node on a 0.002 degree grid. The extract reaches beyond the border; features outside Nigeria are dropped in 02_assemble.R."
+ },
+ {
+  "source": "ESA WorldCover 2021 v200",
+  "doi": "10.5281/zenodo.7254221",
+  "license": "CC BY 4.0",
+  "url": "see scripts/fetch_worldcover.R",
+  "raw": [
+   {
+    "file": "data/external/national/wc_N03E000.tif",
+    "bytes": 253612,
+    "md5": "3f726c268c65face5898797598f41298",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/wc_N03E003.tif",
+    "bytes": 440332,
+    "md5": "6aea8e41db5c485e67f19c4a28750a89",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/wc_N03E006.tif",
+    "bytes": 1196388,
+    "md5": "5efbc87b0381ac4155ef6be89c60d0b6",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/wc_N03E009.tif",
+    "bytes": 1406038,
+    "md5": "31884993aa82eea9d8d3b0f1f9b6c9a9",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/wc_N03E012.tif",
+    "bytes": 1484692,
+    "md5": "0c296593328fdb251498f44c3b0fa543",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/wc_N06E000.tif",
+    "bytes": 3851377,
+    "md5": "85500cf2abac017b1ab62a751c75a81e",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/wc_N06E003.tif",
+    "bytes": 3026249,
+    "md5": "fc6b3f268e871c7f5a524c91aef7b242",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/wc_N06E006.tif",
+    "bytes": 3922771,
+    "md5": "73412a5d34b5c1f96069990588dc2c87",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/wc_N06E009.tif",
+    "bytes": 3397554,
+    "md5": "441774a1b9762af37dacdda836cf4cfd",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/wc_N06E012.tif",
+    "bytes": 3364978,
+    "md5": "4fd8763e23fea57c9cdb56c517e400cd",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/wc_N09E000.tif",
+    "bytes": 3662602,
+    "md5": "b29b6c4895b970080bf8958277d3be68",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/wc_N09E003.tif",
+    "bytes": 3702083,
+    "md5": "a0b9108d4ffa9abd628ff9e5d8742918",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/wc_N09E006.tif",
+    "bytes": 3572172,
+    "md5": "9e1d340ed70eeb34f031e04f02c340d3",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/wc_N09E009.tif",
+    "bytes": 3072915,
+    "md5": "4032d30a7df45ba72943700e062eed40",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/wc_N09E012.tif",
+    "bytes": 3248432,
+    "md5": "6cc7c31591c48e035530bcc2f224a974",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/wc_N12E000.tif",
+    "bytes": 3229764,
+    "md5": "3ae3a7ffdf998c14d4a04f5b704dd64e",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/wc_N12E003.tif",
+    "bytes": 3033087,
+    "md5": "262125cd788bb6cb6a6646adaf16153e",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/wc_N12E006.tif",
+    "bytes": 2381162,
+    "md5": "432f58ab7e3ff667573425e6aae0325e",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/wc_N12E009.tif",
+    "bytes": 2250449,
+    "md5": "cb21bc26308537561194cf0cae4c42c3",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/wc_N12E012.tif",
+    "bytes": 1926143,
+    "md5": "43ae717084a77aaffe378159a1841304",
+    "file_date": "2026-12-24"
+   }
+  ],
+  "transform": "scripts/fetch_worldcover.R (published 1:8 overview, about 80 m); class 40 share per LGA in analysis/national/01_covariates.R"
+ },
+ {
+  "source": "Digital Earth Africa cropland extent 2019 (filtered layer)",
+  "doi": "10.1002/essoar.10510081.1",
+  "license": "CC BY 4.0",
+  "url": "https://deafrica-services.s3.af-south-1.amazonaws.com/crop_mask/ (tile keys in data/external/national/dea_tiles.txt)",
+  "raw": [
+   {
+    "file": "data/external/national/dea/central_x189y082_2019--P1Y_filtered.tif",
+    "bytes": 10297,
+    "md5": "93a26feaf1904f4ba0d8ecdfbdc577e8",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x189y083_2019--P1Y_filtered.tif",
+    "bytes": 22557,
+    "md5": "3ba923a4e165719e66eae865b0ba4545",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x189y084_2019--P1Y_filtered.tif",
+    "bytes": 12974,
+    "md5": "63a871b1907cad1fe37b6dcad6e91539",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x190y082_2019--P1Y_filtered.tif",
+    "bytes": 24173,
+    "md5": "b6f943866309154a5a088c731d8159c5",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x190y083_2019--P1Y_filtered.tif",
+    "bytes": 39969,
+    "md5": "da348e3f66ab8a1d81bdf3dd3c92cc65",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x190y084_2019--P1Y_filtered.tif",
+    "bytes": 45637,
+    "md5": "2b383618d469e7544ab9cd7c0dafd8a2",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x190y085_2019--P1Y_filtered.tif",
+    "bytes": 52974,
+    "md5": "d5beddc449d40135832c8687e1a8baae",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x190y086_2019--P1Y_filtered.tif",
+    "bytes": 8444,
+    "md5": "eeac9114aacafe872b1379bdf4d2ca11",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x191y082_2019--P1Y_filtered.tif",
+    "bytes": 38610,
+    "md5": "b167c1a7d30c5d5dd660c0c41a537455",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x191y083_2019--P1Y_filtered.tif",
+    "bytes": 77714,
+    "md5": "112925868ab877a7ed192f5af6c24409",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x191y084_2019--P1Y_filtered.tif",
+    "bytes": 193552,
+    "md5": "85291ba707c73d10727708b393e063f8",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x191y085_2019--P1Y_filtered.tif",
+    "bytes": 146454,
+    "md5": "cc91c0b62522e0e249352c3502599a1b",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x191y086_2019--P1Y_filtered.tif",
+    "bytes": 20882,
+    "md5": "9e2364d103516d2eb7cb18848cd1d025",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x192y082_2019--P1Y_filtered.tif",
+    "bytes": 44675,
+    "md5": "872d037fa99f8831fa0c6349a9d67a85",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x192y083_2019--P1Y_filtered.tif",
+    "bytes": 29030,
+    "md5": "e2df949ae270cae2ec39a399221c2c2e",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x192y084_2019--P1Y_filtered.tif",
+    "bytes": 60153,
+    "md5": "2a5eeac3ba4d6cedb4822d3035704de2",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x192y085_2019--P1Y_filtered.tif",
+    "bytes": 122720,
+    "md5": "36c134226fd3e2d302a57af7606d7a96",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x192y086_2019--P1Y_filtered.tif",
+    "bytes": 39048,
+    "md5": "4074ed75252841dee94b9ab96339a5c0",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x193y082_2019--P1Y_filtered.tif",
+    "bytes": 23583,
+    "md5": "f0a4b853771189403c7f67fec629ccc5",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x193y083_2019--P1Y_filtered.tif",
+    "bytes": 22444,
+    "md5": "6af959a291f865c67d7a001b5148a4f7",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x193y084_2019--P1Y_filtered.tif",
+    "bytes": 17068,
+    "md5": "5812eb3817435ba86797d206bec64814",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x193y085_2019--P1Y_filtered.tif",
+    "bytes": 28603,
+    "md5": "7e62f7cf287497df92a528a4afed16a5",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x193y086_2019--P1Y_filtered.tif",
+    "bytes": 61182,
+    "md5": "a6d5261865d450a9b9a52cf4dcf67454",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x193y087_2019--P1Y_filtered.tif",
+    "bytes": 49227,
+    "md5": "66a6122288fdc0223bec52e793603bef",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x193y088_2019--P1Y_filtered.tif",
+    "bytes": 53293,
+    "md5": "4f1fbaaf0372b870f2b2b29750761f5b",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x193y089_2019--P1Y_filtered.tif",
+    "bytes": 14485,
+    "md5": "ac7470d3577f374db4c734932c8986ba",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x194y082_2019--P1Y_filtered.tif",
+    "bytes": 12200,
+    "md5": "50d8f3be9623b7f7b0090fbe8c858351",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x194y083_2019--P1Y_filtered.tif",
+    "bytes": 15734,
+    "md5": "c3ff1e88cc3132d832006af09b89dc83",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x194y084_2019--P1Y_filtered.tif",
+    "bytes": 29953,
+    "md5": "11468a446139e25c14a7ee6320573047",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x194y085_2019--P1Y_filtered.tif",
+    "bytes": 22008,
+    "md5": "b439a6e8c77ee41488279e2f7ff9b1af",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x194y086_2019--P1Y_filtered.tif",
+    "bytes": 30896,
+    "md5": "4ff4331d6d60000e23277a0df66f7587",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x194y087_2019--P1Y_filtered.tif",
+    "bytes": 45064,
+    "md5": "1e89f662bd5d2a6fec42947cf86a0edf",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x194y088_2019--P1Y_filtered.tif",
+    "bytes": 122174,
+    "md5": "628acfb70785afe76e711f13480d4b20",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x194y089_2019--P1Y_filtered.tif",
+    "bytes": 138078,
+    "md5": "1177fccb28920c5b35e707fdb1af9f0f",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x194y090_2019--P1Y_filtered.tif",
+    "bytes": 87428,
+    "md5": "31010b87131b6cc463bc8ba3c674397a",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x194y091_2019--P1Y_filtered.tif",
+    "bytes": 42909,
+    "md5": "f6ed0355f9bd7dc48daf4a434689010d",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x195y082_2019--P1Y_filtered.tif",
+    "bytes": 25932,
+    "md5": "0fe108be1bac7d8be7fed4d77a02a5e5",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x195y083_2019--P1Y_filtered.tif",
+    "bytes": 13476,
+    "md5": "14e09909329e100201012a5ba18b8238",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x195y084_2019--P1Y_filtered.tif",
+    "bytes": 14888,
+    "md5": "0522d8ead492d3e70e2b0f82ef9b7d4f",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x195y085_2019--P1Y_filtered.tif",
+    "bytes": 11527,
+    "md5": "40330624b6507452ecc6b52a3aa1b375",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x195y086_2019--P1Y_filtered.tif",
+    "bytes": 34380,
+    "md5": "f7ac0ed477f58ecb26ea77c6e74b8ac7",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x195y087_2019--P1Y_filtered.tif",
+    "bytes": 59913,
+    "md5": "108f85f5b75fe8f8df5a5e1c6729ffe5",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x195y088_2019--P1Y_filtered.tif",
+    "bytes": 101885,
+    "md5": "64f66bb4d5ffd9cb6fddaea6cc1d85e7",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x195y089_2019--P1Y_filtered.tif",
+    "bytes": 65968,
+    "md5": "e09b32949bd7fa1ca55a758f14ab3983",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x195y090_2019--P1Y_filtered.tif",
+    "bytes": 143403,
+    "md5": "a114857bd59d1687be5277c42c41e617",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x195y091_2019--P1Y_filtered.tif",
+    "bytes": 159268,
+    "md5": "e53bcefa0f764e63d545d0ccc61a1374",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x195y092_2019--P1Y_filtered.tif",
+    "bytes": 43289,
+    "md5": "92bbb221e73696d8df55dd72090f814e",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x195y093_2019--P1Y_filtered.tif",
+    "bytes": 105714,
+    "md5": "1c07711c9974a57820abffa52778d756",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/central_x195y094_2019--P1Y_filtered.tif",
+    "bytes": 15983,
+    "md5": "955fc01cd4fb2a62a368e3803530ee68",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x183y092_2019--P1Y_filtered.tif",
+    "bytes": 15700,
+    "md5": "cd68c83ab370071e38a80287da39ac39",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x183y093_2019--P1Y_filtered.tif",
+    "bytes": 100107,
+    "md5": "237c6ee23b68f870883c17e9a956d2f2",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x183y094_2019--P1Y_filtered.tif",
+    "bytes": 129602,
+    "md5": "344172e53353e9defeeab0afd9a165fe",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x183y095_2019--P1Y_filtered.tif",
+    "bytes": 96488,
+    "md5": "c825a536eb5818ec293fe61c61bc19c1",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x184y092_2019--P1Y_filtered.tif",
+    "bytes": 31410,
+    "md5": "48d589ff33bf4e83dd02a11bb5ee8508",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x184y093_2019--P1Y_filtered.tif",
+    "bytes": 118392,
+    "md5": "31f5ec1241c5286cb4a4e79a91c19018",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x184y094_2019--P1Y_filtered.tif",
+    "bytes": 160391,
+    "md5": "1157564c8e7b5eb26cbd09bc30e21e51",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x184y095_2019--P1Y_filtered.tif",
+    "bytes": 89369,
+    "md5": "fd0da1f3fbf7fd38067de5993c1bc4e7",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x185y093_2019--P1Y_filtered.tif",
+    "bytes": 8587,
+    "md5": "6d55a434fde8482ee01ffc794753c7e5",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x185y094_2019--P1Y_filtered.tif",
+    "bytes": 42968,
+    "md5": "4dc7d0f827b2c5e7e558072052eaddcd",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x185y095_2019--P1Y_filtered.tif",
+    "bytes": 88440,
+    "md5": "bf8a3eba605c564e27ac4adeeef36b31",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x186y095_2019--P1Y_filtered.tif",
+    "bytes": 87180,
+    "md5": "e94fd3871555d2c32cff85ef8c4851c3",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x187y094_2019--P1Y_filtered.tif",
+    "bytes": 35952,
+    "md5": "3aaf524ec3adc02f3e1dc6990ac366bc",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x187y095_2019--P1Y_filtered.tif",
+    "bytes": 143431,
+    "md5": "4d20fb54a344989d04de95839838796d",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x188y094_2019--P1Y_filtered.tif",
+    "bytes": 72891,
+    "md5": "a5516e05a8492993a365c1630aaae450",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x188y095_2019--P1Y_filtered.tif",
+    "bytes": 116320,
+    "md5": "a67fc9abe122b8580f93880a070359b0",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x189y093_2019--P1Y_filtered.tif",
+    "bytes": 8855,
+    "md5": "99dbe30b87350cf9902dadabf98bfcb3",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x189y094_2019--P1Y_filtered.tif",
+    "bytes": 115925,
+    "md5": "a8e993bf16561e02c488c6c95794fd6a",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x189y095_2019--P1Y_filtered.tif",
+    "bytes": 141327,
+    "md5": "82dc6551415d7860c7e96a72c7a8289a",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x190y093_2019--P1Y_filtered.tif",
+    "bytes": 18537,
+    "md5": "040ab88588f1be3912f29759c74de3f2",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x190y094_2019--P1Y_filtered.tif",
+    "bytes": 172766,
+    "md5": "527e09ab6c549f9d117b2e9060e86878",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x190y095_2019--P1Y_filtered.tif",
+    "bytes": 138891,
+    "md5": "01c677af11e58b4a6310d3fbb83d409c",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x191y094_2019--P1Y_filtered.tif",
+    "bytes": 47463,
+    "md5": "e6c3f3b7ba2b90c62dd2f188dfd71a0c",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x191y095_2019--P1Y_filtered.tif",
+    "bytes": 84276,
+    "md5": "71d4b11839df5169e06cbbc0aa33c7e3",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x192y094_2019--P1Y_filtered.tif",
+    "bytes": 20453,
+    "md5": "05b41582eaeb718ae473339b7e005fc0",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x192y095_2019--P1Y_filtered.tif",
+    "bytes": 27247,
+    "md5": "2d67aa5a2c3e78046b15d94bc46caa8d",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x193y094_2019--P1Y_filtered.tif",
+    "bytes": 38176,
+    "md5": "de3b02bb597467060166581ee27f7ca9",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x193y095_2019--P1Y_filtered.tif",
+    "bytes": 11157,
+    "md5": "574d238a906775bf31d7d0110159a75d",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x194y094_2019--P1Y_filtered.tif",
+    "bytes": 18671,
+    "md5": "ab4871c229e22c40c3d28affd1bb2a88",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x194y095_2019--P1Y_filtered.tif",
+    "bytes": 38311,
+    "md5": "1e2f7df26e12c91756961fe584b3d258",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x195y088_2019--P1Y_filtered.tif",
+    "bytes": 13336,
+    "md5": "2b0d77b7d2021e5d4613287b5f4f74c9",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x195y089_2019--P1Y_filtered.tif",
+    "bytes": 108940,
+    "md5": "ad40186e5e93264e18b9359a5bdf6334",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x195y090_2019--P1Y_filtered.tif",
+    "bytes": 30181,
+    "md5": "cdf3bfa464435683b53b78eed8d5ac09",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x195y092_2019--P1Y_filtered.tif",
+    "bytes": 7798,
+    "md5": "77c3ccb85858188c01a8b2cf63f46320",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x195y093_2019--P1Y_filtered.tif",
+    "bytes": 17303,
+    "md5": "3a734f49905ae3878eb08bc66826f318",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x195y094_2019--P1Y_filtered.tif",
+    "bytes": 64090,
+    "md5": "63bfd48eba0a209225a1300cf3d5fa5f",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/sahel_x195y095_2019--P1Y_filtered.tif",
+    "bytes": 30756,
+    "md5": "fbf4a609dbe51b03542471e56196842d",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x183y085_2019--P1Y_filtered.tif",
+    "bytes": 66615,
+    "md5": "60fbe9de370fd8018f099659686ede89",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x183y086_2019--P1Y_filtered.tif",
+    "bytes": 148007,
+    "md5": "c59074b29412a893fe649c6a1b986d17",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x183y087_2019--P1Y_filtered.tif",
+    "bytes": 139678,
+    "md5": "f2cd67805b16b7891e6bde2d836535a1",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x183y088_2019--P1Y_filtered.tif",
+    "bytes": 108866,
+    "md5": "a42d1c99f092f279c1dc3c203ec48efa",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x183y089_2019--P1Y_filtered.tif",
+    "bytes": 172410,
+    "md5": "ac84c99e463b1f533bffeff051090c1b",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x183y090_2019--P1Y_filtered.tif",
+    "bytes": 184568,
+    "md5": "64aa7001f121dd7c84b3d39d8f4a7407",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x183y091_2019--P1Y_filtered.tif",
+    "bytes": 175950,
+    "md5": "a2ea65f9e68e0f8f430c8ce423b970cf",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x183y092_2019--P1Y_filtered.tif",
+    "bytes": 46234,
+    "md5": "bc010d50de9205363f5c78cbf5062ac0",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x183y093_2019--P1Y_filtered.tif",
+    "bytes": 17982,
+    "md5": "79467bad065511729e4030a3b82f03fe",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x184y085_2019--P1Y_filtered.tif",
+    "bytes": 35036,
+    "md5": "336738e71748d71c42df7e6ed327056b",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x184y086_2019--P1Y_filtered.tif",
+    "bytes": 115354,
+    "md5": "325a69ecc958e9c114ba5182b9273323",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x184y087_2019--P1Y_filtered.tif",
+    "bytes": 183782,
+    "md5": "8c1d0821f15afa831df36fa7a8d8f1ff",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x184y088_2019--P1Y_filtered.tif",
+    "bytes": 165981,
+    "md5": "05d61e70d8d6dc340a01e1af7fbe3a73",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x184y089_2019--P1Y_filtered.tif",
+    "bytes": 182589,
+    "md5": "a2ef391c33c02f416b0f75c2cedf86c1",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x184y090_2019--P1Y_filtered.tif",
+    "bytes": 144845,
+    "md5": "a929b1dca0293047eb57aaf4288555b0",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x184y091_2019--P1Y_filtered.tif",
+    "bytes": 145689,
+    "md5": "529bad1dd90af9b5d9839693900ccee2",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x184y092_2019--P1Y_filtered.tif",
+    "bytes": 132632,
+    "md5": "65182a68aa8f5183508629ceeca33f12",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x184y093_2019--P1Y_filtered.tif",
+    "bytes": 53010,
+    "md5": "c96a16755c08a708e4e432f6fe562fc0",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x185y084_2019--P1Y_filtered.tif",
+    "bytes": 8880,
+    "md5": "fd84754d93d5861ec81638b6519b7b7e",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x185y085_2019--P1Y_filtered.tif",
+    "bytes": 36057,
+    "md5": "76b7b8d489a04b3353bfa3025a4a1c9d",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x185y086_2019--P1Y_filtered.tif",
+    "bytes": 14511,
+    "md5": "f28b8aaf88cd34bd5d863a894d00bd9f",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x185y087_2019--P1Y_filtered.tif",
+    "bytes": 97499,
+    "md5": "c2fd6bc0024c7bcd80c5a47524b97759",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x185y088_2019--P1Y_filtered.tif",
+    "bytes": 188706,
+    "md5": "dbbf9daf799856bb2bf996a935594b8b",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x185y089_2019--P1Y_filtered.tif",
+    "bytes": 162533,
+    "md5": "6720bc3e966e34aeb69f6cd7a08700d7",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x185y090_2019--P1Y_filtered.tif",
+    "bytes": 125197,
+    "md5": "4f3fb882cdc536138058baf703367fd0",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x185y091_2019--P1Y_filtered.tif",
+    "bytes": 1998,
+    "md5": "87c76cb61495314afe6beb18f5692e5b",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x185y092_2019--P1Y_filtered.tif",
+    "bytes": 156570,
+    "md5": "f85de1e5a7261c13bcbfbd6f71ecad77",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x185y093_2019--P1Y_filtered.tif",
+    "bytes": 162739,
+    "md5": "ddb5b765686f4f46e3c474f5d409782d",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x185y094_2019--P1Y_filtered.tif",
+    "bytes": 132445,
+    "md5": "4776fb3c4cabc51ebddd5250a8e70bb5",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x185y095_2019--P1Y_filtered.tif",
+    "bytes": 16408,
+    "md5": "41ae016fa2eacd6800ab5f57c5323a3d",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x186y082_2019--P1Y_filtered.tif",
+    "bytes": 10728,
+    "md5": "31bcbc8d97fa3c96edbdaa59b76a325d",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x186y083_2019--P1Y_filtered.tif",
+    "bytes": 34646,
+    "md5": "6c99b636bfcd4b6f5650b6fce4f9d3ef",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x186y084_2019--P1Y_filtered.tif",
+    "bytes": 76833,
+    "md5": "a733cb3af2a4b1dc30aa25baec057f19",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x186y085_2019--P1Y_filtered.tif",
+    "bytes": 87275,
+    "md5": "8b46b241767f777ddb579fbf265714bc",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x186y086_2019--P1Y_filtered.tif",
+    "bytes": 96688,
+    "md5": "1408b04971e17c16566b6626d6535867",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x186y087_2019--P1Y_filtered.tif",
+    "bytes": 69781,
+    "md5": "fd7c693557bd9bfca043fd68af1450b8",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x186y088_2019--P1Y_filtered.tif",
+    "bytes": 166093,
+    "md5": "1663b96832b9a961e910bc4ef5e6bdb0",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x186y089_2019--P1Y_filtered.tif",
+    "bytes": 151352,
+    "md5": "52765501c4182e69ed125104f4fa45c6",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x186y090_2019--P1Y_filtered.tif",
+    "bytes": 138195,
+    "md5": "7cde5d43a344d6c5545fdd934032191c",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x186y091_2019--P1Y_filtered.tif",
+    "bytes": 146038,
+    "md5": "da3b505b7365cc45bbd92f7e85d49a95",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x186y092_2019--P1Y_filtered.tif",
+    "bytes": 141451,
+    "md5": "2462940e5b2d5b66e963d6fb321ff731",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x186y093_2019--P1Y_filtered.tif",
+    "bytes": 158449,
+    "md5": "a529d96661189cec6cf096119e8017cf",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x186y094_2019--P1Y_filtered.tif",
+    "bytes": 148459,
+    "md5": "55051834f785152ad72e56ef619ac407",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x186y095_2019--P1Y_filtered.tif",
+    "bytes": 28762,
+    "md5": "ffa58156c25ed31709a1aa771fb4fc72",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x187y082_2019--P1Y_filtered.tif",
+    "bytes": 29794,
+    "md5": "3973fbd6c516e7312dc44f0956e411b4",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x187y083_2019--P1Y_filtered.tif",
+    "bytes": 76024,
+    "md5": "15d06c8fa1e2bf7512ae2977841d6e09",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x187y084_2019--P1Y_filtered.tif",
+    "bytes": 93452,
+    "md5": "9f6c44961033594b8b88e4de02b880aa",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x187y085_2019--P1Y_filtered.tif",
+    "bytes": 122840,
+    "md5": "6079e434bbb50b291d2b84783adda0a0",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x187y086_2019--P1Y_filtered.tif",
+    "bytes": 136180,
+    "md5": "26e3eaa0543bf13ec62a6fd511984244",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x187y087_2019--P1Y_filtered.tif",
+    "bytes": 122917,
+    "md5": "fb675b0752c4e9963d43240649e65303",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x187y088_2019--P1Y_filtered.tif",
+    "bytes": 155913,
+    "md5": "0084743f1a54e3d14faf9ef218620c15",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x187y089_2019--P1Y_filtered.tif",
+    "bytes": 145685,
+    "md5": "70cb318c70142983adc1ef280b913a8f",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x187y090_2019--P1Y_filtered.tif",
+    "bytes": 144214,
+    "md5": "694a1544a346f5552af3f087fcdfb09f",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x187y091_2019--P1Y_filtered.tif",
+    "bytes": 97889,
+    "md5": "6c2a1cf1b9790d5ab005c607104f5479",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x187y092_2019--P1Y_filtered.tif",
+    "bytes": 124544,
+    "md5": "3cf70a75a179204b3cf19dcac0477022",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x187y093_2019--P1Y_filtered.tif",
+    "bytes": 139173,
+    "md5": "16513d280d34e1dc95b88ff612695e09",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x187y094_2019--P1Y_filtered.tif",
+    "bytes": 99515,
+    "md5": "9a4ba90d92623869ae5da6537ec48918",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x187y095_2019--P1Y_filtered.tif",
+    "bytes": 8952,
+    "md5": "e184c98ca0b6f3d3800281bf8186a9af",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x188y082_2019--P1Y_filtered.tif",
+    "bytes": 15690,
+    "md5": "38b480755cfef806fd0bb567fec933d4",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x188y083_2019--P1Y_filtered.tif",
+    "bytes": 67829,
+    "md5": "6c36e17f23392df40e8138efaa6ac2fb",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x188y084_2019--P1Y_filtered.tif",
+    "bytes": 77334,
+    "md5": "cf07989320c1b6fc945c24eb3b2b67cb",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x188y085_2019--P1Y_filtered.tif",
+    "bytes": 115506,
+    "md5": "4016b98f0857901bbb43acda9fe3558d",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x188y086_2019--P1Y_filtered.tif",
+    "bytes": 53108,
+    "md5": "c9c2e6dd2015123a987e37d35feedb8e",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x188y087_2019--P1Y_filtered.tif",
+    "bytes": 105564,
+    "md5": "390cc36c1cec8a21cc761a20ee3ac79a",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x188y088_2019--P1Y_filtered.tif",
+    "bytes": 151885,
+    "md5": "c1d2c7a20b97ae01244c555ecc2a5d5d",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x188y089_2019--P1Y_filtered.tif",
+    "bytes": 162411,
+    "md5": "a5a7ef6be6aaa8058d4a6153d734826c",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x188y090_2019--P1Y_filtered.tif",
+    "bytes": 137043,
+    "md5": "517373c55b10924a7041f44fc18eddfa",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x188y091_2019--P1Y_filtered.tif",
+    "bytes": 148701,
+    "md5": "df7f21f6da8a555cd6940fa543aecafa",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x188y092_2019--P1Y_filtered.tif",
+    "bytes": 118011,
+    "md5": "a555389e87e7470c851fa67fc1155efc",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x188y093_2019--P1Y_filtered.tif",
+    "bytes": 153722,
+    "md5": "deca3ede3e6aa18799744de56210b9db",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x188y094_2019--P1Y_filtered.tif",
+    "bytes": 55552,
+    "md5": "521bdc3de43e8934b0d28354f7d2d6ed",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x189y083_2019--P1Y_filtered.tif",
+    "bytes": 59570,
+    "md5": "ae3b266b2d81b812babe97c76186f5e1",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x189y084_2019--P1Y_filtered.tif",
+    "bytes": 78730,
+    "md5": "af36d18c92fea016cf4b4da1605e83bf",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x189y085_2019--P1Y_filtered.tif",
+    "bytes": 153922,
+    "md5": "eeef613e309ded0d2c6aa7ec2b095f3e",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x189y086_2019--P1Y_filtered.tif",
+    "bytes": 168403,
+    "md5": "6a5163dd6ce6245d48d63773bd42ec4c",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x189y087_2019--P1Y_filtered.tif",
+    "bytes": 164475,
+    "md5": "4ebdd9771a2e0b588fcd00f23840baac",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x189y088_2019--P1Y_filtered.tif",
+    "bytes": 149148,
+    "md5": "ef0ba70bb54e9d9c00d78d5fe75a122d",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x189y089_2019--P1Y_filtered.tif",
+    "bytes": 172113,
+    "md5": "ef989a86210c96fa1bc3dd5417a0a266",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x189y090_2019--P1Y_filtered.tif",
+    "bytes": 154090,
+    "md5": "98642a5e943ed7aa90a23d3f12567b00",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x189y091_2019--P1Y_filtered.tif",
+    "bytes": 117355,
+    "md5": "4243d940ff89e79d1de8a9929ea0298a",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x189y092_2019--P1Y_filtered.tif",
+    "bytes": 109399,
+    "md5": "b8cd52597dcf0e0a0785fbbbedf0d4ae",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x189y093_2019--P1Y_filtered.tif",
+    "bytes": 146182,
+    "md5": "dd95d81dd5edec644292895de1701f6d",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x189y094_2019--P1Y_filtered.tif",
+    "bytes": 39761,
+    "md5": "1ab4c15346b496e1e1523344b6edb4bc",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x190y084_2019--P1Y_filtered.tif",
+    "bytes": 8299,
+    "md5": "f28a9be9f4c17814cf3e1ca73c287f44",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x190y085_2019--P1Y_filtered.tif",
+    "bytes": 54712,
+    "md5": "59ae23d25d99c9a4b09b1160bc976edb",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x190y086_2019--P1Y_filtered.tif",
+    "bytes": 152990,
+    "md5": "e37e4a0c2acda101c65f54aada0c10c9",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x190y087_2019--P1Y_filtered.tif",
+    "bytes": 153988,
+    "md5": "ce58e67bfddb3761c727f59398b5ad81",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x190y088_2019--P1Y_filtered.tif",
+    "bytes": 137700,
+    "md5": "331c16abd110b2358de0d12eec0de639",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x190y089_2019--P1Y_filtered.tif",
+    "bytes": 167028,
+    "md5": "4f80f265198a5371f3c3992744a5d0c7",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x190y090_2019--P1Y_filtered.tif",
+    "bytes": 173045,
+    "md5": "eaf30f3c20688458f65af31e6cd892f8",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x190y091_2019--P1Y_filtered.tif",
+    "bytes": 121411,
+    "md5": "a710bc298935073a9cd6db0d80aa597a",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x190y092_2019--P1Y_filtered.tif",
+    "bytes": 113174,
+    "md5": "3f2a28a46e526fbf6295416a4de42480",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x190y093_2019--P1Y_filtered.tif",
+    "bytes": 96958,
+    "md5": "b023be434ed45ebc35471dd4cdef0b0b",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x190y094_2019--P1Y_filtered.tif",
+    "bytes": 13398,
+    "md5": "a39537c1c91b74e1ea84fe79212a49eb",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x191y085_2019--P1Y_filtered.tif",
+    "bytes": 8835,
+    "md5": "5fe83d85753196ab42e10abcce626be6",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x191y086_2019--P1Y_filtered.tif",
+    "bytes": 89226,
+    "md5": "0cafca9fd41dc52ec23dea06d43623c1",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x191y087_2019--P1Y_filtered.tif",
+    "bytes": 167745,
+    "md5": "f051bd9d4843e9fa2cb8800066a1e97b",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x191y088_2019--P1Y_filtered.tif",
+    "bytes": 165290,
+    "md5": "3a8c3fc0027599a747fd08c6c1f3f2c2",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x191y089_2019--P1Y_filtered.tif",
+    "bytes": 144943,
+    "md5": "d85760c58a843f6948c49b721fe4005b",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x191y090_2019--P1Y_filtered.tif",
+    "bytes": 148278,
+    "md5": "32db06d5b324efa42a5091e1d1372934",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x191y091_2019--P1Y_filtered.tif",
+    "bytes": 153442,
+    "md5": "ee8ce4b2629d952c1a0f7895bf3a7f9b",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x191y092_2019--P1Y_filtered.tif",
+    "bytes": 112980,
+    "md5": "7020fed349ed5a6c0630ec8722af3f57",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x191y093_2019--P1Y_filtered.tif",
+    "bytes": 134954,
+    "md5": "cea86d7efbde4e17b02320640a7f4c42",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x191y094_2019--P1Y_filtered.tif",
+    "bytes": 69950,
+    "md5": "8ae590ba9e1ed3719b04088403819015",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x192y085_2019--P1Y_filtered.tif",
+    "bytes": 17703,
+    "md5": "c884eabd98b261c1d0030cfab9d61651",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x192y086_2019--P1Y_filtered.tif",
+    "bytes": 42248,
+    "md5": "2d4cf33ecd1b29a942bd41231550439d",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x192y087_2019--P1Y_filtered.tif",
+    "bytes": 89518,
+    "md5": "769286ac962fa3283fde4558b8df546e",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x192y088_2019--P1Y_filtered.tif",
+    "bytes": 140266,
+    "md5": "32b45685c44131d784fc6a14d4268e9c",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x192y089_2019--P1Y_filtered.tif",
+    "bytes": 149151,
+    "md5": "e47dd79070471df5dea3a22f222ca10c",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x192y090_2019--P1Y_filtered.tif",
+    "bytes": 153105,
+    "md5": "cd294aa938f30d93661a4137edc533ea",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x192y091_2019--P1Y_filtered.tif",
+    "bytes": 162589,
+    "md5": "1dacb9c37eb8242cd27c118054c254dc",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x192y092_2019--P1Y_filtered.tif",
+    "bytes": 146969,
+    "md5": "a7d52c88c616ce4c7616115d0dc9d37c",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x192y093_2019--P1Y_filtered.tif",
+    "bytes": 158102,
+    "md5": "eddddbf8bdf1363d3d72a07de1ee0d46",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x192y094_2019--P1Y_filtered.tif",
+    "bytes": 57806,
+    "md5": "1391697177e6cb53067e28db9838cd24",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x193y086_2019--P1Y_filtered.tif",
+    "bytes": 8200,
+    "md5": "41e040e21070c63acf3b05692216fe2f",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x193y087_2019--P1Y_filtered.tif",
+    "bytes": 31152,
+    "md5": "ee3b938651531389c3bd8736cdfd70a3",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x193y088_2019--P1Y_filtered.tif",
+    "bytes": 108730,
+    "md5": "f3c6081831ab52f026b4ad2b2cede8a6",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x193y089_2019--P1Y_filtered.tif",
+    "bytes": 155110,
+    "md5": "4750d7ad12bfc3f8406d4c541581c243",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x193y090_2019--P1Y_filtered.tif",
+    "bytes": 142152,
+    "md5": "33891b929211b7dfeb56cebfa3d17068",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x193y091_2019--P1Y_filtered.tif",
+    "bytes": 141160,
+    "md5": "37d43c343d4ad7a54d70a19b94480fab",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x193y092_2019--P1Y_filtered.tif",
+    "bytes": 150420,
+    "md5": "0df3433e754dc38236aba191ed788a7c",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x193y093_2019--P1Y_filtered.tif",
+    "bytes": 164345,
+    "md5": "a12bd692ce4daaf45b03daf7d65d4bd9",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x193y094_2019--P1Y_filtered.tif",
+    "bytes": 56859,
+    "md5": "f0cd1927e5890ef657622e061a55de91",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x194y089_2019--P1Y_filtered.tif",
+    "bytes": 32085,
+    "md5": "88cd257e0f70dcaee6198de8146147b2",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x194y090_2019--P1Y_filtered.tif",
+    "bytes": 80665,
+    "md5": "1ba9f979fd96ff01839af0733f00debf",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x194y091_2019--P1Y_filtered.tif",
+    "bytes": 70559,
+    "md5": "1f1c1d51703f04f3190b14f693c81616",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x194y092_2019--P1Y_filtered.tif",
+    "bytes": 73588,
+    "md5": "289a827cfe961425a5279f764c9cc387",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x194y093_2019--P1Y_filtered.tif",
+    "bytes": 46422,
+    "md5": "d432dd2e8e48da82c7b9579e3bf25bcb",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x194y094_2019--P1Y_filtered.tif",
+    "bytes": 36453,
+    "md5": "624c44025852321be68dc8f22144145e",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x194y095_2019--P1Y_filtered.tif",
+    "bytes": 8768,
+    "md5": "c09728a45a9347d4b7ef079dfb80c870",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x195y091_2019--P1Y_filtered.tif",
+    "bytes": 11165,
+    "md5": "e181816696b09d1ad2f708d1e05c17d5",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x195y092_2019--P1Y_filtered.tif",
+    "bytes": 56073,
+    "md5": "0a595da78c4e490523c8d4d3a75c31e8",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x195y093_2019--P1Y_filtered.tif",
+    "bytes": 30406,
+    "md5": "a52e6c6f739e65005aa54263013ffdfc",
+    "file_date": "2026-12-24"
+   },
+   {
+    "file": "data/external/national/dea/western_x195y094_2019--P1Y_filtered.tif",
+    "bytes": 13100,
+    "md5": "5f8a351d333b82d020c0a429ebda88ff",
+    "file_date": "2026-12-24"
+   }
+  ],
+  "transform": "scripts/fetch_deafrica.R (1:8 overview, 80 m); analysis/national/01b_other_cropland.R",
+  "derived": [
+   {
+    "file": "data/processed/national/lga_other_cropland.csv",
+    "rows": 775,
+    "md5": "513fcb23566ba0f2efeeb29ee6ac4f63"
+   }
+  ],
+  "notes": "Yauri (Kebbi) has no valid pixels."
+ },
+ {
+  "source": "GLAD global cropland 2019, 3 km percentage",
+  "doi": "10.1038/s43016-021-00429-z",
+  "license": "free with attribution",
+  "url": "https://glad.geog.umd.edu/Potapov/Global_Crop/Data/Global_cropland_3km_2019.tif",
+  "raw": [
+   {
+    "file": "data/external/national/glad_cropland_3km_2019.tif",
+    "bytes": 7416903,
+    "md5": "0679a2e9913f112c1d0776bec825d9c6",
+    "file_date": "2026-12-24"
+   }
+  ],
+  "transform": "analysis/national/01b_other_cropland.R"
+ },
+ {
+  "source": "WorldPop 2020, 1 km, UN-adjusted",
+  "url": "https://data.worldpop.org/",
+  "license": "CC BY 4.0",
+  "raw": [
+   {
+    "file": "data/external/national/worldpop.tif",
+    "bytes": 4840388,
+    "md5": "f37c34e7ac94033ba0901106505ccfe0",
+    "file_date": "2026-12-24"
+   }
+  ],
+  "transform": "analysis/national/01_covariates.R",
+  "derived": [
+   {
+    "file": "data/processed/national/lga_covariates.csv",
+    "rows": 775,
+    "md5": "888d17a1d3205deeb5c4f3469f73953d"
+   }
+  ]
+ },
+ {
+  "source": "GADM v4.1 level 2, Nigeria",
+  "url": "https://gadm.org/download_country.html",
+  "license": "GADM licence: free for academic and other non-commercial use",
+  "raw": [
+   {
+    "file": "data/external/gadm41_NGA_2.shp",
+    "bytes": 4561168,
+    "md5": "334d6c70b2018e4d510fb0656b29c7b5",
+    "file_date": "2026-08-26"
+   }
+  ]
+ },
+ {
+  "source": "Assembled analysis table",
+  "transform": "analysis/national/02_assemble.R",
+  "derived": [
+   {
+    "file": "data/processed/national/lga_analysis.csv",
+    "rows": 774,
+    "md5": "2023f27206701c2888a978b3bcfbdd13"
+   }
+  ]
+ }
+]

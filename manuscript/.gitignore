@@ -32,3 +32,8 @@ manuscript-anonymised.docx
 # archiving only the published version. Rebuild by:
 #     cd manuscript; quarto render supplementary.qmd
 supplementary.docx
+
+# Formatted submission files, rebuilt by scripts/build_submission.py
+submission/
+title-page.docx
+cover-letter.docx
