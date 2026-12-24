@@ -24,7 +24,7 @@ execute:
 ---
 
 ::: {.callout-note title="How to use this document" appearance="simple" icon=false}
-This is the **technical companion** to the manuscript, `manuscript/manuscript.qmd`, which is now formatted for the the journal  rather than for the earlier conference. It documents **every step from frozen API downloads to final maps and regressions**, with **formal equations** and **plain-English boxes** explaining *what* was done and *why*. All numbers trace to `data/raw/provenance.json` and `scripts/fetch_*.py` → `analysis/spatial/*.R` on `R 4.5.2` / `ds-general` Python 3.12. The manuscript is the concise narrative; this file is the reproducible audit trail.
+This is the **technical companion** to the first, five-city analysis. **Its findings are superseded by the national analysis and should not be cited** (`docs/decisions.md`, D-26). It documents **every step from frozen API downloads to final maps and regressions**, with **formal equations** and **plain-English boxes** explaining *what* was done and *why*. All numbers trace to `data/raw/provenance.json` and `scripts/fetch_*.py` → `analysis/spatial/*.R` on `R 4.5.2` / `ds-general` Python 3.12. The manuscript is the concise narrative; this file is the reproducible audit trail.
 :::
 
 # Overview and reproducibility contract
@@ -458,7 +458,7 @@ and the top-10 table shows why counts mislead — Ikorodu has 53 points but only
 
 **Ethics and positionality:** Open data (ODbL OSM, CC BY GADM/World Bank, NASA POWER) with attribution; no PII; public allotment centroids; auditable via `provenance.json`; authors have no residential positionality in LGAs, so inference requires community validation before zoning.
 
-**Process reflection (5 phases):** Phase 0 installed missing `spatialreg`; Phase 1 staged Overpass 406→504 per-tag fixes to obtain 484 points (isolated Gombe 45 test → full 189/130/88/45/32); Phase 2 found 775 vs nominal 774 LGAs (GADM version artefact) and deleted `NGA_0/1` to keep repo 4.7 MB; Phase 3 corrected `NAME_2`→`GID_2` bug (775→39 LGAs, 5%) and showed $I$ 0.158→0.300 and queen–rook 0.300→0.306 robustness; Phase 4–5 embedded 3–6 figs and trimmed 4,459→2,307 w for the earlier 12-page conference limit (the journal manuscript is longer). Iterative $z$ 8.47→17.61 demonstrated area normalisation is decisive.
+**Process reflection (5 phases):** Phase 0 installed missing `spatialreg`; Phase 1 staged Overpass 406→504 per-tag fixes to obtain 484 points (isolated Gombe 45 test → full 189/130/88/45/32); Phase 2 found 775 vs nominal 774 LGAs (GADM version artefact) and deleted `NGA_0/1` to keep repo 4.7 MB; Phase 3 corrected `NAME_2`→`GID_2` bug (775→39 LGAs, 5%) and showed $I$ 0.158→0.300 and queen–rook 0.300→0.306 robustness; Phase 4–5 embedded 3–6 figs and trimmed 4,459→2,307 w for the earlier 12-page conference limit. Iterative $z$ 8.47→17.61 demonstrated area normalisation is decisive.
 
 # How to re-run
 
@@ -481,8 +481,7 @@ Rscript analysis/spatial/run_regression.R
 Rscript analysis/spatial/check_sensitivity.R
 
 # Render
-quarto render manuscript/manuscript.qmd --to docx   # the manuscript (journal format)
-python scripts/fix_docx.py               # Cambria 12pt / 1.2 / journal margins + author block
+quarto render manuscript/manuscript.qmd --to docx   # the manuscript
 python scripts/verify_author_block.py           # fail if any output lost the author block
 quarto render docs/methodology.qmd --to typst         # this file
 quarto render manuscript/manuscript.qmd --to html --to pdf

@@ -17,14 +17,14 @@
 #     cd manuscript; quarto render manuscript.qmd --to html
 #     cd manuscript; quarto render manuscript.qmd --to pdf
 #     cd manuscript; quarto render manuscript.qmd --to docx
-#     python scripts/fix_docx.py ; python scripts/verify_author_block.py
+#     python scripts/build_submission.py
 manuscript.pdf
 manuscript.docx
 manuscript.html
 
 # The double-blind review copy. Same reasoning as above, and additionally it must never be
 # confused with the named file: the review copy is what gets uploaded, the named one is the
-# record. Rebuilt by `python scripts/fix_docx.py --anonymise`.
+# record. Rebuilt by `python scripts/build_submission.py`.
 manuscript-anonymised.docx
 
 # The supplementary file. Same reasoning as the manuscript artefacts above: it is

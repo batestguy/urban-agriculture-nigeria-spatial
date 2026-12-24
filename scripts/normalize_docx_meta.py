@@ -28,7 +28,7 @@ Usage
     python scripts/normalize_docx_meta.py --check         # report only, exit 1 if wrong
     python scripts/normalize_docx_meta.py path\\to\\file.docx
 
-Run AFTER scripts/fix_docx.py, which rewrites the docx and would otherwise undo
+Run AFTER any script that rewrites the docx and would otherwise undo
 this pass. It is safe (idempotent) to run more than once.
 """
 

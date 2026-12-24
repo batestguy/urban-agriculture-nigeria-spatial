@@ -24,7 +24,7 @@ Usage
     python scripts/verify_docx_figures.py --docx manuscript/manuscript-anonymised.docx
 
 Requires the rendered DOCX on disk. Run it after rendering and after
-scripts/fix_docx.py, which rewrites the file.
+scripts/build_submission.py, which rewrites the file.
 """
 
 from __future__ import annotations
@@ -102,7 +102,7 @@ def main() -> int:
     if not docx.exists():
         print(f"FAIL: {docx} not found. Render first:\n"
               f"  quarto render manuscript/manuscript.qmd --to docx\n"
-              f"  python scripts/fix_docx.py --anonymise")
+              f"  python scripts/build_submission.py")
         return 2
 
     figs = declared_figures()

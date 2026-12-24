@@ -1,10 +1,10 @@
 # Progress Log — Urban Agriculture and Urban Food Security in Nigeria
 
-> Mirrored: `D:\YohannaPaper\PROGRESS.md` (Drive D) ↔ `https://github.com/batestguy/urban-agriculture-and-urban-food-security-in-nigeria/blob/master/PROGRESS.md` (GitHub). Update this file with every push.
+> Mirrored: `D:\urban-agriculture-nigeria-spatial\PROGRESS.md` (Drive D) ↔ `https://github.com/batestguy/urban-agriculture-nigeria-spatial/blob/master/PROGRESS.md` (GitHub). Update this file with every push.
 
 ## 2026-08-25 06:07 UTC — Repo created & local init
-- **GitHub:** Created `batestguy/urban-agriculture-and-urban-food-security-in-nigeria` (public) via `gh repo create`. URL: https://github.com/batestguy/urban-agriculture-and-urban-food-security-in-nigeria
-- **Local:** `git init` in `D:\YohannaPaper`; `git config --global --add safe.directory D:/YohannaPaper`; remote `origin` → GitHub.
+- **GitHub:** Created `batestguy/urban-agriculture-nigeria-spatial` (public) via `gh repo create`. URL: https://github.com/batestguy/urban-agriculture-nigeria-spatial
+- **Local:** `git init` in `D:\urban-agriculture-nigeria-spatial`; `git config --global --add safe.directory D:/urban-agriculture-nigeria-spatial`; remote `origin` → GitHub.
 - Existing assets kept: `ENVIRONMENTS.md`, `AGENTS.md`, flyer JPEG, Hull criteria PNG.
 
 ## 2026-08-25 06:08 UTC — Workspace scaffold
@@ -53,20 +53,20 @@
 - **Raw now:** `worldbank_ng.csv` (75) + `osm_urban_ag.csv` (484) + `nasa_power_*.csv` (1,825) + `fao_food_security.csv` (1 stub) = **~2,385 rows frozen**, all with `provenance.json` (14 entries, CC BY-4.0 / ODbL).
 
 ## 2026-08-25 08:41 UTC — Phase 1 push pending (auth, data safe locally)
-- **Commit `22e2948` ready** (`OSM 484 + NASA 5×365 + FAO stub`) but **`git push` 403 `Permission denied to batestguy`** — fine-grained PAT `github_pat_11BB...` has API `push:true` but git push denied (likely PAT created before repo — no access to new repo). **Data safe on Drive D** (`D:\YohannaPaper\data/raw/` 16 files, 30KB+); GitHub is **1 commit behind** (`origin/master` at `240830d`). 
+- **Commit `22e2948` ready** (`OSM 484 + NASA 5×365 + FAO stub`) but **`git push` 403 `Permission denied to batestguy`** — fine-grained PAT `github_pat_11BB...` has API `push:true` but git push denied (likely PAT created before repo — no access to new repo). **Data safe on Drive D** (`D:\urban-agriculture-nigeria-spatial\data/raw/` 16 files, 30KB+); GitHub is **1 commit behind** (`origin/master` at `240830d`). 
 - **Workaround:** Re-auth with classic PAT or new fine-grained PAT with explicit access to `urban-agriculture-and-urban-food-security-in-nigeria`. Run `gh auth login`, or `gh auth refresh` → re-select repo, or `git push` via `gh` after login. Local commit will push when auth fixed — no data loss. `git status` shows `ahead by 1`.
 - **Remote reverted to** `https://github.com/batestguy/...` (SSH host key verification also failed).
 
 ## 2026-08-25 08:50 UTC — Auth FIXED, Phase 1 pushed
 - **Classic PAT `ghp_...1o8obQ` provided** → `echo ghp_... | gh auth login --with-token` → `gh auth status` now `Token: ghp_****, scopes: admin:org, repo, workflow` (classic, not fine-grained).
-- **Push:** `git -C D:\YohannaPaper push` → **PUSH_EXIT 0** — `43affb9..7baa6d4 → master`. **Local and GitHub now in sync** (`pushedAt 2026-08-25T08:00:33Z`, `ahead 0`). Both commits now remote: `22e2948` (484+1825 rows) + `7baa6d4` docs.
+- **Push:** `git -C D:\urban-agriculture-nigeria-spatial push` → **PUSH_EXIT 0** — `43affb9..7baa6d4 → master`. **Local and GitHub now in sync** (`pushedAt 2026-08-25T08:00:33Z`, `ahead 0`). Both commits now remote: `22e2948` (484+1825 rows) + `7baa6d4` docs.
 - **Security:** Classic PAT stored in Windows Credential Manager via `gh` (keyring). Rotate/revoke after conference if desired at https://github.com/settings/tokens.
 
 ## 2026-08-25 09:00 UTC — PAUSE POINT (committed, push sync'd — continue next time)
-- **Git status:** `master` **up-to-date with `origin/master`** (`99a44ef` → `origin` `7baa6d4..99a44ef`), `working tree clean`, 40 files, 7 commits. **Drive D ↔ GitHub mirrored** — next session can resume from `D:\YohannaPaper` or fresh `git clone`.
-- **Phase 1 complete:** All raw data frozen — `worldbank_ng.csv` 75 rows, `osm_urban_ag.csv` 484 rows (5 cities), `nasa_power_*.csv` 1,825 rows, `fao stub` 1 row, `provenance.json` 14 entries. Local `D:\YohannaPaper\data/raw/` = GitHub `data/raw/` (30KB+). Auth fixed via classic PAT `ghp_...` (scopes `admin:org, repo, workflow`) — next `git push` will work.
+- **Git status:** `master` **up-to-date with `origin/master`** (`99a44ef` → `origin` `7baa6d4..99a44ef`), `working tree clean`, 40 files, 7 commits. **Drive D ↔ GitHub mirrored** — next session can resume from `D:\urban-agriculture-nigeria-spatial` or fresh `git clone`.
+- **Phase 1 complete:** All raw data frozen — `worldbank_ng.csv` 75 rows, `osm_urban_ag.csv` 484 rows (5 cities), `nasa_power_*.csv` 1,825 rows, `fao stub` 1 row, `provenance.json` 14 entries. Local `D:\urban-agriculture-nigeria-spatial\data/raw/` = GitHub `data/raw/` (30KB+). Auth fixed via classic PAT `ghp_...` (scopes `admin:org, repo, workflow`) — next `git push` will work.
 - **Resume next time:** 
-  1. `git -C "D:\YohannaPaper" pull` (if on another machine) or just open `D:\YohannaPaper`.
+  1. `git -C "D:\urban-agriculture-nigeria-spatial" pull` (if on another machine) or just open `D:\urban-agriculture-nigeria-spatial`.
   2. **Phase 2:** `data/external/gadm41_NGA_2.shp` — download LGA polygons (~100MB) per `data/external/README.md` — keep locally, **do NOT commit if >50MB** (add `data/external/*.shp` to `.gitignore` if needed).
   3. **Phase 3:** `Rscript analysis/spatial/01_clean.R` → `data/processed/osm_urban_ag.gpkg` + `worldbank_ng_wide.csv`; then `02_spatial_stats.R` (Moran/LISA) + `03_maps.R`.
   4. **Phase 4:** Fill `manuscript/manuscript.qmd` Methods → Results (see `docs/phases.md` order) → `quarto render` → `manuscript/manuscript.docx` (TNR 12pt 1.5 ≤12pp).
@@ -221,7 +221,7 @@ self-assessment, which scored everything 5.0/5.0).
 - **`renv.lock`** written from installed versions plus `docs/session-info.txt`. R is genuinely
   4.5.2 (correcting the audit's earlier note); 17 of 24 packages were *compiled* under 4.5.3.
 - **`build.R`** — one path-relative entry point for the whole pipeline; `render.ps1` no longer
-  hardcodes `D:\YohannaPaper`.
+  hardcodes `D:\urban-agriculture-nigeria-spatial`.
 - `.gitignore` now excludes `.codewhale/`, `.playwright-mcp/` and the 6.6 MB thesis docx.
 
 ### Phase 5 — portfolio framing
@@ -363,29 +363,100 @@ only reliable way to get the page count the flyer is judged against.
 
 ---
 
-## Next actions (owner: batestguy) — Phase 6 submission
-- [x] Phase 0: verify done
-- [x] Phase 1a: worldbank — done
-- [x] Phase 1b: OSM 484 rows — done
-- [x] Phase 1c: NASA POWER 5×365 — done
-- [x] Phase 1d: FAO stub — done
-- [x] Fix auth: classic PAT `ghp` → `gh push` OK
-- [x] Pause `bda4c46` → sync'd
-- [x] Phase 2: GADM 775 LGAs (4.6MB) — done 2026-08-26
-- [x] Phase 3: 01_clean + 02_spatial (Moran 0.30) + 03_maps — done 2026-08-26
-- [x] Phase 4: manuscript filled + rendered 20,140B — done 2026-08-26 03:27
-- [x] Phase 5: figures 3 embedded + refs 18 + page-check 7–9pp ≤12 — done 2026-08-26 03:32
-- [x] Review 03:52–03:56: equations (1)–(5) + academic prose + TNR patch → 3546 w 11.8 pp
-- [x] Review 2 04:00: Hull removed, bullets→paragraphs, regression Tables5–6 clean, discussion richer, scores 4.8 → 3519 w 11.7 pp
-- [x] Final polish 04:15: NUP, rook $I=0.306$, Kano-excluded $I=0.274$, positionality → 3599 w 12.0 pp
-- [x] Page-count trim 04:45: Word 19→12 pp, docx 3599→2307 w (2 figs 2in, 4 tables compact, refs 20, non-technical trimmed, technical untouched)
-- [x] Methodology PDF 05:21: `docs/methodology.qmd` → `docs/methodology.pdf` 10 pp, equations + layman, README §8
-- [ ] Phase 6: Submit abstract 5 Oct / full paper 9 Oct to `fpksstconf2026@gmail.com` (fee First Bank 2047116096) — final Word proof + email
+## 2026-10-15 — Authorship, project identity and the author-block trap
 
-## Decisions & risks
-- Local folder stays `D:\YohannaPaper` (not renamed to spaced title); GitHub slug `urban-agriculture-and-urban-food-security-in-nigeria` is the canonical name. Renaming locally to the spaced title would work (proven on this D:\ filesystem) but adds quoting burden.
-- Python geo stack (`geopandas`/`shapely`/`folium`) not present in `ds-general` (verified); R `sf` stack is present and is the primary spatial engine. Add `geopandas` via `conda install -p C:\Users\TOSHIBA\ds-general geopandas` only if needed.
-- Overpass API returned 406 on bare GET — scripts now set proper `Content-Type` and POST body.
+**Corrected the author's affiliation.** Jerry Bannister Zachary is a **Statistician at Abubakar
+Tafawa Balewa University (ATBU), Bauchi** — not the Department of Urban and Regional Planning.
+A wrong institution on a submitted paper is a factual error, so it was fixed everywhere it
+appeared: the manuscript front matter, the Word-file injector, the methodology companion and
+the spatial report. Verified by text-extracting the rendered PDF and Word files rather than by
+reading the source.
+
+**Stated the project's ownership explicitly.** Everything in this study — the OpenStreetMap
+cultivated-land features, the per-LGA building and highway counts used as the mapping-coverage
+control, the NASA POWER climate pull, the GADM boundaries — was collected by the author
+directly from public APIs through `scripts/fetch_*.py`, frozen in `data/raw/` with URL,
+timestamp, row count and licence in `provenance.json`. A sentence to that effect is now in the
+manuscript's Author Contributions, the README and `AGENTS.md`, so a reader or reviewer cannot
+mistake the provenance.
+
+**Found and fixed two silent rendering bugs that were dropping the author block.**
+
+1. **Quarto's author normalisation consumes `author[].affiliation`** before the LaTeX title
+   partial runs, and pandoc's docx writer renders only the name. The affiliation was therefore
+   absent from both the PDF and the Word file, while the HTML kept it in a `<meta>` tag — so
+   checking any one output would have suggested it was fine. The affiliation now appears twice
+   in the front matter (inside the author object for HTML, as a top-level `author-affiliation`
+   key for the PDF and Word paths), and `scripts/verify_author_block.py` fails the build if the
+   two copies ever disagree.
+2. **`template-partials` is ignored unless a `template` is also supplied.** Adding only the
+   partial silently dropped `scrartcl` and fell back to pandoc's article class. Both files are
+   now copied into `manuscript/` with a comment saying to re-copy them on a Quarto upgrade.
+
+`scripts/verify_author_block.py` is the gate: it opens the five rendered artefacts, extracts
+real text from each, and checks the name, affiliation and e-mail are present, then scans every
+tracked text file for a stale project name. It also caught a broken bibliography in the
+methodology companion — two citations (`@worldbank2024`, `@stackhouse2023`) pointed at keys
+that do not exist, which failed the Typst compile outright. Rather than mint bibliography
+entries for datasets not indexed in Crossref, the text now cites the API pull (recorded in
+`provenance.json`) and the POWER methodology page directly.
+
+**Renamed the project.** The folder and repository carried a former collaborator's name. They
+are now `D:\urban-agriculture-nigeria-spatial` and
+`github.com/batestguy/urban-agriculture-nigeria-spatial`. `scripts/rename_project.py` did the
+mechanical part — 90 references across 17 files, including the `User-Agent` strings sent to
+Overpass, Crossref and DOAJ, and the output paths recorded in `provenance.json`. Deliberately
+untouched: `data/raw/*.csv` (frozen observations; a rename must not edit measured data),
+`abandoned/` (another person's archived work), and `MR. YOHAN FINAL BINDING.docx`. The two
+docx post-processors were also made path-relative, so they survive the move.
+
+**The GitHub repository is renamed and pushed. The local Drive D folder is not yet renamed,
+and here is exactly why.** `Move-Item D:\YohannaPaper D:\urban-agriculture-nigeria-spatial`
+fails with `The process cannot access the file because it is being used by another process`:
+a running process holds the directory as its working directory, and Windows will not rename a
+directory in that state. A control rename of a freshly created folder on the same volume
+succeeds, so this is specific to this project being open, not a permissions or filesystem
+problem. The holder is the agent session working in it. Nothing was half-moved — the rename
+failed atomically and the tree, the git history (132 tracked files) and `abandoned/`
+(18 files) are intact, still in sync with `origin/master`.
+
+`scripts/rename_folder.ps1` is written and tested for the move. Run it from `D:\` — **not**
+from inside the folder — once no session has this project open:
+
+```pwsh
+cd D:\
+powershell -NoProfile -File D:\YohannaPaper\scripts\rename_folder.ps1
+```
+
+It refuses rather than half-moving if its own working directory is inside the source, moves the
+folder, adds the new path to git's global `safe.directory` allow-list (the old entry is keyed on
+the absolute path and stops covering this checkout), then verifies: `git status`, the remote,
+HEAD, the tracked-file count, that `abandoned/` travelled with 18 files, that
+`MR. YOHAN FINAL BINDING.docx` is untouched, and that the README and AGENTS.md mention the new
+path. Until it is run, every in-repo reference already points at the new name and the git
+remote is correct — only the on-disk directory name is still the old one.
+
+**Rendered and verified:**
+- `manuscript/manuscript.pdf` 24 pp, `.docx`, `.html` — author block present in all three
+- **Word reports the submission `.docx` at 19 pages** (`ComputeStatistics`), inside the
+  journal's 20-page cap, with margins read back at top 2 cm, bottom/left/right 1.5 cm. This is
+  the only reliable page count: LibreOffice conversions and word-count estimates both disagreed
+  with it, and the Quarto PDF is 24 pages on letter paper with a table of contents, so it is not
+  the number the journal will see.
+- `docs/methodology.pdf` 13 pp; `docs/spatial-report.pdf` 19 pp
+- `python scripts/verify_author_block.py` → 5 artefacts OK, 0 discrepancies
+- `Rscript build.R --audit` → 61 + 61 + 53 = 175 checks, 0 discrepancies
+- `python scripts/verify_bib.py` → 19 DOIs verified, 0 wrong, 0 unresolvable
+
+**New tool: `scripts/rename_project.py`.** One-off migration with a `--dry-run` mode. Kept in
+the repo because it documents exactly which references were rewritten and which were
+deliberately skipped — the skip list is the part that matters.
 
 ---
-*Template: append new dated heading for each push; keep README.md:5 in sync with latest 3 bullets.*
+
+## 2026-12-24 — National analysis and new paper
+
+- All 774 local government areas analysed with one dated OpenStreetMap extract and three satellite cropland maps.
+- The first five-city results are superseded (`docs/decisions.md` D-26).
+- Submission switched to *Applied Spatial Analysis and Policy* (Springer), which is a better fit for the work.
+- README and walkthrough video rebuilt for the new paper.

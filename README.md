@@ -1,149 +1,99 @@
-# Where Does Urban Agriculture Concentrate in Nigerian Cities?
+# Can volunteered maps show planners which farmland to protect?
 
-> **A spatial analysis of 484 OpenStreetMap features across 775 Local Government Areas.**
-> All data collected by the author through public APIs in 2026. Every number reproducible
-> from frozen data.
+**A national test across Nigeria's 774 local government areas**
 
-**Read the manuscript:** [HTML](manuscript/manuscript.html) · [PDF](manuscript/manuscript.pdf) · [Word](manuscript/manuscript.docx) — 22 pages, 19 cited references, every number verified.
+[![Status](https://img.shields.io/badge/status-in%20preparation-orange)](#status)
+[![Licence: CC BY 4.0](https://img.shields.io/badge/licence-CC%20BY%204.0-blue)](LICENSE)
+[![R 4.5.2](https://img.shields.io/badge/R-4.5.2-276DC3)](renv.lock)
 
-```pwsh
-Rscript analysis/spatial/verify_manuscript_claims.R   # 53 checks against the manuscript
-Rscript analysis/spatial/audit_claims.R               # claim-by-claim audit of the analysis
-Rscript build.R                                        # whole pipeline from frozen data
-```
+**Author:** Jerry Zachary Bannister, Statistician, Abubakar Tafawa Balewa University (ATBU), Bauchi, Nigeria ·
+[ORCID 0009-0002-3302-9558](https://orcid.org/0009-0002-3302-9558) · <jzbannister@atbu.edu.ng>
 
----
+## Status
 
-## The finding in three lines
+The paper is being prepared for **Applied Spatial Analysis and Policy** (Springer). We switched our submission to this
+journal because it is a better fit for the work.
 
-- Urban agriculture is **strongly clustered** across Nigerian LGAs — Moran's I = 0.300
-  (z = 17.6, p < 1e-69). Excluding Kano entirely leaves I = 0.274, so it is not one state.
-- **Density falls by about 66% per doubling of LGA area** (negative binomial with area as an
-  exposure offset, p = 8.5e-11). Small LGAs concentrate cultivation; large ones dilute it.
-- **That survives the obvious objection.** OpenStreetMap coverage is uneven, and the strongest
-  criticism of this work is that it measures mapping effort rather than agriculture. The
-  confound is real (ρ = 0.613 between features and mapped highways) — and the area effect gets
-  *stronger* under control (ΔAIC = 20.0).
+**Watch:** [`urbanag-walkthrough.mp4`](urbanag-walkthrough.mp4), a captioned walkthrough of just over two minutes.
+**Read:** [`manuscript/manuscript.qmd`](manuscript/manuscript.qmd) and
+[`manuscript/supplementary.qmd`](manuscript/supplementary.qmd).
 
-## What the study does
+![Four maps of Nigeria by local government area: satellite cropland, mapped farmland features, mapped highways, and significant high clusters](results/national/fig1_maps.png)
 
-Four hypotheses, tested on openly available spatial data for five cities spanning Nigeria's
-agro-ecological gradient (Abuja, Lagos, Kano, Port Harcourt, Gombe).
+## The question
 
-| | Question | Method | Outcome |
-|---|---|---|---|
-| **H1** | Is cultivation clustered? | Moran's I, LISA with BH-FDR, join-count, Ripley's L | **Yes** — I = 0.300; clusters in every city |
-| **H2** | Does aridity drive it? | City-level regression (K = 5) | **Untestable** — rainfall was sampled at city centroids; see below |
-| **H3** | Does density fall as area grows? | Negative binomial, area as offset | **Yes** — 66% fall per doubling, p = 8.5e-11 |
-| **H4** | Does it survive coverage correction? | Per-LGA OSM building/highway counts as a second offset | **Yes** — strengthens under control, ΔAIC = 20.0 |
+Planners who want to protect farmland need to know where it is. OpenStreetMap is free and covers the whole country, but
+volunteers map some places far more than others. If an agency used it to choose where to protect farmland, how much would
+it miss?
 
-## Figures
+## What we found
 
-![Summary panel: raw points → density → LISA clusters → model diagnostics](results/figures/summary_panel.png)
+- **Mapped farmland hardly follows cropland.** Across 774 areas, the density of the 10,482 mapped farmland features has a
+  rank correlation of 0.05 with satellite cropland. Three independent satellite maps give the same answer.
+- **It follows mapped roads.** One standard deviation more mapped roads goes with 4.4 times as many features, after
+  allowing for cropland, buildings and population.
+- **Blanks are not empty.** 383 areas have no mapped farmland, yet they hold 39% of the satellite cropland.
+- **As a guide it is close to chance.** Protecting 20% of the land would capture 22% of cropland using the volunteered
+  map, 20% on average choosing at random, and 41% using a satellite map. In the most urban areas it does somewhat better
+  than chance.
+- **Searching only some cities creates false patterns.** When five city areas are searched and the rest of the country is
+  set to zero, farms placed at random give a Moran's *I* of 0.60, against 0.22 in the full national data.
 
-*One panel, four steps: the 484 features, density normalised by area, LISA clusters after FDR
-control, and why the model family had to change.*
+![Share of satellite cropland captured when areas are chosen by satellite cropland, by the volunteered map, or at random](results/national/fig3_targeting.png)
 
-| Figure | What it shows |
-|---|---|
-| [LISA clusters after FDR control](results/figures/lisa_fdr_map.png) | 19 LGAs significant after Benjamini–Hochberg; raw p<0.05 gave 23 against 38.8 expected false positives |
-| [Model diagnostics](results/figures/count_model_diagnostics.png) | The superseded Gaussian model predicts **265 of 775 negative densities**; a rate model cannot |
-| [Mapping-coverage confound](results/figures/study_extent.png) | 43 of 484 features (8.9%) fall outside the study states — the "Abuja" box returns more points in Niger than in the FCT |
-| [Honest climate unit](results/figures/climate_honest.png) | The rainfall question at K = 5 cities, where no effect is established |
-| [Feature locations](results/figures/osm_points.png) | The 484 features across the five cities |
+## What it means for planning
+
+1. Start from satellite cropland.
+2. Read a blank on the volunteered map as "unknown".
+3. Use volunteered features for local detail.
+4. Send new mapping where it changes decisions. We list 45 such areas in
+   [`results/national/unmapped_priority.csv`](results/national/unmapped_priority.csv).
+
+## Limits
+
+Satellite maps miss small, mixed and shaded plots, especially in the south. No field data were collected. The models
+describe association, not cause, and the results guide choices among areas, not among plots of land.
 
 ## Data
 
-| Layer | Source | Records | Licence |
-|---|---|---|---|
-| Cultivated land features | OpenStreetMap Overpass API | 484 | ODbL © OpenStreetMap contributors |
-| Mapping-coverage control | OpenStreetMap Overpass (aggregate counts) | 78 LGAs | ODbL |
-| Agro-climate | NASA POWER, 2023 daily | 1,825 days | Public domain |
-| Administrative boundaries | GADM v4.1 | 775 LGAs | CC BY 4.0 |
-| National context | World Bank Indicators | 75 rows | CC BY 4.0 |
+| Layer | Source | Licence |
+|---|---|---|
+| Farmland, buildings, highways | OpenStreetMap, Geofabrik extract of 23 December 2026 | ODbL © OpenStreetMap contributors |
+| Cropland | ESA WorldCover 2021; Digital Earth Africa 2019; Potapov et al. 2019 | providers' terms |
+| Population | WorldPop 2020 | CC BY 4.0 |
+| Boundaries | GADM 4.1 | GADM terms |
 
-Every pull is recorded in `data/raw/provenance.json` with URL, timestamp, row count and
-licence. Analysis reads only the frozen files and never the network. The one networked step is
-refreshing the coverage control: `python scripts/fetch_osm_exposure.py`.
+URLs, dates and checksums are in [`data/raw/provenance-national.json`](data/raw/provenance-national.json). The raw layers
+(about 760 MB) are not in git. The table used in the analysis is
+[`data/processed/national/lga_analysis.csv`](data/processed/national/lga_analysis.csv).
 
-## What the audit changed
+## Reproduce it
 
-This work audited itself before publication, and four findings altered the analysis. They are
-recorded because a result that has survived scrutiny is worth more than one that has not.
-
-1. **Wrong model family.** Density is exactly zero for 95% of LGAs and strictly non-negative.
-   An ordinary Gaussian spatial model produced 265 impossible negative fitted densities.
-   → Replaced with a negative binomial using area as an **offset**, which also removes the
-   ratio fallacy of regressing a ratio on its own denominator.
-2. **No multiplicity control.** LISA flagged 23 LGAs at raw p < 0.05 against 38.8 expected
-   false positives across 775 tests. → Benjamini–Hochberg applied; 19 survive. The raw count
-   falling *below* chance expectation is reported as evidence the test is conservative, not as
-   an absence of clustering.
-3. **Pseudoreplication.** A climate model with "N = 34 LGAs" carried only **five distinct
-   rainfall values** (rainfall R² on city dummies = 1.000). → H2 withdrawn as untestable and
-   reported at K = 5.
-4. **Uncontrolled coverage confound.** → Per-LGA building and highway counts collected; the
-   confound confirmed and the finding shown to survive it.
-
-Separately, **a figure was silently corrupted**: a stray `ggsave()` overwrote the LISA map with
-a histogram while keeping the original caption. `verify_report_claims.R` now checks every
-figure's pixel dimensions against its generator and refuses to let the report call `ggsave()`.
-
-## Repository layout
-
-```
-├── manuscript/manuscript.qmd    the manuscript source → HTML, PDF, Word
-├── docs/spatial-report.qmd     earlier report version of the same analysis
-├── build.R                     one entry point, 13 pipeline steps, path-relative
-├── analysis/
-│   ├── spatial/                01 clean · 02 Moran/LISA · 03 maps · 04 extra figs
-│   │                           05 LGA polygons · 06 count models · 07 LISA FDR + point pattern
-│   │                           08 honest climate · 10 study extent · 11 summary figure
-│   │                           12 exposure control · audit_claims.R · verify_report_claims.R
-│   └── regression/             survey logistic re-analysis (separate study; see below)
-├── data/raw/                   frozen API pulls + provenance.json
-├── data/processed/             cleaned layers
-├── results/                    figures/, tables/, lga_lisa.gpkg
-└── renv.lock                   exact package versions
+```bash
+bash analysis/national/run_national.sh     # analysis, about 4 minutes once the raw layers are in place
+python scripts/build_submission.py         # paper, supplement, title page and cover letter, with checks
+python scripts/build_walkthrough.py        # the video; needs ffmpeg
+python scripts/verify_readme_claims.py     # checks the numbers on this page against the results
 ```
 
-## Reproducing
+Environment: R 4.5.2 with `sf`, `terra`, `spdep`, `INLA` and `MASS`; Python 3.12; Quarto.
 
-```pwsh
-Rscript analysis/spatial/verify_report_claims.R   # 61 checks against the report
-Rscript analysis/spatial/audit_claims.R           # claim-by-claim audit
-Rscript build.R                                   # full pipeline
-quarto render manuscript/manuscript.qmd --to html # the manuscript
-```
+## Earlier five-city results are superseded
 
-Environment: R 4.5.2 (`sf`, `spdep`, `spatialreg`, `spatstat`, `MASS`) with Python 3.12
-(`pandas 2.2.3`) for the API harvest. Exact versions in `renv.lock`; full dump in
-`docs/session-info.txt`. Seventeen of twenty-four packages were compiled under R 4.5.3 — they
-run correctly and the discrepancy is recorded rather than hidden.
+`analysis/spatial/`, `results/tables/`, `results/figures/`, `docs/methodology.qmd` and `docs/spatial-report.qmd` come from
+a first analysis that searched only five city areas. **Please do not cite those findings** (Moran's *I* 0.300, a 66% fall
+in density per doubling of area): the partial search largely produced them. The national analysis replaces them. The
+check is `analysis/spatial/13_sampling_frame_check.R`.
 
-## Limitations
+## Citing this work
 
-- **OpenStreetMap is volunteered and uneven.** The coverage control addresses this directly for
-  the area effect; it cannot make the layer complete.
-- **`farmland` is not `allotments`.** Only 5 of 484 features are formally designated allotments.
-  This measures cultivated land within city regions, not statutory urban agriculture.
-- **The study extent is rectangular.** 43 features lie outside the five intended states.
-- **H2 is untestable** with city-centroid rainfall. CHIRPS, ERA5-Land or TAMSAT would fix it.
-- **Cross-sectional, and not causal.** The models describe where cultivation is recorded.
-- **The LISA geography remains partly a coverage map.** 18 of the 19 significant LGAs also
-  have any feature at all. The statistical confound check passes; the *map* is still not a pure
-  agriculture map.
+> Bannister, J. Z. (2026). *Can volunteered maps show planners which farmland to protect? A national test across
+> Nigeria's local government areas.* Manuscript in preparation.
 
-## Archived work
+## Licence
 
-`abandoned/` holds an earlier conference paper on a Bauchi Metropolis farmer survey, drawn from
-a separate M.Tech thesis, together with its analysis, figures and build scripts. It shares no
-data with this study — different cities, different unit of analysis, different method — and the
-survey microdata were never deposited. It is preserved for recoverability and documented in
-`abandoned/README.md`, but it no longer represents this project.
+The author's own work here (code, text, figures, tables) is licensed **[CC BY 4.0](LICENSE)**, © 2026 Jerry Zachary
+Bannister. Source data remain under their providers' terms. The music in `urbanag-walkthrough-moi-je-prouve.mp4` is not
+covered; see [`CREDITS-walkthrough.md`](CREDITS-walkthrough.md).
 
-## History
-
-Audited 15 October 2026. The full statistical review is in
-`docs/statistical-review-2026-10-15.md`, the remediation plan in `docs/remediation-phases.md`,
-and the open-gaps register in `docs/section-scores.md`.
+`abandoned/` holds an unrelated, retired survey paper by a different author, kept for recoverability only.
