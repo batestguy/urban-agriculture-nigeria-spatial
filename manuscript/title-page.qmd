@@ -21,6 +21,6 @@ Corresponding author: jzbannister@atbu.edu.ng
 
 **Author contributions** Jerry Zachary Bannister is the sole author, directed the study, reviewed the analysis and the text, and approved the final manuscript. The part played by generative AI tools is described in the Methods section.
 
-**Data and code availability** The inputs are public and are listed in the manuscript. The processed table and the code are available from the author on reasonable request.
+**Data and code availability** The inputs are public and are listed in the manuscript. The processed table, the results and the code are openly available at https://github.com/batestguy/urban-agriculture-nigeria-spatial
 
 **Acknowledgements** The author thanks the contributors to OpenStreetMap, whose voluntary work made this study possible.

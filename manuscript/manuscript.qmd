@@ -234,7 +234,7 @@ A map that anyone can edit is a public good, but in Nigeria it is not yet a guid
 
 **Ethics approval** Not applicable. The study used public geographic data and involved no human participants.
 
-**Data availability** All inputs are public: OpenStreetMap (Geofabrik extract of 23 December 2026, Open Database Licence, © OpenStreetMap contributors); ESA WorldCover 2021 (https://doi.org/10.5281/zenodo.7254221); the Digital Earth Africa cropland extent map 2019; the global cropland map of Potapov et al.; WorldPop 2020; and GADM 4.1. The processed LGA table and the code are available from the corresponding author on reasonable request.
+**Data availability** All inputs are public: OpenStreetMap (Geofabrik extract of 23 December 2026, Open Database Licence, © OpenStreetMap contributors); ESA WorldCover 2021 (https://doi.org/10.5281/zenodo.7254221); the Digital Earth Africa cropland extent map 2019; the global cropland map of Potapov et al.; WorldPop 2020; and GADM 4.1. The processed LGA table, the results and the code are openly available in a public repository. Its address is given on the title page and left out here for double-blind review.
 
 # References {.unnumbered}
 
