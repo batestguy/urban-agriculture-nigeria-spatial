@@ -86,6 +86,7 @@ for n in names:
                 if h: bad.append(f"{o.name}: {i} contains {h}")
 t = text(OUT/"manuscript-blinded.docx"); a = t.split("Abstract", 1)[1].split("Keywords", 1)[0]; k = t.split("Keywords", 1)[1].split("\n")[0].split("·"); w = len(t.split("Abstract", 1)[1].split("\nReferences", 1)[0].split())
 print(f"abstract {len(a.split())} words | keywords {len(k)} | text with tables, before references {w} words")
-for ok, m in ((150 <= len(a.split()) <= 250, "abstract length"), (4 <= len(k) <= 6, "keywords"), (w <= 8000, "word limit"), (not re.search(r"\bNA\b|NaN|\?\?|\[@", t), "unresolved value or citation")):
+for ok, m in ((150 <= len(a.split()) <= 250, "abstract length"), (4 <= len(k) <= 6, "keywords"), (w <= 8000, "word limit"), (not re.search(r"\bNA\b|NaN|\?\?|\[@", t), "unresolved value or citation"),
+              (not re.search(r"Statements and Declarations|Competing interests|Data availability|Ethics approval", t), "declarations belong in the submission form")):
     if not ok: bad.append(m)
 print("ALL CHECKS PASS" if not bad else "FAILED: " + "; ".join(bad)); sys.exit(bool(bad))

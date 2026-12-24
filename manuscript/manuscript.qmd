@@ -226,15 +226,7 @@ LGAs are large and unequal, and results could differ for other units [@fothering
 
 A map that anyone can edit is a public good, but in Nigeria it is not yet a guide to where farmland is. Mapped farmland follows mapped roads, not cropland, and an agency that used it to choose areas for protection would do little or no better nationally than by drawing lots. Satellite cropland is the safer starting point, with volunteered detail added inside the areas it selects. Whichever source is used, the area searched should be published with the result, because a place nobody has looked at is not a place without farms.
 
-# Statements and Declarations {.unnumbered}
-
-**Competing interests** The author has no relevant financial or non-financial interests to disclose.
-
-**Funding** No funding was received for this study.
-
-**Ethics approval** Not applicable. The study used public geographic data and involved no human participants.
-
-**Data availability** All inputs are public: OpenStreetMap (Geofabrik extract of 23 December 2026, Open Database Licence, © OpenStreetMap contributors); ESA WorldCover 2021 (https://doi.org/10.5281/zenodo.7254221); the Digital Earth Africa cropland extent map 2019; the global cropland map of Potapov et al.; WorldPop 2020; and GADM 4.1. The processed LGA table, the results and the code are openly available in a public repository. Its address is given on the title page and left out here for double-blind review.
+<!-- Competing interests, funding, ethics and data availability go in the submission form, not in this file. -->
 
 # References {.unnumbered}
 
